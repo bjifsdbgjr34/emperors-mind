@@ -4,13 +4,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Emperor's Mind">
-<meta name="theme-color" content="#08090b">
+<meta name="theme-color" content="#050505">
 <title>Emperor's Mind</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>:root{
   --bg:#0a0a0a; --bg2:#0e1014; --card:#111318; --card2:#161921; --line:#232733; --line2:#2e3342;
   --text:#ece7da; --mute:#8d8a80; --dim:#5d5b55;
@@ -289,6 +289,88 @@ body.ritual{padding-bottom:0}
 main{padding-top:max(16px, env(safe-area-inset-top))}
 .side{padding-top:max(22px, env(safe-area-inset-top))}
 html,body{overscroll-behavior-y:none}
+
+/* ========== Imperial finish: onyx + champagne gold ========== */
+:root{
+  --bg:#050505; --bg2:#0a0908; --card:#0c0b09; --card2:#15120d; --line:rgba(201,169,106,.17); --line2:rgba(201,169,106,.30);
+  --text:#f3eee2; --mute:#989082; --dim:#615b50;
+  --gold:#c9a45c; --gold2:#ecd9a6; --gold3:#80642f; --goldbg:rgba(201,164,92,.09);
+  --green:#7fae8a; --red:#c9675f;
+  --sans:'Jost',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --foil:linear-gradient(105deg,#9c7a3c 0%,#f4e3b2 28%,#c9a45c 50%,#fbefc8 72%,#a98646 100%);
+  --r:4px; --nav:66px;
+}
+body{font-weight:300;-webkit-font-smoothing:antialiased;letter-spacing:.012em;
+  background:radial-gradient(120% 55% at 50% -8%,rgba(201,164,92,.13),transparent 62%) fixed,var(--bg)}
+b,strong,.task .name{font-weight:500}
+img[src^="data:image/jpeg"]{mix-blend-mode:lighten}
+h1,h2,h3{font-weight:500}
+.pagehead h1{font-size:30px;letter-spacing:.06em}
+.eyebrow,.ogh,.hdate{letter-spacing:.34em;font-weight:500}
+.card{background:linear-gradient(180deg,#0f0d0a,#090807);border:1px solid var(--line);padding:20px;position:relative;box-shadow:0 18px 40px -24px #000}
+.card::before{content:'';position:absolute;left:14%;right:14%;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(236,217,166,.6),transparent);pointer-events:none}
+.card.gold,.rankcard,.tile{background:linear-gradient(160deg,#15110a,#080706 62%)}
+.card.gold,.rankcard{border-color:rgba(201,164,92,.42)}
+.card h2{letter-spacing:.14em}
+.btn{border-radius:2px;background:transparent;font-weight:400;letter-spacing:.06em}
+.btn.pri{background:var(--foil);color:#171106;font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px;box-shadow:0 8px 26px -10px rgba(236,217,166,.45)}
+.btn.sm{border-radius:2px}
+input[type=text],input[type=number],input[type=date],input[type=time],input[type=datetime-local],input[type=email],input[type=search],input[type=password],select,textarea{border-radius:2px}
+.addbar input{background:#0a0908}
+.seg{border-radius:2px}.seg button{border-radius:1px}
+.pill{background:transparent}
+.bar{height:2px;background:rgba(201,164,92,.16);border-radius:0}
+.bar>i{background:var(--foil);border-radius:0;box-shadow:0 0 10px rgba(236,217,166,.5)}
+.chk{border-radius:50%;width:26px;height:26px;border-width:1px;margin-top:2px}
+.chk.on{background:var(--foil)}
+.chk svg{width:14px;height:14px}
+.task{padding:15px 0}
+.task.done .name{text-decoration-color:var(--gold3)}
+.task .meta .rep{color:var(--gold)}
+.fire{color:var(--gold2);font-weight:500}
+.tabs button{text-transform:uppercase;letter-spacing:.18em;font-size:11.5px}
+.stat .v,.tile .tbig,.timer .tt .big{font-weight:400;font-variant-numeric:lining-nums}
+.nav{background:rgba(4,4,4,.9);border-top-color:var(--line2)}
+.nav button{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;position:relative}
+.nav button svg{width:20px;height:20px;stroke-width:1.3}
+.nav button.on{color:var(--gold2)}
+.nav button.on::before{content:'';position:absolute;top:-1px;width:30px;height:1px;background:var(--gold2);box-shadow:0 0 12px 1px rgba(236,217,166,.7)}
+.side{background:#060505}
+.modal,.toast{background:#0c0b09;border-radius:6px 6px 0 0}
+.toast{border-radius:2px}
+@media(min-width:700px){.modal{border-radius:6px}}
+.sw{background:#211d16}.sw.on{background:var(--gold)}
+.trophy{border-radius:2px}
+/* home */
+.hhead{flex-direction:column;text-align:center;gap:14px;margin:18px 0 30px}
+.hhead img{width:128px}
+.hcmd{right:-4px;top:-10px}
+.hdate{font-size:10.5px}
+.hgreet{font-weight:300;font-size:30px;font-style:italic;color:#d9d2c2;margin-top:12px}
+.hname,.login h1{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hname{font-size:31px;letter-spacing:.09em;margin-top:4px;text-transform:uppercase}
+.hhead::after{content:'';width:120px;height:5px;border-top:1px solid var(--gold3);border-bottom:1px solid var(--gold3);margin-top:4px;-webkit-mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
+.tiles{gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.tiles .tile{border:0;border-radius:0;box-shadow:none;text-align:center;align-items:center;min-height:148px;padding:24px 14px}
+.tiles .tile::before{display:none}
+.tiles .tile:nth-child(odd){border-right:1px solid var(--line)}
+.tiles .tile:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.tile .tbig{font-size:46px}
+.tile .tk{color:var(--gold);letter-spacing:.32em;font-size:10px}
+.tile .tsub{color:var(--mute);font-size:13px}
+.ringwrap,.tiles svg.ring{margin:0 auto}
+.ogh{font-size:10.5px}
+.verse{font-weight:300;font-size:21px}
+.mark{color:var(--gold2);font-style:normal}
+/* login */
+.login{position:relative}
+.login::before{content:'';position:fixed;inset:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));border:1px solid var(--line2);outline:1px solid var(--line);outline-offset:5px;pointer-events:none}
+.login img{width:220px;filter:contrast(1.18) brightness(.96);-webkit-mask:radial-gradient(closest-side,#000 82%,transparent 100%);mask:radial-gradient(closest-side,#000 82%,transparent 100%)}
+.login>*{max-width:calc(100% - 32px)}
+.login h1{text-transform:uppercase;letter-spacing:.1em;font-size:27px}
+.login .btn.ghost{border:0;color:var(--mute)}
+.login-form input[type=email],.login-form input[type=password]{background:#080706}
+.timer circle:first-of-type,.tiles circle:first-of-type{stroke:rgba(201,164,92,.14)}
 </style></head>
 <body><div class="app"><aside class="side" id="side"></aside><main id="main"></main></div><nav class="nav" id="nav"></nav>
 <script src="supabase.js"></script>
@@ -1475,8 +1557,8 @@ VIEWS.home = () => {
     <div><div class="hdate">${fmtDate(t, { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase()}</div>
     <div class="hgreet">${greeting()},</div><div class="hname">Emperor Blanco</div></div>
   </div>
-  ${(() => { const dd = S.days[t] || {}, h = wall().getHours(); const am = !dd.ritualAM && h >= 4 && h < 14, pm = !dd.closed && h >= 17; return am || pm ? `<button class="card ritualcta" data-go="${am ? 'morning' : 'shutdown'}"><span style="font-size:22px">${am ? '⚔️' : '🔒'}</span><span style="flex:1;text-align:left"><b>${am ? 'Begin the day' : 'Close the day'}</b><span class="tiny mute" style="display:block">${am ? 'Morning briefing · 2 minutes' : 'Night shutdown · debrief and plan tomorrow'}</span></span><span class="goldt">→</span></button>` : ''; })()}
-  ${(S.days[t] || {}).mission ? `<div class="card mission"><span class="tiny">🎯 TODAY'S MISSION</span><b>${esc(S.days[t].mission)}</b></div>` : ''}
+  ${(() => { const dd = S.days[t] || {}, h = wall().getHours(); const am = !dd.ritualAM && h >= 4 && h < 14, pm = !dd.closed && h >= 17; return am || pm ? `<button class="card ritualcta" data-go="${am ? 'morning' : 'shutdown'}"><span style="font-size:22px">${am ? '⚔️' : '<i class="mark">◆</i>'}</span><span style="flex:1;text-align:left"><b>${am ? 'Begin the day' : 'Close the day'}</b><span class="tiny mute" style="display:block">${am ? 'Morning briefing · 2 minutes' : 'Night shutdown · debrief and plan tomorrow'}</span></span><span class="goldt">→</span></button>` : ''; })()}
+  ${(S.days[t] || {}).mission ? `<div class="card mission"><span class="tiny">TODAY'S MISSION</span><b>${esc(S.days[t].mission)}</b></div>` : ''}
   <div class="card rankcard" data-go="trophies">
     <div class="rp">${idx >= 0 ? pieceSVG(idx) : '<div style="opacity:.28;filter:grayscale(1)">' + pieceSVG(0) + '</div>'}</div>
     <div style="flex:1;min-width:0"><div class="rn">${pieceName(idx)}</div>
@@ -1485,7 +1567,7 @@ VIEWS.home = () => {
   </div>
   <div class="grid g2 keep tiles">
     <div class="card tile" style="display:flex;flex-direction:column">${ringSVG(items.length ? doneN / items.length : 0, 92, doneN + '/' + items.length, 'today')}<div class="tk" style="margin-top:12px">Progress</div><div class="tsub">${items.length ? (left ? left + ' left today' : 'All done 👑') : 'No tasks yet'}</div></div>
-    ${tile(si.cur + ' ' + FLAME(si.todayActive), 'Day streak', si.todayActive ? 'Today is counted' : si.restToday ? 'Rest day · streak protected 🕊' : 'Complete one task to keep it')}
+    ${tile(si.cur, 'Day streak', si.todayActive ? 'Today is counted' : si.restToday ? 'Rest day · streak protected' : 'Complete one task to keep it')}
     ${tile(si.record, 'Record', idx >= 23 ? 'Max rank reached' : Math.max(0, nextDay - si.record) + ' day' + (nextDay - si.record === 1 ? '' : 's') + ' to next piece')}
     ${tile(minsToHM(focusToday).toUpperCase(), 'Focus today', focusToday ? 'Deep work logged' : 'Start a session in Focus', '').replace('class="card tile"', 'class="card tile" data-go="focus" style="cursor:pointer"')}
   </div>
@@ -1497,7 +1579,7 @@ VIEWS.home = () => {
   </div>
   ${camp || cd ? `<div class="card" data-go="warroom" style="cursor:pointer"><div class="row"><div class="eyebrow">War Room</div><span class="sp"></span><span class="small mute">Open →</span></div>
     ${camp ? `<div style="margin-top:8px"><b>${esc(camp.title)}</b> <span class="small mute">· week ${campWeek(camp)} of ${campWeeks(camp)}</span><div class="bar" style="margin-top:6px"><i style="width:${campProgress(camp) * 100}%"></i></div></div>` : ''}
-    ${cd ? `<div class="small" style="margin-top:8px">⏳ <b>${esc(cd.title)}</b> in <b class="goldt">${diffDays(t, cd.date)}</b> days</div>` : ''}</div>` : ''}
+    ${cd ? `<div class="small" style="margin-top:8px"><b>${esc(cd.title)}</b> in <b class="goldt">${diffDays(t, cd.date)}</b> days</div>` : ''}</div>` : ''}
   <div class="card"><div class="eyebrow">Verse of the day</div><div class="verse" style="margin-top:8px">“${esc(v.t)}”</div><div class="small goldt" style="margin-top:6px">${esc(v.r)}</div>
     <div style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px"><div class="eyebrow" style="color:var(--mute)">Quote of the day</div><div class="verse" style="margin-top:6px;font-size:17px">“${esc(quoteOfDay().t)}”</div><div class="small mute" style="margin-top:4px">— ${esc(quoteOfDay().r)}</div></div></div>
   ${tr.length || trW.length ? `<div class="card stat" data-go="trading" style="cursor:pointer"><div class="k">P&L today</div><div class="v ${cls(sum(tr.map(pnlOf)))}">${tr.length ? money(sum(tr.map(pnlOf)), true) : '–'}</div><div class="tiny mute">This week: <span class="${cls(sum(trW.map(pnlOf)))}">${money(sum(trW.map(pnlOf)), true)}</span></div></div>` : ''}
