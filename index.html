@@ -408,6 +408,34 @@ input[type=text],input[type=number],input[type=date],input[type=time],input[type
 .lettercta{width:100%;display:flex;align-items:center;gap:16px;text-align:left;cursor:pointer;color:var(--text)}
 .lettercta .seal{width:46px;height:46px;font-size:20px;flex-shrink:0;margin:0}
 @media(prefers-reduced-motion:reduce){.opening,.celebrate .rays,.celebrate .dust{display:none}.celebrate *,.letterbg,.letter{animation:none!important}}
+/* treasury */
+.treacard{cursor:pointer;text-align:center;padding:16px 16px 20px}
+.treacard .tval,.treahero .nwbig{font-family:var(--serif2);font-weight:400;line-height:1.05;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:lining-nums;letter-spacing:.01em}
+.treacard .tval{font-size:44px;margin-top:4px}
+.treahero{text-align:center;padding:24px 18px 18px}
+.treahero .nwbig{font-size:50px;margin-top:8px}
+.treacta{display:flex;align-items:center;gap:14px;width:100%;cursor:pointer;color:var(--text)}
+.tr-row{display:flex;align-items:center;gap:12px;padding:12px 0}
+.tr-row[data-act]{cursor:pointer}
+.tr-row .nm{flex:1;min-width:0}
+.tr-row .nm>div:first-child{font-size:15px}
+.tr-row .vv{text-align:right;font-family:var(--serif2);font-size:19px;white-space:nowrap}
+.tr-row .sw{flex-shrink:0}
+/* the mint */
+:root{--eagle:none}
+.coins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px}
+@media(min-width:640px){.coins{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.coincell{text-align:center}
+.coincell[data-act]{cursor:pointer}
+.coincell .d{font-size:10.5px;color:var(--mute);margin-top:4px}
+.coin{position:relative;width:100%;aspect-ratio:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.coin svg{width:100%;height:100%;display:block}
+.coin .em{position:absolute;left:23%;top:23%;width:54%;height:54%;border-radius:50%;background:var(--eagle) center/112% no-repeat;mix-blend-mode:lighten;opacity:.95}
+.coin.lock{opacity:.22;filter:grayscale(1)}
+.coinwrap{width:210px;perspective:800px}
+.coinwrap .coin{animation:coinIn 1.4s cubic-bezier(.2,.9,.3,1.15) .25s both}
+@keyframes coinIn{from{opacity:0;transform:rotateY(540deg) scale(.4)}}
+@media(prefers-reduced-motion:reduce){.coinwrap .coin{animation:none}}
 </style></head>
 <body><div class="app"><aside class="side" id="side"></aside><main id="main"></main></div><nav class="nav" id="nav"></nav>
 <script src="supabase.js"></script>
@@ -475,10 +503,11 @@ const ICON = {
   sword: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></svg>',
   gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>',
   clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12" style="vertical-align:-1px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  treasury: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9.5L12 4l9 5.5zM5.5 12v5.5M9.8 12v5.5M14.2 12v5.5M18.5 12v5.5M3.5 20.5h17M4.5 18.5h15"/></svg>',
 };
 
 /* ========== store (synced via Claude db, local fallback) ========== */
-const COLS = ['tasks', 'days', 'goals', 'prayers', 'books', 'accounts', 'trades', 'tjournal', 'holdings', 'watch', 'reviews', 'misc', 'campaigns', 'enemies', 'aar', 'countdowns'];
+const COLS = ['tasks', 'days', 'goals', 'prayers', 'books', 'accounts', 'trades', 'tjournal', 'holdings', 'watch', 'reviews', 'misc', 'campaigns', 'enemies', 'aar', 'countdowns', 'treasury', 'nw', 'payouts'];
 const S = {}; COLS.forEach(c => S[c] = {});
 const SYNC = { mode: 'connecting', loaded: new Set(), timedOut: false };
 let BASE = null;
@@ -647,7 +676,7 @@ const timeGroup = time => { if (!time) return 'Anytime'; const h = +time.split('
 /* ========== router / render ========== */
 const NAV = [
   { id: 'home', label: 'Today', icon: 'today' }, { id: 'schedule', label: 'Schedule', icon: 'sched' }, { id: 'trading', label: 'Trading', icon: 'trend' },
-  { id: 'goals', label: 'Goals', icon: 'goal' }, { id: 'warroom', label: 'War Room', icon: 'sword' }, { id: 'tasks', label: 'All Tasks', icon: 'tasks' },
+  { id: 'goals', label: 'Goals', icon: 'goal' }, { id: 'treasury', label: 'Treasury', icon: 'treasury' }, { id: 'warroom', label: 'War Room', icon: 'sword' }, { id: 'tasks', label: 'All Tasks', icon: 'tasks' },
   { id: 'faith', label: 'Faith', icon: 'faith' }, { id: 'reading', label: 'Reading', icon: 'book' },
   { id: 'heatmap', label: 'Heatmap', icon: 'heat' }, { id: 'focus', label: 'Focus', icon: 'focus' }, { id: 'review', label: 'Weekly Review', icon: 'review' }, { id: 'monthly', label: 'Monthly Report', icon: 'review' }, { id: 'insights', label: 'Insights', icon: 'trend' }, { id: 'trophies', label: 'Trophy Hall', icon: 'trophy' },
   { id: 'settings', label: 'Settings & Data', icon: 'gear' },
@@ -668,7 +697,7 @@ function render(force) {
   const navHTML = (arr, side) => arr.map(n => `<button data-go="${n.id}" class="${UI.view === n.id || (!side && n.id === 'more' && !mobileMain.includes(UI.view)) ? 'on' : ''}">${ICON[n.icon]}<span>${n.label}</span></button>`).join('');
   const byId = ids => ids.map(i => NAV.find(n => n.id === i)).filter(Boolean);
   $('#side').innerHTML = `<div class="brand"><img src="${EAGLE}" alt=""><div class="t">EMPEROR'S MIND</div></div><button data-act="cmd" class="cmdbtn">${ICON.sword}<span>Command</span><kbd>⌘K</kbd></button>`
-    + navHTML(byId(['home', 'schedule', 'trading', 'goals', 'warroom', 'tasks']), true) + '<div class="sec">LIFE</div>' + navHTML(byId(['faith', 'reading']), true)
+    + navHTML(byId(['home', 'schedule', 'trading', 'treasury', 'goals', 'warroom', 'tasks']), true) + '<div class="sec">LIFE</div>' + navHTML(byId(['faith', 'reading']), true)
     + '<div class="sec">DISCIPLINE</div>' + navHTML(byId(['heatmap', 'focus', 'review', 'monthly', 'insights', 'trophies']), true) + '<div class="sec">&nbsp;</div>' + navHTML(byId(['settings']), true);
   $('#nav').innerHTML = navHTML([...NAV.slice(0, 4), { id: 'more', label: 'More', icon: 'more' }], false);
   const syncTxt = typeof syncLabel === 'function' ? syncLabel() : SYNC.mode === 'cloud' ? (SYNC.timedOut ? '<span class="dot warn"></span>Sync slow' : SYNC.loaded.size < COLS.length ? '<span class="dot warn"></span>Syncing…' : '<span class="dot on"></span>Synced')
@@ -688,8 +717,9 @@ document.addEventListener('focusout', () => setTimeout(() => { if (pendingRender
 /* ========== actions (event delegation) ========== */
 const ACT = {};
 document.addEventListener('click', e => {
-  const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
-  const a = e.target.closest('[data-act]'); if (!a) return;
+  const a = e.target.closest('[data-act]'), g = e.target.closest('[data-go]');
+  if (g && !(a && g.contains(a))) { go(g.dataset.go); return; }
+  if (!a) return;
   const f = ACT[a.dataset.act]; if (f) { e.preventDefault(); f(a.dataset, a, e); }
 });
 document.addEventListener('change', e => {
@@ -892,10 +922,10 @@ ACT.schedDay = d => { UI.schedDate = d.d === '0' ? today() : addDays(UI.schedDat
 /* ========== TROPHY HALL ========== */
 VIEWS.trophies = () => {
   const si = streakInfo(), idx = pieceIndex(si.record);
-  return `<div class="pagehead"><div><div class="eyebrow">Trophy Hall</div><h1>Your chess ranks</h1></div></div>
+  return `<div class="pagehead"><div><div class="eyebrow">Trophy Hall</div><h1>Your honours</h1></div></div>
   <div class="card gold"><div class="row"><div style="width:76px">${idx >= 0 ? pieceSVG(idx) : '<div style="opacity:.25">' + pieceSVG(0) + '</div>'}</div><div><div class="rankname">${pieceName(idx)}</div><div class="small mute">Record ${si.record} days · current streak ${si.cur} 🔥</div>
   <div class="tiny mute" style="margin-top:4px">A day counts when you complete your first task. Miss a day and the streak restarts — but every piece you earn is yours forever. You rise again once your new streak beats your record.</div></div></div>${idx >= 0 ? '<button class="btn sm" data-act="replayRank" style="margin-top:12px">Replay coronation</button>' : ''}</div>
-  ${METALS.map((m, mi) => `<div class="card"><h2 style="color:${m.b}">${m.name.toUpperCase()}</h2><div class="trophies">${PIECES.map((p, pi) => { const i = mi * 6 + pi; return `<div class="trophy ${i > idx ? 'lock' : ''} ${i === idx ? 'cur' : ''}">${pieceSVG(i)}<div class="small">${p}</div><div class="d">Day ${pieceDay(i)}</div></div>`; }).join('')}</div></div>`).join('')}`;
+  ${METALS.map((m, mi) => `<div class="card"><h2 style="color:${m.b}">${m.name.toUpperCase()}</h2><div class="trophies">${PIECES.map((p, pi) => { const i = mi * 6 + pi; return `<div class="trophy ${i > idx ? 'lock' : ''} ${i === idx ? 'cur' : ''}">${pieceSVG(i)}<div class="small">${p}</div><div class="d">Day ${pieceDay(i)}</div></div>`; }).join('')}</div></div>`).join('')}${mintCard()}`;
 };
 
 /* ========== MORE (mobile) ========== */
@@ -943,8 +973,8 @@ function accSelect() {
 }
 ACT.setAcc = (d, el) => { UI.tAcc = el.value; el.blur(); render(); };
 VIEWS.trading = () => {
-  const tabs = [['dash', 'Dashboard'], ['trades', 'Trades'], ['cal', 'Calendar'], ['journal', 'Journal & Rules'], ['portfolio', 'Portfolio'], ['watch', 'Watchlist'], ['news', 'News'], ['accounts', 'Accounts']];
-  const body = { dash: tDash, trades: tTrades, cal: tCal, journal: tJournal, portfolio: tPortfolio, watch: tWatch, news: tNews, accounts: tAccounts }[UI.tTab]();
+  const tabs = [['dash', 'Dashboard'], ['trades', 'Trades'], ['cal', 'Calendar'], ['tribute', 'Tribute'], ['journal', 'Journal & Rules'], ['portfolio', 'Portfolio'], ['watch', 'Watchlist'], ['news', 'News'], ['accounts', 'Accounts']];
+  const body = { dash: tDash, trades: tTrades, cal: tCal, tribute: tTribute, journal: tJournal, portfolio: tPortfolio, watch: tWatch, news: tNews, accounts: tAccounts }[UI.tTab]();
   return `<div class="pagehead"><div><div class="eyebrow">Trading Desk</div><h1>The Vault</h1></div><div class="row">${['dash', 'trades', 'cal'].includes(UI.tTab) ? accSelect() : ''}${tradingLocked() ? '' : '<button class="btn sm lockbtn" data-act="tradeLock">🔒 Lock</button>'}<button class="btn pri sm" data-act="newTrade">${ICON.plus} Trade</button></div></div>${lockBanner()}
   <div class="tabs">${tabs.map(([k, l]) => `<button class="${UI.tTab === k ? 'on' : ''}" data-act="tTab" data-k="${k}">${l}</button>`).join('')}</div>${body}`;
 };
@@ -1163,13 +1193,13 @@ ACT.editHolding = d => {
 
 /* watchlist */
 function tWatch() {
-  refreshQuotes();
+  refreshQuotes(); if (UI.push === 'checking' && typeof pushRefresh === 'function') setTimeout(pushRefresh, 0);
   const w = all('watch').sort((a, b) => (a.sym || '').localeCompare(b.sym || ''));
-  return liveBar() + `<div class="row" style="margin-bottom:12px"><span class="mute small">${w.length} on watch</span><span class="sp"></span><button class="btn sm pri" data-act="editWatch">${ICON.plus} Add ticker</button></div>
+  return liveBar() + `<div class="row" style="margin-bottom:12px"><span class="mute small">${w.length} on watch${w.some(x => num(x.target) != null) ? ' · 🎯 targets alert your phone' + (UI.push === 'on' ? '' : ' once notifications are on in Settings') : ''}</span><span class="sp"></span><button class="btn sm pri" data-act="editWatch">${ICON.plus} Add ticker</button></div>
   ${w.length ? `<div class="grid g3">${w.map(x => { const q = liveQ(x), p = q ? q.price : num(x.price), tg = num(x.target), dist = p && tg ? (tg - p) / p : null; return `<div class="card" style="cursor:pointer" data-act="editWatch" data-id="${x.id}">
    <div class="row"><b style="font-size:17px">${esc(x.sym)}</b>${x.bias ? `<span class="pill ${x.bias === 'Bullish' ? 'g' : ''}">${esc(x.bias)}</span>` : ''}<span class="sp"></span><span style="text-align:right">${p != null ? money(p) : ''}${q && q.prev ? `<div class="tiny ${cls(q.price - q.prev)}">${q.price - q.prev >= 0 ? '+' : ''}${pct((q.price - q.prev) / q.prev, 2)}</div>` : ''}</span></div>${q && q.name ? `<div class="tiny mute">${esc(q.name)}</div>` : ''}
    ${tg != null ? `<div class="small mute" style="margin-top:4px">Target ${money(tg)} ${dist != null ? `<span class="${cls(dist)}">(${dist > 0 ? '+' : ''}${pct(dist, 1)})</span>` : ''}</div>` : ''}
-   ${x.why ? `<div class="small" style="margin-top:8px;color:#c9c4b6">${esc(x.why)}</div>` : ''}<div class="tiny dim" style="margin-top:8px">Added ${x.added ? fmtDate(x.added, { day: 'numeric', month: 'short' }) : ''}</div></div>`; }).join('')}</div>` : '<div class="card empty">Your watchlist is empty. Add tickers with the reason you\'re watching them and your target price.</div>'}`;
+   ${sentinelLine(x)}${x.why ? `<div class="small" style="margin-top:8px;color:#c9c4b6">${esc(x.why)}</div>` : ''}<div class="tiny dim" style="margin-top:8px">Added ${x.added ? fmtDate(x.added, { day: 'numeric', month: 'short' }) : ''}</div></div>`; }).join('')}</div>` : '<div class="card empty">Your watchlist is empty. Add tickers with the reason you\'re watching them and your target price.</div>'}`;
 }
 ACT.editWatch = d => {
   const x = d.id ? S.watch[d.id] : { added: today() };
@@ -1178,7 +1208,7 @@ ACT.editWatch = d => {
    <div><label class="f">Live data symbol (optional)</label><input type="text" name="dsym" value="${esc(x.dsym || '')}" placeholder="auto · e.g. NQ=F, EURUSD=X"></div><div><label class="f">Target / alert price</label><input type="number" step="any" name="target" value="${esc(x.target || '')}"></div></div>
    <label class="f">Why are you watching it?</label><textarea name="why">${esc(x.why || '')}</textarea>
    <div class="actions">${d.id ? '<button class="btn danger" id="w-del">Remove</button><span class="sp"></span>' : ''}<button class="btn" data-act="close">Cancel</button><button class="btn pri" id="w-s">Save</button></div>`, m => {
-    m.querySelector('#w-s').onclick = () => { const sym = fv(m, 'sym').toUpperCase(); if (!sym) return; put('watch', x.id || uid(), { ...x, sym, bias: fv(m, 'bias'), dsym: fv(m, 'dsym'), target: fv(m, 'target'), why: fv(m, 'why') }); closeModal(); UI.quotesAt = 0; refreshQuotes(true); };
+    m.querySelector('#w-s').onclick = () => { const sym = fv(m, 'sym').toUpperCase(); if (!sym) return; const rec = { ...x, sym, bias: fv(m, 'bias'), dsym: fv(m, 'dsym'), target: fv(m, 'target'), why: fv(m, 'why') }; if (rec.target !== (x.target || '') || sym !== (x.sym || '') || rec.dsym !== (x.dsym || '')) armSentinel(rec); put('watch', x.id || uid(), rec); closeModal(); UI.quotesAt = 0; refreshQuotes(true); };
     const dl = m.querySelector('#w-del'); if (dl) dl.onclick = () => confirmBox('Remove ' + x.sym + ' from watchlist?', () => del('watch', x.id), 'Remove');
   });
 };
@@ -1397,7 +1427,7 @@ ACT.editBook = d => {
    <div class="grid g2 keep" style="gap:10px"><div><label class="f">Current page</label><input type="number" name="current" value="${esc(b.current || '')}"></div><div><label class="f">Total pages</label><input type="number" name="pages" value="${esc(b.pages || '')}"></div>
    <div><label class="f">Started</label><input type="date" name="started" value="${esc(b.started || '')}"></div><div><label class="f">Finished</label><input type="date" name="finished" value="${esc(b.finished || '')}"></div></div>
    <label class="f">Rating</label><div class="row" id="bk-r" style="font-size:24px;gap:4px;cursor:pointer">${[1, 2, 3, 4, 5].map(i => `<span data-v="${i}">★</span>`).join('')}</div>
-   <label class="f">Key lessons</label><textarea name="lessons" style="min-height:120px" placeholder="What did this book teach you?">${esc(b.lessons || '')}</textarea>
+   <label class="f">Key lessons</label><textarea name="lessons" style="min-height:120px" placeholder="One lesson per line. Each one comes back as a Lesson of the day.">${esc(b.lessons || '')}</textarea>
    <div class="actions">${d.id ? '<button class="btn danger" id="bk-del">Delete</button><span class="sp"></span>' : ''}<button class="btn" data-act="close">Cancel</button><button class="btn pri" id="bk-save">Save</button></div>`, m => {
     const sync = () => { m.querySelectorAll('#bk-s button').forEach(x => x.classList.toggle('on', x.dataset.v === st.status)); m.querySelectorAll('#bk-r span').forEach(s => s.style.color = +s.dataset.v <= st.rating ? '#cfa032' : '#2e3342'); };
     m.querySelector('#bk-s').onclick = e => { const x = e.target.closest('button'); if (x) { e.preventDefault(); st.status = x.dataset.v; if (st.status === 'finished') { const f = m.querySelector('[name=finished]'); if (!f.value) f.value = today(); const p = m.querySelector('[name=pages]').value; if (p) m.querySelector('[name=current]').value = p; } sync(); } };
@@ -1462,7 +1492,8 @@ function periodStats(from, to) {
   for (let d = from; d <= end; d = addDays(d, 1)) { const r = dayRatio(d); due += r.due; done += r.done; if (r.done) active++; if (r.due && r.r >= 1) perfect++; focus += (S.days[d] && S.days[d].focus) || 0; if (r.due && (!best || r.r > best.r)) best = { d, r: r.r }; }
   const tr = all('trades').filter(t => tradeDate(t) >= from && tradeDate(t) <= to), st = computeStats(tr);
   const missed = all('tasks').filter(t => t.kind !== 'once').map(t => { let dd = 0, dn = 0; for (let d = from; d <= end; d = addDays(d, 1)) { if (!isDue(t, d)) continue; const ok = isDoneOn(t, d); if (!ok && (d === today() || isRestDay(d))) continue; dd++; if (ok) dn++; } return { t, dd, dn, miss: dd - dn }; }).filter(x => x.miss > 0).sort((a, b) => b.miss - a.miss || a.dn / a.dd - b.dn / b.dd);
-  return { due, done, rate: due ? done / due : null, active, perfect, focus, best, trades: tr.length, pnl: tr.length ? st.net : 0, winRate: st.winRate, missed };
+  const tb = typeof tribTotals === 'function' ? tribTotals(from, to) : { range: 0, nRange: 0 }, hasNw = typeof nwAt === 'function';
+  return { due, done, rate: due ? done / due : null, active, perfect, focus, best, trades: tr.length, pnl: tr.length ? st.net : 0, winRate: st.winRate, missed, nwEnd: hasNw ? nwAt(end) : null, nwStart: hasNw ? nwAt(addDays(from, -1)) : null, tribute: tb.range, tributeN: tb.nRange };
 }
 /* best streak reached up to a given date (rest days respected) */
 function recordUpTo(date) {
@@ -1482,6 +1513,8 @@ function periodSummary(c, p, label) {
   out.push(`<b>${c.active}</b> active day${c.active === 1 ? '' : 's'}${c.perfect ? `, <b>${c.perfect}</b> perfect` : ''}${c.best ? `; strongest day was ${fmtDate(c.best.d, { weekday: 'long', day: 'numeric', month: 'short' })} (${Math.round(c.best.r * 100)}%)` : ''}.`);
   if (c.focus || p.focus) out.push(`Deep work: <b>${minsToHM(c.focus)}</b>${p.focus ? ` (${c.focus >= p.focus ? '+' : '−'}${minsToHM(Math.abs(c.focus - p.focus))} vs last ${label})` : ''}.`);
   if (c.trades) out.push(`Trading: <b class="${cls(c.pnl)}">${money(c.pnl, true)}</b> over ${c.trades} trade${c.trades === 1 ? '' : 's'}, win rate ${pct(c.winRate, 0)}${p.trades ? ` (last ${label}: ${money(p.pnl, true)})` : ''}.`);
+  if (c.tribute) out.push(`Tribute collected: <b class="pos">${UI.discreet ? '••••' : money(c.tribute)}</b>${c.tributeN > 1 ? ' from ' + c.tributeN + ' payouts' : ''}.`);
+  if (c.nwEnd != null) out.push(`The Treasury stands at <b>${tm(c.nwEnd)}</b>${c.nwStart != null ? `, ${c.nwEnd >= c.nwStart ? 'up' : 'down'} ${tm(Math.abs(c.nwEnd - c.nwStart))} this ${label}` : ''}.`);
   if (c.missed.length) out.push(`Most missed: ${c.missed.slice(0, 3).map(x => `<b>${esc(x.t.title)}</b> (${x.dn}/${x.dd})`).join(', ')}.`);
   else if (c.due) out.push('No repeating task was missed. Flawless.');
   return out.map(x => `<p style="margin:0 0 6px">${x}</p>`).join('');
@@ -1525,6 +1558,8 @@ function letterHTML(ws) {
   else para.push('No orders were set this week. An empire without orders drifts.');
   if (c.focus) para.push(`Deep work came to <b>${minsToHM(c.focus)}</b>.`);
   if (c.trades) para.push(`The Vault records <b>${money(c.pnl, true)}</b> across ${n(c.trades, 'trade')}.`);
+  if (c.tribute) para.push(`You collected <b>${UI.discreet ? '••••' : money(c.tribute)}</b> in tribute.`);
+  if (c.nwEnd != null) para.push(`The Treasury stands at <b>${tm(c.nwEnd)}</b>${c.nwStart != null ? `, ${c.nwEnd >= c.nwStart ? 'a gain of' : 'a loss of'} ${tm(Math.abs(c.nwEnd - c.nwStart))} on the week` : ''}.`);
   if (c.missed.length) para.push(`One matter requires your attention: <b>${esc(c.missed[0].t.title)}</b> was kept ${c.missed[0].dn} of ${c.missed[0].dd} times.`);
   else if (c.due) para.push('Not one standing order was missed.');
   para.push(`Your streak stands at ${n(si.cur, 'day')}, and you hold the rank of <b>${pieceName(idx)}</b>.`);
@@ -1643,6 +1678,7 @@ VIEWS.home = () => {
     <div class="rs">${idx >= 23 ? 'The highest rank. Long live the Emperor.' : pieceName(next) + ' at ' + nextDay + ' day' + (nextDay === 1 ? '' : 's')}</div>
     ${idx < 23 ? `<div class="bar" style="margin-top:9px"><i style="width:${Math.max(2, Math.min(100, (si.record - (idx < 0 ? 0 : pieceDay(idx))) / (nextDay - (idx < 0 ? 0 : pieceDay(idx))) * 100))}%"></i></div>` : ''}</div>
   </div>
+  ${treasuryCard()}
   <div class="grid g2 keep tiles">
     <div class="card tile" style="display:flex;flex-direction:column">${ringSVG(items.length ? doneN / items.length : 0, 92, doneN + '/' + items.length, 'today')}<div class="tk" style="margin-top:12px">Progress</div><div class="tsub">${items.length ? (left ? left + ' left today' : 'All done 👑') : 'No tasks yet'}</div></div>
     ${tile(si.cur, 'Day streak', si.todayActive ? 'Today is counted' : si.restToday ? 'Rest day · streak protected' : 'Complete one task to keep it')}
@@ -1659,7 +1695,7 @@ VIEWS.home = () => {
     ${camp ? `<div style="margin-top:8px"><b>${esc(camp.title)}</b> <span class="small mute">· week ${campWeek(camp)} of ${campWeeks(camp)}</span><div class="bar" style="margin-top:6px"><i style="width:${campProgress(camp) * 100}%"></i></div></div>` : ''}
     ${cd ? `<div class="small" style="margin-top:8px"><b>${esc(cd.title)}</b> in <b class="goldt">${diffDays(t, cd.date)}</b> days</div>` : ''}</div>` : ''}
   <div class="card"><div class="eyebrow">Verse of the day</div><div class="verse" style="margin-top:8px">“${esc(v.t)}”</div><div class="small goldt" style="margin-top:6px">${esc(v.r)}</div>
-    <div style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px"><div class="eyebrow" style="color:var(--mute)">Quote of the day</div><div class="verse" style="margin-top:6px;font-size:17px">“${esc(quoteOfDay().t)}”</div><div class="small mute" style="margin-top:4px">— ${esc(quoteOfDay().r)}</div></div></div>
+    <div style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px"><div class="eyebrow" style="color:var(--mute)">Quote of the day</div><div class="verse" style="margin-top:6px;font-size:17px">“${esc(quoteOfDay().t)}”</div><div class="small mute" style="margin-top:4px">— ${esc(quoteOfDay().r)}</div></div>${lessonBlock(false)}</div>
   ${tr.length || trW.length ? `<div class="card stat" data-go="trading" style="cursor:pointer"><div class="k">P&L today</div><div class="v ${cls(sum(tr.map(pnlOf)))}">${tr.length ? money(sum(tr.map(pnlOf)), true) : '–'}</div><div class="tiny mute">This week: <span class="${cls(sum(trW.map(pnlOf)))}">${money(sum(trW.map(pnlOf)), true)}</span></div></div>` : ''}
   <div class="card"><div class="row"><h2 style="margin:0">Discipline — last 20 weeks</h2><span class="sp"></span><button class="btn sm ghost" data-go="heatmap">Full year →</button></div><div style="margin-top:10px">${heatGrid(addDays(t, -20 * 7 + 1), t)}</div></div>`;
 };
@@ -1833,12 +1869,17 @@ UI.quotes = {}; UI.quotesAt = 0; UI.quotesBusy = false;
 const dataSym = x => (x.dsym || '').trim().toUpperCase() || ((x.type === 'Crypto' && !String(x.sym).includes('-')) ? x.sym + '-USD' : x.sym);
 async function refreshQuotes(force) {
   if (!HAS_LIVE() || UI.quotesBusy) return;
-  if (!force && Date.now() - UI.quotesAt < 120e3) return;
-  const syms = [...new Set([...all('holdings'), ...all('watch')].map(dataSym).filter(Boolean))];
+  if (!force && (Date.now() - UI.quotesAt < 120e3 || Date.now() - (UI.quotesFail || 0) < 60e3)) return;
+  const extra = typeof treasurySyms === 'function' ? treasurySyms() : [];
+  const syms = [...new Set([...all('holdings'), ...all('watch')].map(dataSym).concat(extra).filter(Boolean))].slice(0, 60);
   if (!syms.length) return;
   UI.quotesBusy = true; scheduleRender();
-  try { const j = await fnCall({ action: 'quotes', symbols: syms }); UI.quotes = { ...UI.quotes, ...(j.quotes || {}) }; UI.quotesAt = Date.now(); }
-  catch (e) { console.warn(e); toast('Could not load live prices'); }
+  try {
+    const j = await fnCall({ action: 'quotes', symbols: syms }); UI.quotes = { ...UI.quotes, ...(j.quotes || {}) }; UI.quotesAt = Date.now(); UI.quotesFail = 0;
+    const more = typeof fxMissing === 'function' ? fxMissing() : [];
+    if (more.length) { const k = await fnCall({ action: 'quotes', symbols: more }); UI.quotes = { ...UI.quotes, ...(k.quotes || {}) }; }
+    if (typeof fxRemember === 'function') fxRemember();
+  } catch (e) { console.warn(e); UI.quotesFail = Date.now(); if (force || UI.view === 'trading') toast('Could not load live prices'); }
   UI.quotesBusy = false; scheduleRender();
 }
 const liveQ = x => UI.quotes[dataSym(x)];
@@ -1849,7 +1890,7 @@ function liveBar() {
 }
 ACT.qRefresh = () => refreshQuotes(true);
 /* auto-refresh: every 60s while Portfolio or Watchlist is on screen, and right away when the app comes back */
-const quotesOnScreen = () => UI.view === 'trading' && (UI.tTab === 'portfolio' || UI.tTab === 'watch') && document.visibilityState === 'visible';
+const quotesOnScreen = () => ((UI.view === 'trading' && (UI.tTab === 'portfolio' || UI.tTab === 'watch')) || (UI.view === 'treasury' && trNeedsLive())) && document.visibilityState === 'visible';
 setInterval(() => { if (quotesOnScreen() && !$('#modal') && Date.now() - UI.quotesAt >= 60e3) refreshQuotes(true); }, 15e3);
 document.addEventListener('visibilitychange', () => { if (quotesOnScreen() && Date.now() - UI.quotesAt >= 30e3) refreshQuotes(true); });
 
@@ -2005,7 +2046,7 @@ VIEWS.morning = () => {
       <div class="hgreet" style="margin-top:6px">${greeting()},</div><div class="hname">Emperor Blanco</div>
       <div class="small mute" style="margin-top:8px">Day ${si.cur} 🔥 · ${pieceName(pieceIndex(si.record))}</div>
       <div class="verse" style="margin-top:22px">“${esc(v.t)}”</div><div class="small goldt" style="margin-top:6px">${esc(v.r)}</div>
-      <div class="verse" style="margin-top:18px;font-size:17px;color:#cfc9bb">“${esc(q.t)}”</div><div class="small mute" style="margin-top:6px">— ${esc(q.r)}</div></div>`,
+      <div class="verse" style="margin-top:18px;font-size:17px;color:#cfc9bb">“${esc(q.t)}”</div><div class="small mute" style="margin-top:6px">— ${esc(q.r)}</div>${lessonBlock(true)}</div>`,
     () => `<div class="eyebrow">Rules of engagement</div><h1 style="margin:8px 0 4px">Your code</h1>${(c.rules || []).length ? `<ol class="code" style="margin-left:0">${c.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol>` : '<p class="mute">You haven\'t written your code yet — add it in the War Room → Rules.</p>'}`,
     () => `<div class="eyebrow">The fronts</div><h1 style="margin:8px 0 12px">Status report</h1>
       ${camp ? `<div class="card"><div class="tiny mute">CAMPAIGN · WEEK ${campWeek(camp)}/${campWeeks(camp)}</div><b style="font-size:17px">${esc(camp.title)}</b><div class="bar" style="margin-top:8px"><i style="width:${campProgress(camp) * 100}%"></i></div>
@@ -2156,7 +2197,7 @@ ACT.insDays = d => { UI.insDays = +d.n; render(); };
 /* ========== COMMAND BAR ========== */
 function parseCommand(raw) {
   const s = raw.trim(); if (!s) return null; const low = s.toLowerCase();
-  const views = { 'war room': 'warroom', warroom: 'warroom', today: 'home', home: 'home', schedule: 'schedule', trading: 'trading', goals: 'goals', faith: 'faith', reading: 'reading', heatmap: 'heatmap', focus: 'focus', 'weekly review': 'review', review: 'review', monthly: 'monthly', 'monthly report': 'monthly', insights: 'insights', trophies: 'trophies', 'trophy hall': 'trophies', settings: 'settings', tasks: 'tasks', 'all tasks': 'tasks', morning: 'morning', 'begin the day': 'morning', shutdown: 'shutdown', 'close the day': 'shutdown' };
+  const views = { treasury: 'treasury', 'the treasury': 'treasury', 'net worth': 'treasury', wealth: 'treasury', 'war room': 'warroom', warroom: 'warroom', today: 'home', home: 'home', schedule: 'schedule', trading: 'trading', goals: 'goals', faith: 'faith', reading: 'reading', heatmap: 'heatmap', focus: 'focus', 'weekly review': 'review', review: 'review', monthly: 'monthly', 'monthly report': 'monthly', insights: 'insights', trophies: 'trophies', 'trophy hall': 'trophies', settings: 'settings', tasks: 'tasks', 'all tasks': 'tasks', morning: 'morning', 'begin the day': 'morning', shutdown: 'shutdown', 'close the day': 'shutdown' };
   if (views[low]) return { label: 'Open ' + s, run: () => go(views[low]) };
   let m;
   if ((m = s.match(/^(?:trade)\s+(\S+)(.*)$/i))) {
@@ -2166,7 +2207,9 @@ function parseCommand(raw) {
     return { label: `Log trade: ${m[1].toUpperCase()} ${side}${qty ? ' ×' + qty : ''}${entry ? ' @ ' + entry : ''}`, run: () => { if (tradingLocked()) { toast('Trading is locked 🔒'); return; } go('trading'); tradeModal(null); setTimeout(() => { const md = $('#modal'); if (!md) return; const set = (n, v) => { const el = md.querySelector(`[name=${n}]`); if (el && v != null) el.value = v; }; set('sym', m[1].toUpperCase()); set('qty', qty); set('entry', entry); set('exit', exit); set('stop', stop); set('target', tp); const b = md.querySelector(`#tr-side button[data-v=${side}]`); if (b) b.click(); md.dispatchEvent(new Event('input')); }, 60); } };
   }
   if ((m = s.match(/^(?:pray(?:er)?(?:\s+for)?|🙏)\s+(.+)$/i))) return { label: 'Add prayer: ' + m[1], run: () => { put('prayers', uid(), { text: m[1], date: today(), created: Date.now(), answered: false }); toast('Prayer added 🙏'); } };
-  if ((m = s.match(/^watch\s+(\S+)(?:.*?(?:target|tp)\s*(\d+(?:\.\d+)?))?(.*)$/i))) return { label: `Add ${m[1].toUpperCase()} to watchlist${m[2] ? ' (target ' + m[2] + ')' : ''}`, run: () => { put('watch', uid(), { sym: m[1].toUpperCase(), target: m[2] || '', why: (m[3] || '').trim(), added: today() }); toast('Added to watchlist'); refreshQuotes(true); } };
+  if (/^(?:tribute|payouts?)$/i.test(s)) return { label: 'Open Tribute', run: () => { UI.tTab = 'tribute'; go('trading'); } };
+  if ((m = s.match(/^(?:tribute|payout)\s+\$?(\d+(?:[.,]\d+)?)\s*(.*)$/i))) { const amt = m[1].replace(',', '.'), src = m[2].trim(); return { label: `Log tribute: ${money(+amt)}${src ? ' · ' + src : ''}`, run: () => { put('payouts', uid(), { amount: amt, cur: 'USD', date: today(), src, t: Date.now() }); toast('Tribute received 👑'); } }; }
+  if ((m = s.match(/^watch\s+(\S+)(?:.*?(?:target|tp)\s*(\d+(?:\.\d+)?))?(.*)$/i))) return { label: `Add ${m[1].toUpperCase()} to watchlist${m[2] ? ' (target ' + m[2] + ')' : ''}`, run: () => { put('watch', uid(), armSentinel({ sym: m[1].toUpperCase(), target: m[2] || '', why: (m[3] || '').trim(), added: today() })); toast('Added to watchlist'); refreshQuotes(true); } };
   if ((m = s.match(/^focus(?:\s+(\d+))?/i))) return { label: `Start ${m[1] || F.dur} min focus`, run: () => { if (m[1]) F.dur = Math.min(600, +m[1]); F.left = null; go('focus'); ACT.fStart(); } };
   if ((m = s.match(/^book\s+(.+?)(?:\s+by\s+(.+))?$/i))) return { label: `Add book: ${m[1]}${m[2] ? ' — ' + m[2] : ''}`, run: () => { put('books', uid(), { title: m[1], author: m[2] || '', status: 'want', updated: Date.now() }); toast('Added to reading list'); } };
   if ((m = s.match(/^battle\s+(.+)$/i))) { const c = activeCampaign(); return c ? { label: `Add battle to week ${campWeek(c)}: ${m[1]}`, run: () => { put('campaigns', c.id, { ...c, battles: [...(c.battles || []), { id: uid(), week: campWeek(c), title: m[1], done: false }] }); toast('Battle added ⚔'); } } : { label: 'No active campaign — start one in the War Room', run: () => { UI.wrTab = 'campaign'; go('warroom'); } }; }
@@ -2187,7 +2230,7 @@ function parseCommand(raw) {
 function openCommand() {
   openModal(`<div class="row" style="gap:8px"><span style="color:var(--gold);width:22px">${ICON.sword}</span><input type="text" id="cmd" placeholder="Command, Emperor…" autocomplete="off" autocapitalize="sentences" style="font-size:18px;border:none;background:transparent;padding:8px 0"><button class="iconbtn" data-act="close">${ICON.x}</button></div>
    <div id="cmd-out" style="border-top:1px solid var(--line);margin-top:6px;padding-top:10px"></div>
-   <div class="tiny mute" style="margin-top:10px;line-height:1.7"><b style="color:var(--text)">Examples</b><br>gym at 18:00 daily · call broker tomorrow 10:00<br>trade NQ long 2 contracts @ 18000 stop 17980<br>pray for my family · watch TSLA target 380<br>focus 50 · book Meditations by Marcus Aurelius<br>battle pass phase 1 · d-day Eval ends in 12 days<br>mission pass the eval · lock · war room</div>`, m => {
+   <div class="tiny mute" style="margin-top:10px;line-height:1.7"><b style="color:var(--text)">Examples</b><br>gym at 18:00 daily · call broker tomorrow 10:00<br>trade NQ long 2 contracts @ 18000 stop 17980<br>pray for my family · watch TSLA target 380<br>tribute 1500 Topstep payout · net worth<br>focus 50 · book Meditations by Marcus Aurelius<br>battle pass phase 1 · d-day Eval ends in 12 days<br>mission pass the eval · lock · war room</div>`, m => {
     m.querySelector('.modal').style.maxWidth = '560px';
     const inp = m.querySelector('#cmd'), out = m.querySelector('#cmd-out');
     const upd = () => { const c = parseCommand(inp.value); out.innerHTML = c ? `<button class="btn pri" id="cmd-go" style="width:100%;text-align:left;white-space:normal">↵ ${esc(c.label)}</button>` : '<div class="small mute">Type a command…</div>'; const b = out.querySelector('#cmd-go'); if (b) b.onclick = exec; };
@@ -2198,6 +2241,312 @@ function openCommand() {
 }
 ACT.cmd = () => openCommand();
 document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (document.body.classList.contains('gated')) return; openCommand(); } });
+
+/* ========== TREASURY (net worth), THE MINT, TRIBUTE ========== */
+const CURS = ['USD', 'EUR', 'CHF', 'GBP', 'ARS', 'BRL', 'MXN', 'CAD', 'AUD', 'NZD', 'JPY', 'CNY', 'HKD', 'SGD', 'AED', 'INR', 'SEK', 'NOK', 'DKK', 'PLN', 'CZK', 'TRY', 'ZAR', 'ILS', 'KRW'];
+const ASSET_CATS = ['Cash & bank', 'Investments', 'Crypto', 'Real estate', 'Business', 'Precious metals', 'Vehicles', 'Watches & jewellery', 'Art & collectibles', 'Other'];
+const DEBT_CATS = ['Mortgage', 'Loan', 'Credit card', 'Taxes owed', 'Other debt'];
+const TR_COLORS = ['#c9a45c', '#ecd9a6', '#7fae8a', '#5aa6e0', '#c77dff', '#e6a23c', '#b0743f', '#8c96a8', '#c9675f', '#4fd1c5', '#9c7a3c', '#f687b3'];
+const tCfg = () => ({ base: 'USD', target: '', acc: {}, home: true, portfolio: true, ...misc('treasury') });
+UI.discreet = (() => { try { return localStorage.getItem('em-discreet') === '1'; } catch (e) { return false; } })();
+UI.trRange = '3M'; UI.fxTried = {};
+/* currencies: Yahoo "XXX=X" is units of XXX per 1 USD; some quotes come in minor units (pence) */
+const MINOR_CUR = { GBp: ['GBP', 100], GBX: ['GBP', 100], ZAc: ['ZAR', 100], ILA: ['ILS', 100] };
+const normCur = c => MINOR_CUR[c] || [String(c || 'USD').toUpperCase(), 1];
+const fxSym = c => c + '=X';
+let FXC = (() => { try { return JSON.parse(localStorage.getItem('em-fx') || '{}').r || {}; } catch (e) { return {}; } })();
+function perUSD(c) { if (c === 'USD') return 1; const q = UI.quotes[fxSym(c)]; return q && q.price > 0 ? q.price : (FXC[c] || null); }
+function fxRemember() {
+  let ch = false;
+  Object.entries(UI.quotes).forEach(([k, q]) => { const m = k.match(/^([A-Z]{3})=X$/); if (m && q && q.price > 0 && FXC[m[1]] !== q.price) { FXC[m[1]] = q.price; ch = true; } });
+  if (ch) try { localStorage.setItem('em-fx', JSON.stringify({ t: Date.now(), r: FXC })); } catch (e) { }
+}
+function conv(v, from, to) {
+  if (v == null || !isFinite(v)) return null;
+  const [f, d] = normCur(from); v = v / d; to = normCur(to)[0];
+  if (f === to) return v;
+  const a = perUSD(f), b = perUSD(to);
+  return a && b ? v / a * b : null;
+}
+function fmtCur(v, cur, o = {}) {
+  if (v == null || !isFinite(v)) return '–';
+  const whole = o.round || Math.abs(v) >= 10000;
+  try { return new Intl.NumberFormat('en-US', { style: 'currency', currency: normCur(cur)[0], minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 }).format(v); }
+  catch (e) { return normCur(cur)[0] + ' ' + Math.round(v).toLocaleString('en-US'); }
+}
+const tm = (v, o) => UI.discreet ? '••••••' : fmtCur(v, tCfg().base, o);
+const curOpts = sel => CURS.concat(CURS.includes(sel) ? [] : [sel]).map(c => `<option ${c === sel ? 'selected' : ''}>${esc(c)}</option>`).join('');
+const trSym = x => String(x.sym || '').trim().toUpperCase();
+const EYE = on => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>${on ? '<path d="M4 20L20 4"/>' : ''}</svg>`;
+const eyeBtn = () => `<button class="iconbtn" data-act="discreet" aria-label="${UI.discreet ? 'Show amounts' : 'Hide amounts'}" style="color:var(--gold)">${EYE(UI.discreet)}</button>`;
+function curNeeded() {
+  const c = tCfg(), s = new Set([normCur(c.base)[0]]);
+  all('treasury').forEach(x => { const q = trSym(x) && num(x.qty) != null ? UI.quotes[trSym(x)] : null; s.add(normCur(q && q.cur ? q.cur : (x.cur || c.base))[0]); });
+  if (c.portfolio !== false) all('holdings').forEach(x => { const q = liveQ(x); s.add(normCur(q && q.cur ? q.cur : 'USD')[0]); });
+  all('payouts').forEach(p => s.add(normCur(p.cur || 'USD')[0]));
+  s.delete('USD'); return [...s];
+}
+function treasurySyms() { return all('treasury').filter(x => trSym(x)).map(trSym).concat(curNeeded().map(fxSym)); }
+function fxMissing() {
+  const now = Date.now(), out = curNeeded().map(fxSym).filter(s => !(UI.quotes[s] && UI.quotes[s].price > 0) && !(now - (UI.fxTried[s] || 0) < 10 * 60e3)).slice(0, 30);
+  out.forEach(s => UI.fxTried[s] = now); return out;
+}
+const trNeedsLive = () => all('treasury').some(x => trSym(x)) || (tCfg().portfolio !== false && all('holdings').length > 0) || curNeeded().length > 0;
+const accCounted = (a, c = tCfg()) => c.acc && Object.prototype.hasOwnProperty.call(c.acc, a.id) ? !!c.acc[a.id] : ['Personal', 'Crypto', 'Other'].includes(a.type);
+function treasury() {
+  const c = tCfg(), base = normCur(c.base)[0], lines = [];
+  all('treasury').forEach(x => {
+    const debt = x.kind === 'debt', s = trSym(x), qty = num(x.qty), q = s && qty != null ? UI.quotes[s] : null;
+    let v = null, cur = x.cur || base, live = false;
+    if (q && q.price != null) { v = qty * q.price; cur = q.cur || 'USD'; live = true; }
+    else if (num(x.value) != null) v = num(x.value);
+    lines.push({ id: x.id, kind: debt ? 'debt' : 'asset', cat: x.cat || (debt ? 'Other debt' : 'Other'), name: x.name || '—', v: v == null ? null : conv(v, cur, base), orig: v, cur: normCur(cur)[0], live, x });
+  });
+  let port = null;
+  if (c.portfolio !== false && all('holdings').length) {
+    let tot = 0; const h = all('holdings');
+    h.forEach(x => { const q = liveQ(x), p = q ? q.price : (num(x.price) ?? num(x.cost)); if (p == null) return; const b = conv((num(x.qty) || 0) * p, q && q.cur ? q.cur : 'USD', base); if (b != null) tot += b; });
+    port = { kind: 'asset', cat: 'Portfolio', name: 'Portfolio', n: h.length, v: tot, auto: 'portfolio' }; lines.push(port);
+  }
+  const accs = all('accounts').sort((a, b) => (a.name || '').localeCompare(b.name || '')).map(a => { const bal = (num(a.start) || 0) + computeStats(tradesFiltered(a.id)).net; return { a, bal, v: conv(bal, 'USD', base), on: accCounted(a, c) }; });
+  accs.filter(x => x.on && x.v != null).forEach(x => lines.push({ kind: 'asset', cat: 'Trading accounts', name: x.a.name, v: x.v, auto: 'account' }));
+  const counted = lines.filter(l => l.v != null);
+  const assets = sum(counted.filter(l => l.kind === 'asset').map(l => l.v)), debts = sum(counted.filter(l => l.kind === 'debt').map(l => l.v));
+  return { base, c, lines, accs, port, assets, debts, net: assets - debts, has: counted.length > 0 || all('treasury').length > 0 };
+}
+/* daily history: one snapshot per day in S.nw (id = date) */
+const nwConv = s => s ? conv(s.v, s.base || 'USD', normCur(tCfg().base)[0]) : null;
+function nwPrevSnap(before = today()) { const ks = Object.keys(S.nw).filter(k => k < before).sort(); const k = ks[ks.length - 1]; return k ? { d: k, v: nwConv(S.nw[k]) } : null; }
+function nwAt(date) { const ks = Object.keys(S.nw).filter(k => k <= date).sort(); const k = ks[ks.length - 1]; return k ? nwConv(S.nw[k]) : null; }
+const trReady = t => !!SYNC.fresh && t.has && (!trNeedsLive() || UI.quotesAt > 0);
+let nwPutAt = 0;
+function treasuryTick(t) {
+  if (trNeedsLive()) refreshQuotes();
+  if (!trReady(t)) return;
+  const d = today(), cur = S.nw[d], v = Math.round(t.net * 100) / 100;
+  const same = cur && cur.base === t.base && Math.abs(cur.v - v) <= Math.max(1, Math.abs(v) * 5e-4);
+  if (!same && (!cur || cur.base !== t.base || Date.now() - nwPutAt > 10 * 60e3)) {
+    nwPutAt = Date.now(); const snap = { v, a: Math.round(t.assets), d: Math.round(t.debts), base: t.base, t: Date.now() };
+    setTimeout(() => put('nw', d, snap), 0);
+  }
+  setTimeout(() => mintCheck(t), 0);
+}
+
+/* ---------- The Mint: a coin for each net-worth milestone, kept forever ---------- */
+const MINT = [1e4, 2.5e4, 5e4, 1e5, 2.5e5, 5e5, 1e6, 2.5e6, 5e6, 1e7, 2.5e7, 5e7, 1e8];
+const mintLabel = v => v >= 1e6 ? (v / 1e6) + 'M' : (v / 1e3) + 'K';
+const mintState = () => ({ coins: {}, ...misc('mint') });
+const roman = n => { let r = ''; [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].forEach(([v, s]) => { while (n >= v) { r += s; n -= v; } }); return r; };
+const COIN_METAL = v => v >= 1e7 ? ['#ffffff', '#c3ccd8', '#56606d'] : v >= 1e6 ? ['#fbefc8', '#c9a45c', '#5e4519'] : v >= 1e5 ? ['#ffffff', '#c9ced6', '#5f656e'] : ['#f2cfa4', '#b0743f', '#4e2c12'];
+let svgN = 0;
+function coinSVG(v, coin) {
+  const [a, b, c] = COIN_METAL(v), g = 'cn' + (++svgN), yr = coin && coin.d ? roman(+coin.d.slice(0, 4)) : '';
+  return `<div class="coin ${coin ? '' : 'lock'}"><svg viewBox="0 0 100 100"><defs><radialGradient id="${g}" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>
+   <path id="${g}t" d="M21 50a29 29 0 0 1 58 0"/><path id="${g}b" d="M14.5 50a35.5 35.5 0 0 0 71 0"/></defs>
+   <circle cx="50" cy="50" r="49" fill="url(#${g})"/><circle cx="50" cy="50" r="47.2" fill="none" stroke="${c}" stroke-width="2.6" stroke-dasharray="1.1 1.5" opacity=".75"/>
+   <circle cx="50" cy="50" r="41.5" fill="none" stroke="${c}" stroke-width=".8"/><circle cx="50" cy="50" r="27" fill="#070605" stroke="${c}" stroke-width="1.2"/>
+   <text font-family="Cinzel,serif" font-weight="700" font-size="10.5" letter-spacing="1.5" fill="${c}"><textPath href="#${g}t" startOffset="50%" text-anchor="middle">${mintLabel(v)}</textPath></text>
+   ${yr ? `<text font-family="Cinzel,serif" font-size="7" letter-spacing="1.6" fill="${c}"><textPath href="#${g}b" startOffset="50%" text-anchor="middle">${yr}</textPath></text>` : ''}</svg><i class="em"></i></div>`;
+}
+function mintCelebrate(v, base, n) {
+  celebrating = true;
+  const el = document.createElement('div'); el.className = 'celebrate';
+  el.innerHTML = `<div class="eyebrow">The Mint</div><div class="coinwrap">${coinSVG(v, { d: today() })}</div>
+    <h1 style="font-size:28px;margin-top:10px">${mintLabel(v)} minted</h1><p class="mute">Your net worth crossed ${fmtCur(v, base, { round: true })}${n > 1 ? ` · ${n} coins minted` : ''}. This coin is yours forever.</p>
+    <button class="btn pri" style="margin-top:14px">Continue, Emperor</button>`;
+  coronate(el, () => { celebrating = false; });
+}
+function mintCheck(t) {
+  if (!trReady(t) || celebrating) return;
+  const st = mintState(), fresh = MINT.filter(v => t.net >= v && !st.coins[v]);
+  if (!fresh.length) return;
+  const coins = { ...st.coins }; fresh.forEach(v => coins[v] = { d: today(), base: t.base });
+  put('misc', 'mint', { ...st, coins });
+  mintCelebrate(fresh[fresh.length - 1], t.base, fresh.length);
+}
+ACT.mintReplay = d => { const st = mintState(), coin = st.coins[d.v]; if (!coin || celebrating) return; celebrating = true;
+  const el = document.createElement('div'); el.className = 'celebrate';
+  el.innerHTML = `<div class="eyebrow">The Mint</div><div class="coinwrap">${coinSVG(+d.v, coin)}</div><h1 style="font-size:28px;margin-top:10px">${mintLabel(+d.v)}</h1><p class="mute">Minted ${fmtDate(coin.d, { day: 'numeric', month: 'long', year: 'numeric' })}, when your net worth first crossed ${fmtCur(+d.v, coin.base || 'USD', { round: true })}.</p><button class="btn pri" style="margin-top:14px">Continue, Emperor</button>`;
+  coronate(el, () => { celebrating = false; }); };
+function mintCard() {
+  const st = mintState(), n = Object.keys(st.coins).length;
+  return `<div class="card"><h2>THE MINT</h2><p class="small mute" style="margin:-4px 0 12px">A coin for each net-worth milestone in your Treasury. It's minted the first time you cross it, and it stays yours even if the number dips. ${n ? n + ' of ' + MINT.length + ' minted.' : ''}</p>
+   <div class="coins">${MINT.map(v => `<div class="coincell" ${st.coins[v] ? `data-act="mintReplay" data-v="${v}"` : ''}>${coinSVG(v, st.coins[v])}<div class="d">${st.coins[v] ? fmtDate(st.coins[v].d, { day: 'numeric', month: 'short', year: '2-digit' }) : mintLabel(v)}</div></div>`).join('')}</div></div>`;
+}
+
+/* ---------- Treasury page ---------- */
+function nwChart(range) {
+  const base = normCur(tCfg().base)[0], days = { '1M': 31, '3M': 92, '1Y': 366 }[range] || 1e5, from = addDays(today(), -days);
+  const pts = Object.keys(S.nw).filter(k => k >= from).sort().map(k => ({ d: k, v: nwConv(S.nw[k]) })).filter(p => p.v != null);
+  if (pts.length < 2) return '<div class="empty small" style="padding:18px 6px">Your history starts here. The Treasury records your net worth each day you open the app.</div>';
+  const W = 320, H = 120, P = 4, vs = pts.map(p => p.v), min = Math.min(...vs), max = Math.max(...vs), span = max - min || Math.abs(max) * .05 || 1;
+  const t0 = parseD(pts[0].d).getTime(), tw = parseD(pts[pts.length - 1].d).getTime() - t0 || 1;
+  const xy = pts.map(p => [P + (parseD(p.d).getTime() - t0) / tw * (W - 2 * P), P + (1 - (p.v - min) / span) * (H - 2 * P)]);
+  const line = xy.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+  const g = 'nw' + (++svgN);
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:150px;display:block"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd9a6" stop-opacity=".26"/><stop offset="1" stop-color="#ecd9a6" stop-opacity="0"/></linearGradient></defs>
+   <path d="${line}L${xy[xy.length - 1][0].toFixed(1)} ${H}L${xy[0][0].toFixed(1)} ${H}Z" fill="url(#${g})"/><path d="${line}" fill="none" stroke="#ecd9a6" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+   <div class="row tiny mute" style="margin-top:6px"><span>${fmtDate(pts[0].d, { day: 'numeric', month: 'short' })}</span><span class="sp"></span><span>${UI.discreet ? '' : 'Low ' + fmtCur(min, base, { round: true }) + ' · High ' + fmtCur(max, base, { round: true })}</span><span class="sp"></span><span>${fmtDate(pts[pts.length - 1].d, { day: 'numeric', month: 'short' })}</span></div>`;
+}
+const nwChange = t => { const p = nwPrevSnap(); if (!p || p.v == null) return null; return { d: p.d, abs: t.net - p.v, rel: p.v ? (t.net - p.v) / Math.abs(p.v) : null }; };
+const chgTxt = ch => ch ? `<span class="${cls(ch.abs)}">${ch.abs >= 0 ? '▲' : '▼'} ${tm(Math.abs(ch.abs))}${ch.rel != null ? ` (${(Math.abs(ch.rel) * 100).toFixed(2)}%)` : ''}</span> <span class="mute">${ch.d === addDays(today(), -1) ? 'since yesterday' : 'since ' + fmtDate(ch.d, { day: 'numeric', month: 'short' })}</span>` : '';
+VIEWS.treasury = () => {
+  const t = treasury(), c = t.c, base = t.base; treasuryTick(t);
+  const ch = nwChange(t), tg = num(c.target), st = mintState(), nCoins = Object.keys(st.coins).length, next = MINT.find(v => !st.coins[v] && v > t.net);
+  const own = t.lines.filter(l => l.id), assets = own.filter(l => l.kind === 'asset'), debts = own.filter(l => l.kind === 'debt');
+  const row = l => `<div class="tr-row" data-act="editTr" data-id="${l.id}"><div class="nm"><div>${esc(l.name)}</div><div class="tiny mute">${l.live ? `<span class="dot on"></span> Live · ${esc(l.x.qty)} × ${esc(trSym(l.x))}` : l.x.updated ? 'Valued ' + fmtDate(l.x.updated, { day: 'numeric', month: 'short', year: 'numeric' }) : ''}${l.x.note ? ' · ' + esc(l.x.note) : ''}</div></div>
+    <div class="vv ${l.kind === 'debt' ? 'neg' : ''}">${l.v == null ? (l.orig != null ? (UI.discreet ? '••••••' : fmtCur(l.orig, l.cur)) + '<div class="tiny mute">converting…</div>' : '<span class="tiny mute">No price yet</span>') : (l.kind === 'debt' ? '−' : '') + tm(l.v)}${l.v != null && l.cur !== base && !UI.discreet ? `<div class="tiny mute">${fmtCur(l.orig, l.cur)}</div>` : ''}</div></div>`;
+  const grouped = (ls, cats) => cats.filter(k => ls.some(l => l.cat === k)).concat([...new Set(ls.map(l => l.cat))].filter(k => !cats.includes(k)))
+    .map(k => `<div class="ogh"><span>${esc(k.toUpperCase())}</span><span class="mute">${tm(sum(ls.filter(l => l.cat === k).map(l => l.v || 0)))}</span></div><div class="list">${ls.filter(l => l.cat === k).sort((a, b) => (b.v || 0) - (a.v || 0)).map(row).join('')}</div>`).join('');
+  const alloc = {}; t.lines.filter(l => l.kind === 'asset' && l.v > 0).forEach(l => alloc[l.cat] = (alloc[l.cat] || 0) + l.v);
+  const al = Object.entries(alloc).sort((a, b) => b[1] - a[1]);
+  const T = tribTotals();
+  return `<div class="pagehead"><div><div class="eyebrow">Wealth</div><h1>The Treasury</h1></div><div class="row">${eyeBtn()}<button class="btn pri sm" data-act="editTr" data-k="asset">${ICON.plus} Asset</button></div></div>
+  <div class="card gold treahero"><div class="eyebrow">Net worth</div><div class="nwbig">${tm(t.net)}</div>
+   <div class="small" style="margin-top:6px">${ch ? chgTxt(ch) : '<span class="mute">Today\'s change shows from tomorrow</span>'}</div>
+   <div class="row small" style="justify-content:center;gap:22px;margin-top:14px"><span class="mute">Assets <b class="goldt">${tm(t.assets)}</b></span><span class="mute">Debts <b style="color:var(--text)">${tm(t.debts)}</b></span></div>
+   ${tg ? `<div class="bar" style="margin-top:16px"><i style="width:${Math.max(1, Math.min(100, t.net / tg * 100))}%"></i></div><div class="tiny mute" style="margin-top:6px">${Math.max(0, Math.round(t.net / tg * 100))}% of your ${tm(tg, { round: true })} target${t.net < tg ? ' · ' + tm(tg - t.net, { round: true }) + ' to go' : ' · reached 👑'}</div>` : '<button class="btn sm ghost" data-act="trFocus" style="margin-top:12px">Set a target</button>'}
+   <div class="tiny" style="margin-top:12px;cursor:pointer" data-go="trophies"><span class="goldt">The Mint</span> <span class="mute">· ${nCoins} coin${nCoins === 1 ? '' : 's'}${next ? ' · next ' + mintLabel(next) + (UI.discreet ? '' : ' (' + Math.max(0, Math.floor(t.net / next * 100)) + '%)') : ''}</span></div></div>
+  <div class="card"><div class="row"><h2 style="margin:0">History</h2><span class="sp"></span><div class="seg">${['1M', '3M', '1Y', 'All'].map(k => `<button class="${UI.trRange === k ? 'on' : ''}" data-act="trRange" data-k="${k}">${k}</button>`).join('')}</div></div><div style="margin-top:12px">${nwChart(UI.trRange)}</div></div>
+  ${al.length ? `<div class="card"><h2>Allocation</h2><div style="display:flex;height:8px;overflow:hidden">${al.map(([k, v], i) => `<div style="width:${v / t.assets * 100}%;background:${TR_COLORS[i % TR_COLORS.length]}"></div>`).join('')}</div>
+   <div class="row wrap small" style="margin-top:10px;gap:12px">${al.map(([k, v], i) => `<span><span class="dot" style="background:${TR_COLORS[i % TR_COLORS.length]}"></span> ${esc(k)} ${pct(v / t.assets, 0)}</span>`).join('')}</div></div>` : ''}
+  <div class="card" style="padding:8px 18px 12px"><div class="row" style="padding:10px 0 4px"><h2 style="margin:0">Assets</h2><span class="sp"></span><button class="btn sm" data-act="editTr" data-k="asset">${ICON.plus} Asset</button></div>
+   ${assets.length ? grouped(assets, ASSET_CATS) : '<div class="empty small">Add what you own: bank accounts, property, crypto, watches, a business… For crypto, stocks or gold, add a ticker and the value updates itself.</div>'}</div>
+  <div class="card" style="padding:8px 18px 12px"><div class="row" style="padding:10px 0 4px"><h2 style="margin:0">Debts</h2><span class="sp"></span><button class="btn sm" data-act="editTr" data-k="debt">${ICON.plus} Debt</button></div>
+   ${debts.length ? grouped(debts, DEBT_CATS) : '<div class="empty small">No debts recorded.</div>'}</div>
+  <div class="card"><h2>From the Trading Desk</h2><div class="list">
+   ${all('holdings').length ? `<div class="tr-row"><div class="nm" data-act="trOpen" data-k="portfolio" style="cursor:pointer"><div>Portfolio</div><div class="tiny mute">${all('holdings').length} position${all('holdings').length === 1 ? '' : 's'} · live prices</div></div><div class="vv">${t.port ? tm(t.port.v) : '–'}</div><button class="sw ${c.portfolio !== false ? 'on' : ''}" data-act="trFlag" data-k="portfolio" aria-label="Count portfolio"></button></div>` : ''}
+   ${t.accs.map(x => `<div class="tr-row"><div class="nm"><div>${esc(x.a.name)}</div><div class="tiny mute">${esc(x.a.type || '')} · balance ${UI.discreet ? '••••' : money(x.bal)}</div></div><span class="tiny ${x.on ? 'goldt' : 'mute'}">${x.on ? 'Counted' : 'Not counted'}</span><button class="sw ${x.on ? 'on' : ''}" data-act="tAccT" data-id="${x.a.id}" aria-label="Count this account"></button></div>`).join('')}
+   ${!all('holdings').length && !t.accs.length ? '<div class="empty small">Your portfolio and trading accounts show up here.</div>' : ''}</div>
+   ${t.accs.some(x => ['Prop firm', 'Demo'].includes(x.a.type)) ? '<div class="tiny mute" style="margin-top:8px">Prop firm and demo balances aren\'t your own money, so they\'re not counted unless you switch them on. Your payouts are: log them as Tribute.</div>' : ''}</div>
+  <div class="card" data-act="trOpen" data-k="tribute" style="cursor:pointer"><div class="row"><h2 style="margin:0">Tribute</h2><span class="sp"></span><span class="small mute">Open →</span></div>
+   ${T.n ? `<div class="grid g2 keep" style="gap:10px;margin-top:10px"><div class="stat"><div class="k">This year</div><div class="v">${UI.discreet ? '••••' : money(T.year)}</div></div><div class="stat"><div class="k">Lifetime</div><div class="v">${UI.discreet ? '••••' : money(T.life)}</div></div></div>` : '<div class="small mute" style="margin-top:8px">Log every payout and profit withdrawal. It\'s the money trading has actually paid you.</div>'}</div>
+  <div class="card"><h2>Treasury settings</h2><div class="grid g2 keep" style="gap:10px"><div><label class="f">Base currency</label><select data-chg="trBase">${curOpts(base)}</select></div>
+   <div><label class="f">Target net worth</label><input type="number" inputmode="decimal" id="tr-target" data-chg="trTarget" value="${esc(c.target || '')}" placeholder="e.g. 1000000"></div></div>
+   <div class="toggle"><span>Show on the Today screen</span><button class="sw ${c.home !== false ? 'on' : ''}" data-act="trFlag" data-k="home"></button></div>
+   <div class="tiny mute">Other currencies are converted at live exchange rates. Tap the eye to hide every amount.</div></div>`;
+};
+function treasuryCard() {
+  const c = tCfg(); if (c.home === false) return '';
+  const t = treasury();
+  if (!t.has) return `<button class="card treacta" data-go="treasury"><span class="seal" style="width:44px;height:44px;font-size:19px;margin:0;flex-shrink:0">B</span><span style="flex:1;text-align:left"><span class="eyebrow">The Treasury</span><span class="small mute" style="display:block;margin-top:3px">Add what you own. Your net worth appears here every morning.</span></span><span class="goldt">→</span></button>`;
+  treasuryTick(t);
+  const ch = nwChange(t), tg = num(c.target);
+  return `<div class="card treacard" data-go="treasury"><div class="row"><span style="width:34px"></span><span class="sp"></span><div class="eyebrow">The Treasury</div><span class="sp"></span>${eyeBtn()}</div>
+   <div class="tval">${tm(t.net)}</div><div class="small" style="margin-top:4px">${ch ? chgTxt(ch) : '<span class="mute">Net worth</span>'}</div>
+   ${tg ? `<div class="bar" style="margin:14px auto 0;max-width:260px"><i style="width:${Math.max(1, Math.min(100, t.net / tg * 100))}%"></i></div><div class="tiny mute" style="margin-top:6px">${Math.max(0, Math.round(t.net / tg * 100))}% of target</div>` : ''}</div>`;
+}
+ACT.discreet = () => { UI.discreet = !UI.discreet; try { localStorage.setItem('em-discreet', UI.discreet ? '1' : '0'); } catch (e) { } render(); };
+ACT.trRange = d => { UI.trRange = d.k; render(); };
+ACT.trBase = (d, el) => { el.blur(); put('misc', 'treasury', { ...tCfg(), base: el.value }); UI.quotesAt = 0; refreshQuotes(true); };
+ACT.trTarget = (d, el) => { const v = el.value.trim(); if (v === String(tCfg().target || '')) return; put('misc', 'treasury', { ...tCfg(), target: v }); toast('Target saved'); };
+ACT.trFocus = () => { const el = $('#tr-target'); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => el.focus(), 350); } };
+ACT.trFlag = d => { const c = tCfg(); put('misc', 'treasury', { ...c, [d.k]: c[d.k] === false }); };
+ACT.tAccT = d => { const c = tCfg(), a = S.accounts[d.id]; if (!a) return; put('misc', 'treasury', { ...c, acc: { ...(c.acc || {}), [d.id]: !accCounted(a, c) } }); };
+ACT.trOpen = d => { UI.tTab = d.k; go('trading'); };
+ACT.editTr = d => {
+  const debt = d.k === 'debt', x = d.id ? S.treasury[d.id] : { kind: debt ? 'debt' : 'asset', cat: debt ? 'Loan' : 'Cash & bank', cur: normCur(tCfg().base)[0] };
+  if (!x) return;
+  const cats = sel => `<optgroup label="Assets">${ASSET_CATS.map(k => `<option ${k === sel ? 'selected' : ''}>${k}</option>`).join('')}</optgroup><optgroup label="Debts">${DEBT_CATS.map(k => `<option ${k === sel ? 'selected' : ''}>${k}</option>`).join('')}</optgroup>`;
+  openModal(mh(d.id ? esc(x.name || 'Edit') : debt ? 'Add a debt' : 'Add an asset') + `<label class="f">Name</label><input type="text" name="name" value="${esc(x.name || '')}" placeholder="${debt ? 'Mortgage, car loan…' : 'Bank account, apartment, Rolex, Bitcoin…'}">
+   <label class="f">Category</label><select name="cat">${cats(x.cat)}</select>
+   <div class="grid g2 keep" style="gap:10px"><div><label class="f">${debt || x.kind === 'debt' ? 'Amount owed' : 'Value'}</label><input type="number" step="any" inputmode="decimal" name="value" value="${esc(x.value || '')}"></div><div><label class="f">Currency</label><select name="cur">${curOpts(x.cur || normCur(tCfg().base)[0])}</select></div></div>
+   <div class="card" style="margin:14px 0 0;padding:12px 14px"><div class="small"><b>Live value</b> <span class="mute">(optional)</span></div><div class="tiny mute" style="margin-top:2px">For crypto, stocks or gold: add the ticker and how many you hold. The value then updates itself, and the value above is only a fallback.</div>
+    <div class="grid g2 keep" style="gap:10px"><div><label class="f">Ticker</label><input type="text" name="sym" value="${esc(x.sym || '')}" placeholder="BTC-USD, AAPL, GC=F" autocapitalize="characters"></div><div><label class="f">Quantity</label><input type="number" step="any" inputmode="decimal" name="qty" value="${esc(x.qty || '')}"></div></div></div>
+   <label class="f">Note</label><input type="text" name="note" value="${esc(x.note || '')}" placeholder="Where it's held, account number ending…">
+   <div class="actions">${d.id ? '<button class="btn danger" id="tr-del">Delete</button><span class="sp"></span>' : ''}<button class="btn" data-act="close">Cancel</button><button class="btn pri" id="tr-s">Save</button></div>`, m => {
+    m.querySelector('#tr-s').onclick = () => {
+      const name = fv(m, 'name'), cat = fv(m, 'cat'), value = fv(m, 'value'), sym = fv(m, 'sym').toUpperCase(), qty = fv(m, 'qty');
+      if (!name) { toast('Give it a name'); return; }
+      if (num(value) == null && !(sym && num(qty) != null)) { toast('Enter a value, or a ticker and quantity'); return; }
+      put('treasury', x.id || uid(), { ...x, name, cat, kind: DEBT_CATS.includes(cat) ? 'debt' : 'asset', value, cur: fv(m, 'cur'), sym, qty, note: fv(m, 'note'), updated: value !== (x.value || '') || !x.updated ? today() : x.updated });
+      closeModal(); if (sym || !perUSD(normCur(fv(m, 'cur'))[0])) { UI.quotesAt = 0; refreshQuotes(true); }
+    };
+    const dl = m.querySelector('#tr-del'); if (dl) dl.onclick = () => confirmBox('Remove “' + (x.name || '') + '” from the Treasury?', () => del('treasury', x.id), 'Remove');
+  });
+};
+
+/* ---------- Tribute: payouts and profit withdrawals ---------- */
+const tribUSD = p => conv(num(p.amount) || 0, p.cur || 'USD', 'USD') ?? 0;
+function tribTotals(from, to) {
+  const y = today().slice(0, 4), ps = all('payouts');
+  const inR = p => (!from || (p.date || '') >= from) && (!to || (p.date || '') <= to);
+  return { year: sum(ps.filter(p => (p.date || '').startsWith(y)).map(tribUSD)), life: sum(ps.map(tribUSD)), range: sum(ps.filter(inR).map(tribUSD)), nRange: ps.filter(inR).length, n: ps.length, ps };
+}
+function tTribute() {
+  const T = tribTotals(), ps = T.ps.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.t || 0) - (a.t || 0));
+  const months = []; let [y, mo] = today().slice(0, 7).split('-').map(Number);
+  for (let i = 0; i < 12; i++) { months.unshift(y + '-' + pad(mo)); mo--; if (mo < 1) { mo = 12; y--; } }
+  const byM = months.map(k => sum(ps.filter(p => (p.date || '').startsWith(k)).map(tribUSD))), mx = Math.max(1, ...byM);
+  const big = ps.length ? Math.max(...ps.map(tribUSD)) : 0;
+  return `<div class="row" style="margin-bottom:12px"><span class="mute small">Every payout and withdrawal. The money trading has actually paid you.</span><span class="sp"></span><button class="btn sm pri" data-act="editPay">${ICON.plus} Tribute</button></div>
+  <div class="grid g3 keep">${statCard('This year', money(T.year))}${statCard('Lifetime', money(T.life))}${statCard('Payouts', T.n, T.n ? 'largest ' + money(big) : '')}</div>
+  ${ps.length ? `<div class="card"><h2>Last 12 months</h2><div style="display:flex;gap:5px;align-items:flex-end;height:96px">${byM.map((v, i) => `<div style="flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center" title="${months[i]} ${money(v)}"><div style="width:72%;height:${v ? Math.max(3, v / mx * 100) : 0}%;background:var(--foil)"></div></div>`).join('')}</div>
+   <div style="display:flex;gap:5px;margin-top:6px">${months.map(k => `<div class="tiny mute" style="flex:1;text-align:center">${MONTHS[+k.slice(5) - 1][0]}</div>`).join('')}</div></div>
+  <div class="card" style="padding:6px 18px"><div class="list">${ps.map(p => `<div class="tr-row" data-act="editPay" data-id="${p.id}"><div class="nm"><div>${esc(p.src || (S.accounts[p.acc] && S.accounts[p.acc].name) || 'Payout')}</div><div class="tiny mute">${fmtDate(p.date || today(), { day: 'numeric', month: 'short', year: 'numeric' })}${p.src && S.accounts[p.acc] ? ' · ' + esc(S.accounts[p.acc].name) : ''}${p.dep && S.treasury[p.dep] ? ' · into ' + esc(S.treasury[p.dep].name) : ''}${p.note ? ' · ' + esc(p.note) : ''}</div></div><div class="vv pos">+${fmtCur(num(p.amount), p.cur || 'USD')}</div></div>`).join('')}</div></div>`
+  : '<div class="card empty">No tribute logged yet. Add each payout and profit withdrawal, and watch the total grow.</div>'}`;
+}
+ACT.editPay = d => {
+  const p = d.id ? S.payouts[d.id] : { date: today(), cur: 'USD' };
+  if (!p) return;
+  const accs = all('accounts').sort((a, b) => (a.name || '').localeCompare(b.name || '')), cash = all('treasury').filter(x => x.kind !== 'debt' && !trSym(x));
+  openModal(mh(d.id ? 'Tribute' : 'Log tribute') + `<div class="grid g2 keep" style="gap:10px"><div><label class="f">Amount</label><input type="number" step="any" inputmode="decimal" name="amount" value="${esc(p.amount || '')}"></div><div><label class="f">Currency</label><select name="cur">${curOpts(p.cur || 'USD')}</select></div>
+   <div><label class="f">Date</label><input type="date" name="date" value="${esc(p.date || today())}"></div><div><label class="f">Account</label><select name="acc"><option value="">—</option>${accs.map(a => `<option value="${a.id}" ${p.acc === a.id ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select></div></div>
+   <label class="f">Source</label><input type="text" name="src" value="${esc(p.src || '')}" placeholder="e.g. Topstep payout #3">
+   ${!d.id && cash.length ? `<label class="f">Deposit into the Treasury</label><select name="dep"><option value="">Don't add it</option>${cash.map(x => `<option value="${x.id}">${esc(x.name)} · ${esc(x.cur || normCur(tCfg().base)[0])}</option>`).join('')}</select><div class="tiny mute" style="margin-top:4px">Adds the amount to that asset's value.</div>` : ''}
+   ${d.id && p.dep && S.treasury[p.dep] ? `<div class="tiny mute" style="margin-top:10px">Added to ${esc(S.treasury[p.dep].name)} when it was logged.</div>` : ''}
+   <label class="f">Note</label><input type="text" name="note" value="${esc(p.note || '')}">
+   <div class="actions">${d.id ? '<button class="btn danger" id="p-del">Delete</button><span class="sp"></span>' : ''}<button class="btn" data-act="close">Cancel</button><button class="btn pri" id="p-s">Save</button></div>`, m => {
+    m.querySelector('#p-s').onclick = () => {
+      const amount = fv(m, 'amount'); if (!(num(amount) > 0)) { toast('Enter the amount'); return; }
+      const rec = { ...p, amount, cur: fv(m, 'cur'), date: fv(m, 'date') || today(), acc: fv(m, 'acc'), src: fv(m, 'src'), note: fv(m, 'note'), t: p.t || Date.now() };
+      const dep = d.id ? '' : fv(m, 'dep');
+      if (dep && S.treasury[dep]) {
+        const x = S.treasury[dep], add = conv(num(amount), rec.cur, x.cur || tCfg().base);
+        if (add == null) { toast('No exchange rate yet. Try again in a moment.'); return; }
+        put('treasury', dep, { ...x, value: String(Math.round(((num(x.value) || 0) + add) * 100) / 100), updated: today() }); rec.dep = dep;
+      }
+      put('payouts', p.id || uid(), rec); closeModal(); toast(d.id ? 'Saved' : 'Tribute received 👑');
+      if (!perUSD(normCur(rec.cur)[0])) { UI.quotesAt = 0; refreshQuotes(true); }
+    };
+    const dl = m.querySelector('#p-del'); if (dl) dl.onclick = () => confirmBox('Delete this tribute? Anything it added to your Treasury stays there.', () => del('payouts', p.id));
+  });
+};
+
+/* ---------- Sentinels: watchlist targets become push alerts (checked by the server every minute) ---------- */
+const priceTxt = v => v == null || !isFinite(v) ? '–' : Math.abs(v) >= 1000 ? v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : Math.abs(v) >= 10 ? v.toFixed(2) : v.toFixed(4);
+function armSentinel(rec) {
+  rec.armedAt = Date.now(); delete rec.hitAt; delete rec.hitPrice; delete rec.dir; delete rec.ref;
+  const q = UI.quotes[dataSym(rec)], tg = num(rec.target);
+  if (q && q.price != null && tg != null) { rec.dir = tg >= q.price ? 'up' : 'down'; rec.ref = q.price; }
+  return rec;
+}
+function sentinelLine(x) {
+  const tg = num(x.target); if (tg == null) return '';
+  if (x.hitAt) return `<div class="row wrap" style="margin-top:8px;gap:6px"><span class="pill g">🎯 Hit ${fmtDate(ymd(wall(x.hitAt)), { day: 'numeric', month: 'short' })} ${hhmm(x.hitAt)}${x.hitPrice ? ' · ' + priceTxt(x.hitPrice) : ''}</span><button class="btn sm ghost" data-act="rearm" data-id="${x.id}">Re-arm</button></div>`;
+  return `<div class="tiny mute" style="margin-top:6px">🎯 Sentinel on guard${x.dir === 'up' ? ' · alerts at ▲ ' : x.dir === 'down' ? ' · alerts at ▼ ' : ' · '}${priceTxt(tg)}</div>`;
+}
+ACT.rearm = d => { const x = S.watch[d.id]; if (!x) return; put('watch', x.id, armSentinel({ ...x })); toast('Sentinel re-armed 🎯'); };
+
+/* ---------- Lesson of the day: one key lesson from your library ---------- */
+function lessonsAll() {
+  const out = [];
+  all('books').forEach(b => String(b.lessons || '').split(/\n+/).map(s => s.replace(/^\s*(?:[-–—•*·]|\d+[.)])\s*/, '').trim()).filter(s => s.length > 3).forEach(t => out.push({ t, b })));
+  return out;
+}
+function lessonOfDay(date = today()) {
+  const L = lessonsAll(); if (!L.length) return null;
+  const h = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return x >>> 0; };
+  L.sort((a, b) => h(a.t) - h(b.t) || a.t.localeCompare(b.t));
+  const day = Math.floor(parseD(date).getTime() / 864e5 + 0.5);
+  return L[((day % L.length) + L.length) % L.length];
+}
+function lessonBlock(big) {
+  const l = lessonOfDay();
+  if (!l) return big ? '' : `<div style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px;cursor:pointer" data-go="reading"><div class="eyebrow" style="color:var(--mute)">Lesson of the day</div><div class="small mute" style="margin-top:6px">Write the key lessons of your books in the Reading list, one per line. One comes back here every morning. →</div></div>`;
+  return big ? `<div class="verse" style="margin-top:18px;font-size:17px;color:#cfc9bb">“${esc(l.t)}”</div><div class="small mute" style="margin-top:6px">Lesson of the day · <i>${esc(l.b.title || '')}</i></div>`
+    : `<div style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px"><div class="eyebrow" style="color:var(--mute)">Lesson of the day</div><div class="verse" style="margin-top:6px;font-size:17px">“${esc(l.t)}”</div><div class="small mute" style="margin-top:4px">— from <i>${esc(l.b.title || 'your library')}</i></div></div>`;
+}
 
 /* ========== Supabase sync (standalone app build) — overrides the Claude-db store ========== */
 const SB_URL = 'https://npmlicuclezcptclwysv.supabase.co';
@@ -2248,7 +2597,7 @@ async function loadAll() {
     data.forEach(r => { if (fresh[r.col]) fresh[r.col][r.id] = { ...r.data, id: r.id }; });
     if (data.length < 1000) break; from += 1000;
   }
-  COLS.forEach(c => S[c] = fresh[c]); applyQueue(); COLS.forEach(c => SYNC.loaded.add(c)); saveCache();
+  COLS.forEach(c => S[c] = fresh[c]); applyQueue(); COLS.forEach(c => SYNC.loaded.add(c)); saveCache(); SYNC.fresh = true;
 }
 function subscribe() {
   if (CHANNEL) SB.removeChannel(CHANNEL);
@@ -2268,7 +2617,7 @@ async function startSession(sess) {
 }
 async function initStore() {
   SB.auth.onAuthStateChange((ev, sess) => {
-    if (ev === 'SIGNED_OUT') { SESSION = null; COLS.forEach(c => S[c] = {}); if (CHANNEL) SB.removeChannel(CHANNEL); render(true); return; }
+    if (ev === 'SIGNED_OUT') { SESSION = null; SYNC.fresh = false; COLS.forEach(c => S[c] = {}); if (CHANNEL) SB.removeChannel(CHANNEL); render(true); return; }
     if (sess && (!SESSION || SESSION.user.id !== sess.user.id)) { AUTH_READY = true; startSession(sess); }
     else if (sess) SESSION = sess;
   });
@@ -2398,9 +2747,9 @@ async function pushRefresh() {
       else { const reg = await navigator.serviceWorker.ready; st = (await reg.pushManager.getSubscription()) ? 'on' : 'off'; }
     }
   } catch (e) { }
-  if (st !== UI.push) { UI.push = st; if (UI.view === 'settings' || UI.view === 'focus') scheduleRender(); }
+  if (st !== UI.push) { UI.push = st; if (['settings', 'focus', 'trading'].includes(UI.view)) scheduleRender(); }
 }
-const notifyCfg = () => ({ morning: '07:00', streak: '21:00', aar: '21:30', weekly: true, weeklyTime: '18:00', monthly: true, ...misc('notify') });
+const notifyCfg = () => ({ alerts: true, morning: '07:00', streak: '21:00', aar: '21:30', weekly: true, weeklyTime: '18:00', monthly: true, ...misc('notify') });
 function notifyCard() {
   const c = notifyCfg(), ios = /iPhone|iPad|iPod/.test(navigator.userAgent), standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   const status = UI.push === 'on' ? '<span class="dot on"></span> On for this device' : UI.push === 'denied' ? '<span class="dot" style="background:var(--red)"></span> Blocked — allow notifications for this app in your device settings' : UI.push === 'unsupported' ? (ios && !standalone ? 'Add the app to your Home Screen first, then open it from there.' : 'Not supported in this browser.') : UI.push === 'checking' ? 'Checking…' : 'Off on this device';
@@ -2409,7 +2758,8 @@ function notifyCard() {
    ${UI.push === 'on' ? '<button class="btn sm" data-act="pushTest">Send test</button><button class="btn sm ghost" data-act="pushOff">Turn off</button>' : UI.push === 'off' ? '<button class="btn sm pri" data-act="pushOn">Turn on</button>' : ''}</div>
    <div class="list" style="margin-top:10px">${tm('morning', '☀ Morning briefing')}${tm('streak', '🔥 Streak in danger (only if nothing done)')}${tm('aar', '📝 After Action Report (only if not filed)')}
     <div class="row" style="padding:7px 0"><span style="flex:1">📊 Weekly review — Sundays</span><input type="time" value="${esc(c.weekly ? c.weeklyTime : '')}" data-chg="notifyTime" data-k="weeklyTime" style="width:120px"><button class="sw ${c.weekly ? 'on' : ''}" data-act="notifyFlag" data-k="weekly"></button></div>
-    <div class="row" style="padding:7px 0"><span style="flex:1">🗓 Monthly report — 1st of the month, 09:00</span><button class="sw ${c.monthly ? 'on' : ''}" data-act="notifyFlag" data-k="monthly"></button></div></div>
+    <div class="row" style="padding:7px 0"><span style="flex:1">🗓 Monthly report — 1st of the month, 09:00</span><button class="sw ${c.monthly ? 'on' : ''}" data-act="notifyFlag" data-k="monthly"></button></div>
+    <div class="row" style="padding:7px 0"><span style="flex:1">🎯 Sentinels — a watchlist target is hit</span><button class="sw ${c.alerts !== false ? 'on' : ''}" data-act="notifyFlag" data-k="alerts"></button></div></div>
    <div class="tiny mute" style="margin-top:6px">Times are ${esc(tzCity(appTz()))} time (change it under Time zone). Turn notifications on separately on each device.</div></div>`;
 }
 ACT.notifyTime = (d, el) => { const c = notifyCfg(); if (d.k === 'weeklyTime') c.weekly = !!el.value; put('misc', 'notify', { ...c, [d.k]: el.value }); };
@@ -2440,9 +2790,12 @@ ACT.pushTest = async () => {
 
 /* ========== boot ========== */
 (function boot() {
-  const h = (location.hash || '').slice(1);
-  if (h && (VIEWS[h])) UI.view = h;
-  window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (VIEWS[v] && v !== UI.view) { UI.view = v; render(); } });
+  try { document.documentElement.style.setProperty('--eagle', 'url("' + EAGLE + '")'); } catch (e) { }
+  const ALIAS = { watch: ['trading', 'watch'], tribute: ['trading', 'tribute'], portfolio: ['trading', 'portfolio'] };
+  const route = v => { if (ALIAS[v]) { UI.tTab = ALIAS[v][1]; return ALIAS[v][0]; } return VIEWS[v] ? v : null; };
+  const h = route((location.hash || '').slice(1));
+  if (h) UI.view = h;
+  window.addEventListener('hashchange', () => { const raw = location.hash.slice(1), v = route(raw); if (v && (v !== UI.view || ALIAS[raw])) { UI.view = v; render(); } });
   render();
   initStore();
   const op = document.createElement('div'); op.className = 'opening';

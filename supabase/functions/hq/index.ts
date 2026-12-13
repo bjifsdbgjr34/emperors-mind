@@ -1,4 +1,4 @@
-// Emperor's Mind — server function: push reminders, live quotes, economic calendar.
+// Emperor's Mind — server function: push reminders, live quotes, economic calendar, headlines, Sentinel price alerts.
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -67,6 +67,27 @@ async function calendar() {
   return ev;
 }
 
+/* ---------- headlines (Yahoo Finance RSS), cached 15 min per symbol set ---------- */
+const NEWS_CACHE = new Map<string, { t: number; items: unknown[] }>();
+const unent = (s: string) => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+  .replace(/&quot;/g, '"').replace(/&apos;|&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").trim();
+async function news(symbols: string[]) {
+  const syms = [...new Set(symbols.map((s) => String(s).trim().toUpperCase()).filter(Boolean))].slice(0, 15).sort();
+  if (!syms.length) return [];
+  const key = syms.join(","), hit = NEWS_CACHE.get(key);
+  if (hit && Date.now() - hit.t < 15 * 60e3) return hit.items;
+  const r = await fetch(`https://feeds.finance.yahoo.com/rss/2.0/headline?s=${syms.map(encodeURIComponent).join(",")}&region=US&lang=en-US`, { headers: { "User-Agent": "Mozilla/5.0" } });
+  if (!r.ok) throw new Error("news " + r.status);
+  const x = await r.text();
+  const items = [...x.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => {
+    const g = (tag: string) => { const mm = m[1].match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`)); return mm ? unent(mm[1]) : ""; };
+    const link = g("link"); let src = ""; try { src = new URL(link).hostname.replace(/^www\./, ""); } catch (_) { /* no link */ }
+    return { title: g("title"), link, pub: g("pubDate"), src };
+  }).filter((i) => i.title && i.link.startsWith("http")).slice(0, 25);
+  NEWS_CACHE.set(key, { t: Date.now(), items });
+  return items;
+}
+
 /* ---------- push ---------- */
 async function sendTo(userId: string, payload: Record<string, unknown>) {
   await vapid();
@@ -90,6 +111,49 @@ async function streakOf(userId: string, today: string) {
   return { cur: n, todayActive: active.has(today), restToday: isRest(today) };
 }
 async function doc(userId: string, col: string, id: string) { const { data } = await admin.from("docs").select("data").eq("user_id", userId).eq("col", col).eq("id", id).maybeSingle(); return (data?.data || null) as Record<string, unknown> | null; }
+
+/* ---------- Sentinels: a watchlist target price is hit ---------- */
+const wSym = (w: Record<string, unknown>) => String(w.dsym || "").trim().toUpperCase() || String(w.sym || "").trim().toUpperCase();
+const fmtP = (v: number) => Math.abs(v) >= 1000 ? v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : Math.abs(v) >= 10 ? v.toFixed(2) : v.toFixed(4);
+async function patchDoc(uid: string, col: string, id: string, patch: Record<string, unknown>) {
+  const cur = await doc(uid, col, id); if (!cur) return;
+  await admin.from("docs").update({ data: { ...cur, ...patch }, updated_at: new Date().toISOString() }).eq("user_id", uid).eq("col", col).eq("id", id);
+}
+async function sentinels(uid: string, day: string) {
+  const { data } = await admin.from("docs").select("id,data").eq("user_id", uid).eq("col", "watch");
+  const armed = (data || []).filter((r) => { const w = (r.data || {}) as Record<string, unknown>; const t = Number(w.target); return w.target !== "" && w.target != null && isFinite(t) && t > 0 && !w.hitAt && !!wSym(w); });
+  if (!armed.length) return 0;
+  const q = await quotes(armed.map((r) => wSym(r.data as Record<string, unknown>))) as Record<string, { price: number }>;
+  let sent = 0;
+  for (const r of armed) {
+    const w = r.data as Record<string, unknown>, t = Number(w.target), p = q[wSym(w)]?.price;
+    if (p == null || !isFinite(p)) continue;
+    // first look: remember which side of the target the price is on
+    if (w.dir !== "up" && w.dir !== "down") { await patchDoc(uid, "watch", r.id, { dir: t >= p ? "up" : "down", ref: p }); continue; }
+    if (!(w.dir === "up" ? p >= t : p <= t)) continue;
+    const { error } = await admin.from("push_log").insert({ user_id: uid, key: `alert-${r.id}-${w.armedAt || t}`, day });
+    if (error) continue; // already sent
+    await patchDoc(uid, "watch", r.id, { hitAt: Date.now(), hitPrice: p });
+    sent += await sendTo(uid, { title: `🎯 ${w.sym} hit your target`, body: `Now ${fmtP(p)}. Your target was ${fmtP(t)}.${w.why ? " " + String(w.why).slice(0, 90) : ""}`, url: "#watch", tag: "alert-" + r.id });
+  }
+  return sent;
+}
+/* ---------- Sealed Orders: a letter to yourself whose day has come ---------- */
+const longDate = (s: string) => new Date(s + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+async function sealedOrders(uid: string, z: { day: string; mins: number }, morning: string) {
+  const at = hm(morning || "08:00");
+  if (z.mins < (at < 0 ? 8 * 60 : at)) return 0;
+  const { data } = await admin.from("docs").select("id,data").eq("user_id", uid).eq("col", "letters");
+  let sent = 0;
+  for (const r of data || []) {
+    const l = (r.data || {}) as Record<string, unknown>;
+    if (typeof l.opens !== "string" || (l.opens as string) > z.day || l.openedAt) continue;
+    const { error } = await admin.from("push_log").insert({ user_id: uid, key: "letter-" + r.id, day: l.opens as string });
+    if (error) continue;
+    sent += await sendTo(uid, { title: "A sealed order has arrived", body: `Written by you on ${longDate(String(l.written || l.opens))}. Break the seal.`, url: "#sealed", tag: "letter-" + r.id });
+  }
+  return sent;
+}
 
 async function notifyAll() {
   const { data: subs } = await admin.from("push_subs").select("user_id");
@@ -123,6 +187,8 @@ async function notifyAll() {
       const { error } = await admin.from("push_log").insert({ user_id: uid, key: "focus-" + fEnd, day: z.day });
       if (!error) total += await sendTo(uid, { title: "Focus session complete 👑", body: `${f?.label || "Deep work"} — ${f?.dur || ""} min done. Open the app to log it.`, url: "#focus", tag: "focus" });
     }
+    if (st.alerts !== false) { try { total += await sentinels(uid, z.day); } catch (e) { console.error("sentinels", (e as Error).message); } }
+    try { total += await sealedOrders(uid, z, st.morning as string); } catch (e) { console.error("sealed", (e as Error).message); }
     for (const r of due) {
       if (r.time < 0 || z.mins < r.time || z.mins - r.time > 30) continue;
       const { error } = await admin.from("push_log").insert({ user_id: uid, key: r.key, day: z.day });
@@ -151,13 +217,14 @@ Deno.serve(async (req) => {
     if (action === "vapid") return json({ key: await vapid() });
     if (action === "quotes") return json({ quotes: await quotes(((body.symbols as string[]) || (url.searchParams.get("symbols") || "").split(",")).map((s) => String(s).trim()).filter(Boolean)) });
     if (action === "calendar") return json({ events: await calendar() });
+    if (action === "news") return json({ items: await news(((body.symbols as string[]) || []).map(String)) });
     if (action === "notify") return json(await notifyAll());
     if (action === "test") {
       const u = await userFrom(req); if (!u) return json({ error: "Not signed in" }, 401);
       const n = await sendTo(u.id, { title: "Emperor's Mind", body: "Notifications are working. 👑", url: "#home" });
       return json({ sent: n });
     }
-    return json({ ok: true, actions: ["vapid", "quotes", "calendar", "notify", "test"] });
+    return json({ ok: true, actions: ["vapid", "quotes", "calendar", "news", "notify", "test"] });
   } catch (e) {
     console.error(e); return json({ error: (e as Error).message }, 500);
   }
