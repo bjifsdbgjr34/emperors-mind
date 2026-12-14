@@ -436,6 +436,85 @@ input[type=text],input[type=number],input[type=date],input[type=time],input[type
 .curline .cc{display:flex;align-items:center;gap:8px;width:58px;flex-shrink:0;font-family:var(--serif);font-size:12.5px;letter-spacing:.16em;color:var(--gold)}
 .curline .ca{flex:1;min-width:0;font-family:var(--serif2);font-size:19px}
 .curline .ca .tiny{display:block;font-family:var(--sans);margin-top:2px}
+/* targets */
+.tgl{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tgl span{font-size:10.5px;letter-spacing:.08em;padding:3px 8px;border:1px solid var(--line);color:var(--dim)}
+.tgl span.r{color:var(--gold);border-color:var(--line2)}
+.tgl span.n{color:var(--gold2);border-color:var(--gold)}
+.tg-row{display:flex;align-items:center;gap:12px;padding:12px 0;cursor:pointer}
+.tg-row .nm{flex:1;min-width:0}
+.tg-row .tgv{font-family:var(--serif2);font-size:19px}
+.tgdot{width:10px;height:10px;border-radius:50%;border:1px solid var(--gold3);flex-shrink:0}
+.tgdot.r{background:var(--gold);border-color:var(--gold)}
+.tgdot.n{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(201,164,92,.18)}
+.tgchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:10px}
+.tgchips span{font-size:12px;padding:4px 9px;border:1px solid var(--line2);color:var(--gold2)}
+/* provinces */
+.prow{display:flex;align-items:center;gap:10px;padding:12px 0;cursor:pointer}
+.prow .nm{flex:1;min-width:0}
+.prow .nm>div:first-child{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .spark{width:52px;height:22px;flex-shrink:0}
+.prow .vv{text-align:right;font-family:var(--serif2);font-size:18px;white-space:nowrap}
+.prow .vv .tiny{font-family:var(--sans)}
+.pmonths{display:grid;grid-template-columns:repeat(12,1fr);font-size:9.5px;color:var(--dim);text-align:center;margin-top:4px}
+.chip{display:inline-block;font-size:10px;letter-spacing:.06em;padding:1px 6px;border:1px solid var(--line2);vertical-align:1px}
+.chip.pos{color:var(--green);border-color:rgba(127,174,138,.45)}
+.chip.neg{color:var(--red);border-color:rgba(201,103,95,.45)}
+.chip.mute{color:var(--mute)}
+.ricon{width:24px;height:24px;color:var(--gold);display:inline-flex;flex-shrink:0}
+.ricon svg{width:24px;height:24px}
+ol.steps{margin:0 0 14px;padding-left:20px;line-height:1.5}
+ol.steps li{margin:6px 0}
+/* imperial pardon */
+.pardons{display:flex;align-items:center;gap:4px;margin-top:8px;font-size:11.5px;color:var(--mute)}
+.pardons span{margin-left:4px}
+.pseal{width:15px;height:15px;fill:none;stroke:var(--gold3);stroke-width:1.3;flex-shrink:0}
+.pseal.on{fill:rgba(201,164,92,.28);stroke:var(--gold2)}
+.pbig{display:flex;gap:6px}.pbig .pseal{width:30px;height:30px}
+.heat i.pd{box-shadow:inset 0 0 0 1.5px var(--gold2)}
+/* the legion */
+.wkex{border:1px solid var(--line);padding:10px 10px 8px;margin-top:10px}
+.wkset{display:grid;grid-template-columns:16px 1fr 12px 1fr 34px;gap:6px;align-items:center;margin-top:6px}
+.wkset input{padding:8px 10px}
+.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}
+@media(min-width:640px){.recs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.rec{text-align:center;cursor:pointer}
+.rec svg{width:100%;max-width:78px;aspect-ratio:1;display:block;margin:0 auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+.rec .rn{font-size:12.5px;margin-top:4px;line-height:1.25}
+.rec .rv{font-family:var(--serif2);font-size:16px;color:var(--gold2)}
+.rec .rd{font-size:10px;color:var(--dim)}
+/* the signet (widget) */
+.wprev{display:flex;justify-content:center;padding:18px 0 14px;margin:10px -16px 8px;background:radial-gradient(circle at 50% 0,rgba(201,164,92,.1),transparent 70%)}
+.wg{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#17130d,#050505);border:1px solid rgba(201,164,92,.22);box-shadow:0 12px 30px rgba(0,0,0,.65);padding:14px;color:var(--text);display:flex;flex-direction:column;text-align:left}
+.wg.small{width:158px;height:158px}
+.wg.medium{width:338px;max-width:100%;height:158px;flex-direction:row;gap:12px}
+.wg.large{width:338px;max-width:100%;height:354px}
+.wg .wl{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wg .wv{font-family:var(--serif2);color:var(--gold2);line-height:1.18;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.wg .wv.pos{color:var(--green)}.wg .wv.neg{color:var(--red)}
+.wg .ws{font-size:10.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.wg .wr{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.wg .wr .wl{flex-shrink:1;min-width:0}
+.wg .wr .wv{font-size:15px;margin-left:auto;color:var(--text);flex-shrink:0;max-width:60%}
+.wg .wq{font-family:var(--serif2);font-style:italic;font-size:13px;line-height:1.25;color:#e4dccb;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px}
+.wg .wsp{flex:1}
+.wg .wcol{display:flex;flex-direction:column;min-width:0}
+.wg .wcol.whero{width:132px;flex-shrink:0}
+.wg .wcol.rows{flex:1;justify-content:center}
+.wg .whead{display:flex;align-items:center}
+.wg .wdiv{height:1px;background:rgba(201,164,92,.3);margin:8px 0 2px}
+.wg .wtasks{margin-top:8px;font-size:12px;line-height:1.5;color:var(--text)}
+.wg .wtasks div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrow{display:flex;align-items:center;gap:6px;padding:8px 0}
+.wrow.off>span{opacity:.5}
+.wrow .iconbtn{padding:4px}
+.wrow .iconbtn[disabled]{opacity:.2}
+.wnum{width:18px;font-family:var(--serif2);color:var(--gold);font-size:16px;text-align:center}
+/* reading */
+.bksearch{margin-bottom:12px}
+input[type=checkbox]{accent-color:var(--gold);width:20px;height:20px}
+#bk-grid .more{display:none}
+#bk-grid.searching .more{display:block}
 /* the mint */
 :root{--eagle:none}
 .coins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px}
@@ -595,7 +674,7 @@ const ICON = {
 };
 
 /* ========== store (synced via Claude db, local fallback) ========== */
-const COLS = ['tasks', 'days', 'goals', 'prayers', 'books', 'accounts', 'trades', 'tjournal', 'holdings', 'watch', 'reviews', 'misc', 'campaigns', 'enemies', 'aar', 'countdowns', 'treasury', 'nw', 'payouts', 'letters', 'trials', 'conquests', 'memverses'];
+const COLS = ['tasks', 'days', 'goals', 'prayers', 'books', 'accounts', 'trades', 'tjournal', 'holdings', 'watch', 'reviews', 'misc', 'campaigns', 'enemies', 'aar', 'countdowns', 'treasury', 'nw', 'payouts', 'letters', 'trials', 'conquests', 'memverses', 'provinces', 'income', 'workouts'];
 const S = {}; COLS.forEach(c => S[c] = {});
 const SYNC = { mode: 'connecting', loaded: new Set(), timedOut: false };
 let BASE = null;
@@ -704,13 +783,47 @@ function tasksForDate(date) {
 }
 const restDays = () => { const r = misc('profile').restDays; return Array.isArray(r) ? r : [0]; };
 const isRestDay = date => restDays().includes(dow(date));
+/* ---------- Imperial Pardon: every 30 streak days earns a pardon (hold up to 3). A missed day is pardoned
+   automatically when that keeps a streak alive; a pardoned day protects the streak like a rest day. ---------- */
+const PARDON_MAX = 3, PARDON_EVERY = 30;
+const pardonState = () => ({ held: 0, used: {}, ...misc('pardon') });
+const pardoned = date => !!(misc('pardon').used || {})[date];
+const shielded = date => isRestDay(date) || pardoned(date);
+/* the run of streak days ending at d (rest and pardoned days skipped): { cur, start } */
+function runFrom(d, used) { let cur = 0, start = null; for (let g = 0; g < 6000; g++, d = addDays(d, -1)) { if (activeDay(d)) { cur++; start = d; } else if (!(isRestDay(d) || used[d])) break; } return { cur, start }; }
+function pardonTick() {
+  if (!SYNC.fresh || celebrating || SYNC.loaded.size < COLS.length) return;
+  const st = pardonState(), t = today(), used = { ...(st.used || {}) };
+  let held = Math.max(0, Math.min(PARDON_MAX, st.held || 0)), changed = false, saved = [], refunded = 0, earned = 0, runStart = st.run || null, got = st.got || 0;
+  /* 1. a pardoned day that got a task ticked after all: the pardon comes back */
+  Object.keys(used).forEach(d => { if (activeDay(d)) { delete used[d]; held = Math.min(PARDON_MAX, held + 1); refunded++; changed = true; } });
+  /* 2. the missed days right before today (rest days skipped), and the streak they would cut */
+  const gap = []; let d = addDays(t, -1);
+  for (let g = 0; g < 21; g++, d = addDays(d, -1)) { if (activeDay(d) || used[d]) break; if (isRestDay(d)) continue; gap.push(d); if (gap.length > PARDON_MAX) break; }
+  const before = gap.length && gap.length <= PARDON_MAX ? runFrom(d, used) : { cur: 0, start: null };
+  /* the first time: award what the streak has already earned (the run before a gap counts) */
+  if (!st.init) {
+    const base = gap.length ? before : runFrom(activeDay(t) ? t : addDays(t, -1), used), due0 = Math.floor(base.cur / PARDON_EVERY), nh = Math.min(PARDON_MAX, held + due0);
+    earned = nh - held; held = nh; runStart = base.start; got = due0; changed = true;
+  }
+  if (gap.length && gap.length <= held && before.cur > 0) { gap.forEach(x => used[x] = Date.now()); held -= gap.length; saved = gap.slice().reverse(); changed = true; }
+  /* 3. earn one for every 30 days of the current run */
+  const run = runFrom(activeDay(t) ? t : addDays(t, -1), used), due = Math.floor(run.cur / PARDON_EVERY);
+  if (run.start !== runStart) { if (!(run.start && runStart && run.start < runStart)) got = 0; runStart = run.start; changed = true; }
+  if (due > got) { const nh = Math.min(PARDON_MAX, held + (due - got)); earned += nh - held; held = nh; got = due; changed = true; }
+  if (!changed) return;
+  put('misc', 'pardon', { ...st, held, used, run: runStart, got, init: true });
+  if (saved.length) pardonCelebrate(st.init ? 'used' : 'firstused', saved, held, run.cur);
+  else if (earned > 0) pardonCelebrate(st.init ? 'earned' : 'first', null, held, run.cur);
+  if (refunded) toast('Pardon returned: that day was kept after all');
+}
 function streakInfo() {
   const t = today();
   let d = activeDay(t) ? t : addDays(t, -1), cur = 0, guard = 0;
-  while (guard++ < 6000) { if (activeDay(d)) cur++; else if (!isRestDay(d)) break; d = addDays(d, -1); }
+  while (guard++ < 6000) { if (activeDay(d)) cur++; else if (!shielded(d)) break; d = addDays(d, -1); }
   const dates = Object.keys(S.days).filter(activeDay).sort();
   let best = 0, run = 0;
-  if (dates.length) for (let x = dates[0], g = 0; x <= t && g < 6000; x = addDays(x, 1), g++) { if (activeDay(x)) { run++; best = Math.max(best, run); } else if (!isRestDay(x)) run = 0; }
+  if (dates.length) for (let x = dates[0], g = 0; x <= t && g < 6000; x = addDays(x, 1), g++) { if (activeDay(x)) { run++; best = Math.max(best, run); } else if (!shielded(x)) run = 0; }
   const storedBest = misc('profile').bestStreak || 0;
   const record = Math.max(best, cur, storedBest);
   return { cur, record, todayActive: activeDay(t), restToday: isRestDay(t) };
@@ -721,7 +834,7 @@ function taskStreak(t) {
   if (!isDoneOn(t, d)) d = addDays(d, -1);
   while (guard++ < 2000) {
     if (d < (t.start || d)) break;
-    if (isDue(t, d)) { if (isDoneOn(t, d)) n++; else if (!isRestDay(d)) break; }
+    if (isDue(t, d)) { if (isDoneOn(t, d)) n++; else if (!shielded(d)) break; }
     d = addDays(d, -1);
   }
   return n;
@@ -764,10 +877,10 @@ const timeGroup = time => { if (!time) return 'Anytime'; const h = +time.split('
 /* ========== router / render ========== */
 const NAV = [
   { id: 'home', label: 'Today', icon: 'today' }, { id: 'schedule', label: 'Schedule', icon: 'sched' }, { id: 'trading', label: 'Trading', icon: 'trend' },
-  { id: 'goals', label: 'Goals', icon: 'goal' }, { id: 'treasury', label: 'Treasury', icon: 'treasury' }, { id: 'gazette', label: 'Gazette', icon: 'paper' }, { id: 'attributes', label: 'Attributes', icon: 'pent' }, { id: 'colosseum', label: 'Colosseum', icon: 'helmet' }, { id: 'conquests', label: 'Conquests', icon: 'globe' }, { id: 'warroom', label: 'War Room', icon: 'sword' }, { id: 'tasks', label: 'All Tasks', icon: 'tasks' },
+  { id: 'goals', label: 'Goals', icon: 'goal' }, { id: 'treasury', label: 'Treasury', icon: 'treasury' }, { id: 'provinces', label: 'Provinces', icon: 'banner' }, { id: 'gazette', label: 'Gazette', icon: 'paper' }, { id: 'attributes', label: 'Attributes', icon: 'pent' }, { id: 'colosseum', label: 'Colosseum', icon: 'helmet' }, { id: 'legion', label: 'The Legion', icon: 'dumbbell' }, { id: 'conquests', label: 'Conquests', icon: 'globe' }, { id: 'warroom', label: 'War Room', icon: 'sword' }, { id: 'tasks', label: 'All Tasks', icon: 'tasks' },
   { id: 'faith', label: 'Faith', icon: 'faith' }, { id: 'reading', label: 'Reading', icon: 'book' },
   { id: 'heatmap', label: 'Heatmap', icon: 'heat' }, { id: 'focus', label: 'Focus', icon: 'focus' }, { id: 'review', label: 'Weekly Review', icon: 'review' }, { id: 'monthly', label: 'Monthly Report', icon: 'review' }, { id: 'insights', label: 'Insights', icon: 'trend' }, { id: 'trophies', label: 'Trophy Hall', icon: 'trophy' },
-  { id: 'settings', label: 'Settings & Data', icon: 'gear' },
+  { id: 'widget', label: 'Widget', icon: 'widget' }, { id: 'settings', label: 'Settings & Data', icon: 'gear' },
 ];
 const VIEWS = {};
 const UI = { view: 'home', schedDate: null };
@@ -785,8 +898,8 @@ function render(force) {
   const navHTML = (arr, side) => arr.map(n => `<button data-go="${n.id}" class="${UI.view === n.id || (!side && n.id === 'more' && !mobileMain.includes(UI.view)) ? 'on' : ''}">${ICON[n.icon]}<span>${n.label}</span></button>`).join('');
   const byId = ids => ids.map(i => NAV.find(n => n.id === i)).filter(Boolean);
   $('#side').innerHTML = `<div class="brand"><img src="${EAGLE}" alt=""><div class="t">EMPEROR'S MIND</div></div><button data-act="cmd" class="cmdbtn">${ICON.sword}<span>Command</span><kbd>⌘K</kbd></button>`
-    + navHTML(byId(['home', 'schedule', 'trading', 'treasury', 'goals', 'warroom', 'tasks']), true) + '<div class="sec">LIFE</div>' + navHTML(byId(['faith', 'reading', 'gazette', 'conquests']), true)
-    + '<div class="sec">DISCIPLINE</div>' + navHTML(byId(['attributes', 'colosseum', 'heatmap', 'focus', 'review', 'monthly', 'insights', 'trophies']), true) + '<div class="sec">&nbsp;</div>' + navHTML(byId(['settings']), true);
+    + navHTML(byId(['home', 'schedule', 'trading', 'treasury', 'provinces', 'goals', 'warroom', 'tasks']), true) + '<div class="sec">LIFE</div>' + navHTML(byId(['faith', 'reading', 'gazette', 'conquests']), true)
+    + '<div class="sec">DISCIPLINE</div>' + navHTML(byId(['attributes', 'colosseum', 'legion', 'heatmap', 'focus', 'review', 'monthly', 'insights', 'trophies']), true) + '<div class="sec">&nbsp;</div>' + navHTML(byId(['widget', 'settings']), true);
   $('#nav').innerHTML = navHTML([...NAV.slice(0, 4), { id: 'more', label: 'More', icon: 'more' }], false);
   const syncTxt = typeof syncLabel === 'function' ? syncLabel() : SYNC.mode === 'cloud' ? (SYNC.timedOut ? '<span class="dot warn"></span>Sync slow' : SYNC.loaded.size < COLS.length ? '<span class="dot warn"></span>Syncing…' : '<span class="dot on"></span>Synced')
     : SYNC.mode === 'local' ? '<span class="dot warn"></span>This device only' : SYNC.mode === 'error' ? '<span class="dot" style="background:var(--red)"></span>Sync error' : '<span class="dot"></span>Connecting…';
@@ -799,6 +912,7 @@ function render(force) {
   let html; try { html = fn(); } catch (e) { console.error(e); html = '<div class="card">Something went wrong in this view: ' + esc(e.message) + '</div>'; }
   main.innerHTML = top + banner + html;
   checkRankUp();
+  if (typeof widgetSoon === 'function') widgetSoon();
 }
 document.addEventListener('focusout', () => setTimeout(() => { if (pendingRender) render(); }, 0));
 
@@ -846,6 +960,7 @@ function readImage(file, max = 900, q = .72) {
 /* ========== rank-up celebration ========== */
 let celebrating = false;
 function checkRankUp() {
+  pardonTick();
   if (SYNC.loaded.size < COLS.length || celebrating) return;
   const { record } = streakInfo();
   const idx = pieceIndex(record);
@@ -1016,7 +1131,7 @@ VIEWS.trophies = () => {
   return `<div class="pagehead"><div><div class="eyebrow">Trophy Hall</div><h1>Your honours</h1></div></div>
   <div class="card gold"><div class="row"><div style="width:76px">${idx >= 0 ? pieceSVG(idx) : '<div style="opacity:.25">' + pieceSVG(0) + '</div>'}</div><div><div class="rankname">${pieceName(idx)}</div><div class="small mute">Record ${si.record} days · current streak ${si.cur} 🔥</div>
   <div class="tiny mute" style="margin-top:4px">A day counts when you complete your first task. Miss a day and the streak restarts — but every piece you earn is yours forever. You rise again once your new streak beats your record.</div></div></div>${idx >= 0 ? '<button class="btn sm" data-act="replayRank" style="margin-top:12px">Replay coronation</button>' : ''}</div>
-  ${METALS.map((m, mi) => `<div class="card"><h2 style="color:${m.b}">${m.name.toUpperCase()}</h2><div class="trophies">${PIECES.map((p, pi) => { const i = mi * 6 + pi; return `<div class="trophy ${i > idx ? 'lock' : ''} ${i === idx ? 'cur' : ''}">${pieceSVG(i)}<div class="small">${p}</div><div class="d">Day ${pieceDay(i)}</div></div>`; }).join('')}</div></div>`).join('')}${mintCard()}${laurelCard()}${colosseumHonours()}`;
+  ${METALS.map((m, mi) => `<div class="card"><h2 style="color:${m.b}">${m.name.toUpperCase()}</h2><div class="trophies">${PIECES.map((p, pi) => { const i = mi * 6 + pi; return `<div class="trophy ${i > idx ? 'lock' : ''} ${i === idx ? 'cur' : ''}">${pieceSVG(i)}<div class="small">${p}</div><div class="d">Day ${pieceDay(i)}</div></div>`; }).join('')}</div></div>`).join('')}${mintCard()}${pardonCard()}${laurelCard()}${legionHonoursCard()}${colosseumHonours()}`;
 };
 
 /* ========== MORE (mobile) ========== */
@@ -1335,7 +1450,8 @@ function heatGrid(from, to, taskId) {
     else {
       if (taskId) { const tk = S.tasks[taskId]; const done = tk && isDoneOn(tk, d), due = tk && isDue(tk, d); lvl = done ? 4 : 0; title += done ? ' ✓' : due ? ' missed' : ''; }
       else { const r = dayRatio(d); lvl = r.done === 0 ? 0 : r.r < .34 ? 1 : r.r < .67 ? 2 : r.r < 1 ? 3 : 4; title += ` · ${r.done}/${r.due}`; }
-      cells += `<i class="${lvl ? 'l' + lvl : ''}" title="${title}"></i>`;
+      const pd = !taskId && !lvl && pardoned(d);
+      cells += `<i class="${lvl ? 'l' + lvl : ''}${pd ? ' pd' : ''}" title="${title}${pd ? ' · pardoned' : ''}"></i>`;
     }
     if (dow(d) === 1) { const m = parseD(d).getMonth(); if (m !== lastM && d >= addDays(from, -6)) { months += `<span style="position:absolute;left:${col * 16}px">${MONTHS[m].slice(0, 3)}</span>`; lastM = m; } col++; }
     d = addDays(d, 1);
@@ -1499,17 +1615,20 @@ VIEWS.reading = () => {
   const finY = bs.filter(b => b.status === 'finished' && (b.finished || '').startsWith(y));
   const pagesY = sum(finY.map(b => num(b.pages) || 0)) + sum(by('reading').map(b => num(b.current) || 0));
   const list = by(UI.readTab);
-  return `<div class="pagehead"><div><div class="eyebrow">Library</div><h1>Reading List</h1></div><button class="btn pri sm" data-act="editBook">${ICON.plus} Book</button></div>
+  return `<div class="pagehead"><div><div class="eyebrow">Library</div><h1>Reading List</h1></div><div class="row"><button class="btn sm ghost" data-act="grImport">Import</button><button class="btn pri sm" data-act="editBook">${ICON.plus} Book</button></div></div>
   <div class="grid g3 keep">${statCard('Reading now', by('reading').length)}${statCard('Finished ' + y, finY.length)}${statCard('Pages ' + y, pagesY.toLocaleString())}</div>
   <div class="tabs">${[['reading', 'Reading'], ['want', 'Want to read'], ['finished', 'Finished']].map(([k, l]) => `<button class="${UI.readTab === k ? 'on' : ''}" data-act="readTab" data-k="${k}">${l} (${by(k).length})</button>`).join('')}</div>
-  <div class="grid g2">${list.map(b => { const p = num(b.pages), c = num(b.current) || 0, r = p ? Math.min(1, c / p) : (b.status === 'finished' ? 1 : 0);
-    return `<div class="card" style="cursor:pointer" data-act="editBook" data-id="${b.id}"><div class="row" style="align-items:flex-start"><div style="width:44px;height:62px;border-radius:5px;background:linear-gradient(160deg,#2a2416,#14120c);border:1px solid var(--gold3);display:flex;align-items:center;justify-content:center;font-family:var(--serif);color:var(--gold);flex-shrink:0">${esc((b.title || '?')[0])}</div>
+  ${list.length > 12 ? `<input type="search" class="bksearch" placeholder="Search ${list.length} books by title or author" data-filter="#bk-grid">` : ''}
+  <div class="grid g2" id="bk-grid">${list.map((b, bi) => { const p = num(b.pages), c = num(b.current) || 0, r = p ? Math.min(1, c / p) : (b.status === 'finished' ? 1 : 0);
+    return `<div class="card${bi >= 60 && !UI.readAll ? ' more' : ''}" style="cursor:pointer" data-act="editBook" data-id="${b.id}" data-s="${esc(((b.title || '') + ' ' + (b.author || '')).toLowerCase())}"><div class="row" style="align-items:flex-start"><div style="width:44px;height:62px;border-radius:5px;background:linear-gradient(160deg,#2a2416,#14120c);border:1px solid var(--gold3);display:flex;align-items:center;justify-content:center;font-family:var(--serif);color:var(--gold);flex-shrink:0">${esc((b.title || '?')[0])}</div>
      <div style="flex:1;min-width:0"><b style="font-size:15.5px">${esc(b.title)}</b><div class="small mute">${esc(b.author || '')}${b.category ? ' · ' + esc(b.category) : ''}</div>
      ${b.status !== 'want' ? `<div class="bar" style="margin-top:8px"><i style="width:${r * 100}%"></i></div><div class="tiny mute" style="margin-top:4px">${p ? c + ' / ' + p + ' pages · ' + Math.round(r * 100) + '%' : ''}${b.rating ? ' · ' + '★'.repeat(b.rating) : ''}</div>` : ''}
      ${b.lessons ? `<div class="small" style="margin-top:6px;color:#c9c4b6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(b.lessons)}</div>` : ''}</div></div></div>`; }).join('')}</div>
-  ${!list.length ? '<div class="card empty">Nothing here yet.</div>' : ''}`;
+  ${list.length > 60 && !UI.readAll ? `<button class="btn sm ghost" data-act="readAll" style="margin:0 0 14px">Show all ${list.length}</button>` : ''}
+  ${!list.length ? '<div class="card empty">Nothing here yet.<br><br><button class="btn sm" data-act="grImport">Import from Goodreads</button></div>' : ''}`;
 };
-ACT.readTab = d => { UI.readTab = d.k; render(); };
+ACT.readTab = d => { UI.readTab = d.k; UI.readAll = false; render(); };
+ACT.readAll = () => { UI.readAll = true; render(); };
 ACT.editBook = d => {
   const b = d.id ? S.books[d.id] : { status: UI.readTab || 'reading', started: today() };
   const st = { status: b.status || 'reading', rating: b.rating || 0 };
@@ -1586,12 +1705,13 @@ function periodStats(from, to) {
   const tr = all('trades').filter(t => tradeDate(t) >= from && tradeDate(t) <= to), st = computeStats(tr);
   const missed = all('tasks').filter(t => t.kind !== 'once').map(t => { let dd = 0, dn = 0; for (let d = from; d <= end; d = addDays(d, 1)) { if (!isDue(t, d)) continue; const ok = isDoneOn(t, d); if (!ok && (d === today() || isRestDay(d))) continue; dd++; if (ok) dn++; } return { t, dd, dn, miss: dd - dn }; }).filter(x => x.miss > 0).sort((a, b) => b.miss - a.miss || a.dn / a.dd - b.dn / b.dd);
   const tb = typeof tribTotals === 'function' ? tribTotals(from, to) : { range: 0, nRange: 0 }, hasNw = typeof nwAt === 'function';
-  return { due, done, rate: due ? done / due : null, active, perfect, focus, best, trades: tr.length, pnl: tr.length ? st.net : 0, winRate: st.winRate, missed, nwEnd: hasNw ? nwAt(end) : null, nwStart: hasNw ? nwAt(addDays(from, -1)) : null, tribute: tb.range, tributeN: tb.nRange };
+  return { due, done, rate: due ? done / due : null, active, perfect, focus, best, trades: tr.length, pnl: tr.length ? st.net : 0, winRate: st.winRate, missed, nwEnd: hasNw ? nwAt(end) : null, nwStart: hasNw ? nwAt(addDays(from, -1)) : null, tribute: tb.range, tributeN: tb.nRange,
+    workouts: all('workouts').filter(w => w.date >= from && w.date <= to).length, prs: all('workouts').length ? Object.values(legionRecords()).flatMap(r => r.prs).filter(x => x.date >= from && x.date <= to).length : 0, income: typeof incomeRange === 'function' ? incomeRange(from, to) : null };
 }
 /* best streak reached up to a given date (rest days respected) */
 function recordUpTo(date) {
   const dates = Object.keys(S.days).filter(activeDay).sort(); let best = 0, run = 0;
-  if (dates.length) for (let x = dates[0], g = 0; x <= date && g < 6000; x = addDays(x, 1), g++) { if (activeDay(x)) { run++; best = Math.max(best, run); } else if (!isRestDay(x)) run = 0; }
+  if (dates.length) for (let x = dates[0], g = 0; x <= date && g < 6000; x = addDays(x, 1), g++) { if (activeDay(x)) { run++; best = Math.max(best, run); } else if (!shielded(x)) run = 0; }
   return best;
 }
 const deltaTxt = (cur, prev, kind) => {
@@ -1607,6 +1727,8 @@ function periodSummary(c, p, label) {
   if (c.focus || p.focus) out.push(`Deep work: <b>${minsToHM(c.focus)}</b>${p.focus ? ` (${c.focus >= p.focus ? '+' : '−'}${minsToHM(Math.abs(c.focus - p.focus))} vs last ${label})` : ''}.`);
   if (c.trades) out.push(`Trading: <b class="${cls(c.pnl)}">${money(c.pnl, true)}</b> over ${c.trades} trade${c.trades === 1 ? '' : 's'}, win rate ${pct(c.winRate, 0)}${p.trades ? ` (last ${label}: ${money(p.pnl, true)})` : ''}.`);
   if (c.tribute) out.push(`Tribute collected: <b class="pos">${UI.discreet ? '••••' : money(c.tribute)}</b>${c.tributeN > 1 ? ' from ' + c.tributeN + ' payouts' : ''}.`);
+  if (c.income && c.income.total) out.push(`Provinces paid <b>${tm(c.income.total, { round: true })}</b>${c.income.n > 1 ? ' from ' + c.income.n + ' provinces' : ''}${p.income && p.income.total ? ` (last ${label}: ${tm(p.income.total, { round: true })})` : ''}.`);
+  if (c.workouts) out.push(`The Legion: <b>${c.workouts}</b> workout${c.workouts === 1 ? '' : 's'}${c.prs ? `, <b>${c.prs}</b> new record${c.prs === 1 ? '' : 's'}` : ''}${p.workouts != null ? ` (last ${label}: ${p.workouts})` : ''}.`);
   if (c.nwEnd != null) out.push(`The Treasury stands at <b>${tm(c.nwEnd)}</b>${c.nwStart != null ? `, ${c.nwEnd >= c.nwStart ? 'up' : 'down'} ${tm(Math.abs(c.nwEnd - c.nwStart))} this ${label}` : ''}.`);
   if (c.missed.length) out.push(`Most missed: ${c.missed.slice(0, 3).map(x => `<b>${esc(x.t.title)}</b> (${x.dn}/${x.dd})`).join(', ')}.`);
   else if (c.due) out.push('No repeating task was missed. Flawless.');
@@ -1652,6 +1774,8 @@ function letterHTML(ws) {
   if (c.focus) para.push(`Deep work came to <b>${minsToHM(c.focus)}</b>.`);
   if (c.trades) para.push(`The Vault records <b>${money(c.pnl, true)}</b> across ${n(c.trades, 'trade')}.`);
   if (c.tribute) para.push(`You collected <b>${UI.discreet ? '••••' : money(c.tribute)}</b> in tribute.`);
+  if (c.income && c.income.total) para.push(`Your provinces sent <b>${tm(c.income.total, { round: true })}</b> to the treasury.`);
+  if (c.workouts) para.push(`The Legion trained ${n(c.workouts, 'time')}${c.prs ? `, setting ${n(c.prs, 'new record')}` : ''}.`);
   if (c.nwEnd != null) para.push(`The Treasury stands at <b>${tm(c.nwEnd)}</b>${c.nwStart != null ? `, ${c.nwEnd >= c.nwStart ? 'a gain of' : 'a loss of'} ${tm(Math.abs(c.nwEnd - c.nwStart))} on the week` : ''}.`);
   if (c.missed.length) para.push(`One matter requires your attention: <b>${esc(c.missed[0].t.title)}</b> was kept ${c.missed[0].dn} of ${c.missed[0].dd} times.`);
   else if (c.due) para.push('Not one standing order was missed.');
@@ -1743,7 +1867,7 @@ function ringSVG(r, size = 84, label = '', sub = '') {
 }
 const FLAME = on => `<svg viewBox="0 0 24 24" width="22" height="22" style="vertical-align:middle"><path d="M12 2.5c.6 3.3 4.8 5.6 4.8 10.6A4.8 4.8 0 0 1 12 18a4.8 4.8 0 0 1-4.8-4.9c0-2.3 1.2-3.7 2.3-4.9.3 1.4 1 2.4 2 2.7-.4-2.9.1-5.6.5-8.4z" fill="${on ? '#e0912f' : '#4a4640'}"/></svg>`;
 VIEWS.home = () => {
-  setTimeout(laurelCheck, 0);
+  setTimeout(laurelCheck, 0); setTimeout(legionCheck, 0);
   const t = today(), si = streakInfo(), idx = pieceIndex(si.record);
   const next = Math.min(23, idx + 1), nextDay = pieceDay(next);
   const { rep, once } = tasksForDate(t);
@@ -1766,18 +1890,19 @@ VIEWS.home = () => {
   </div>
   ${(() => { const dd = S.days[t] || {}, h = wall().getHours(); const am = !dd.ritualAM && h >= 4 && h < 14, pm = !dd.closed && h >= 17; return am || pm ? `<button class="card ritualcta" data-go="${am ? 'morning' : 'shutdown'}"><span style="font-size:22px">${am ? '⚔' : '<i class="mark">◆</i>'}</span><span style="flex:1;text-align:left"><b>${am ? 'Begin the day' : 'Close the day'}</b><span class="tiny mute" style="display:block">${am ? 'Morning briefing · 2 minutes' : 'Night shutdown · debrief and plan tomorrow'}</span></span><span class="goldt">→</span></button>` : ''; })()}
   ${sealedArrivedCard()}
+  ${provNudge()}
   ${(S.days[t] || {}).mission ? `<div class="card mission"><span class="tiny">TODAY'S MISSION</span><b>${esc(S.days[t].mission)}</b></div>` : ''}
   <div class="card rankcard" data-go="trophies">
     <div class="rp">${idx >= 0 ? pieceSVG(idx) : '<div style="opacity:.28;filter:grayscale(1)">' + pieceSVG(0) + '</div>'}</div>
     <div style="flex:1;min-width:0"><div class="rn">${pieceName(idx)}</div>
     <div class="rs">${idx >= 23 ? 'The highest rank. Long live the Emperor.' : pieceName(next) + ' at ' + nextDay + ' day' + (nextDay === 1 ? '' : 's')}</div>
-    ${idx < 23 ? `<div class="bar" style="margin-top:9px"><i style="width:${Math.max(2, Math.min(100, (si.record - (idx < 0 ? 0 : pieceDay(idx))) / (nextDay - (idx < 0 ? 0 : pieceDay(idx))) * 100))}%"></i></div>` : ''}</div>
+    ${idx < 23 ? `<div class="bar" style="margin-top:9px"><i style="width:${Math.max(2, Math.min(100, (si.record - (idx < 0 ? 0 : pieceDay(idx))) / (nextDay - (idx < 0 ? 0 : pieceDay(idx))) * 100))}%"></i></div>` : ''}${pardonLine()}</div>
   </div>
   ${treasuryCard()}
   ${wall().getHours() >= 5 && wall().getHours() < 14 ? gazetteCard() : ''}
   <div class="grid g2 keep tiles">
     <div class="card tile" style="display:flex;flex-direction:column">${ringSVG(items.length ? doneN / items.length : 0, 92, doneN + '/' + items.length, 'today')}<div class="tk" style="margin-top:12px">Progress</div><div class="tsub">${items.length ? (left ? left + ' left today' : 'All done 👑') : 'No tasks yet'}</div></div>
-    ${tile(si.cur, 'Day streak', si.todayActive ? 'Today is counted' : si.restToday ? 'Rest day · streak protected' : 'Complete one task to keep it')}
+    ${tile(si.cur, 'Day streak', si.todayActive ? 'Today is counted' : si.restToday ? 'Rest day · streak protected' : pardoned(addDays(t, -1)) ? 'Yesterday was pardoned · complete a task today' : 'Complete one task to keep it')}
     ${tile(si.record, 'Record', idx >= 23 ? 'Max rank reached' : Math.max(0, nextDay - si.record) + ' day' + (nextDay - si.record === 1 ? '' : 's') + ' to next piece')}
     ${tile(minsToHM(focusToday).toUpperCase(), 'Focus today', focusToday ? 'Deep work logged' : 'Start a session in Focus', '').replace('class="card tile"', 'class="card tile" data-go="focus" style="cursor:pointer"')}
   </div>
@@ -1789,6 +1914,7 @@ VIEWS.home = () => {
     ${!items.length ? '<div class="empty">Set your daily orders — tap <b>+ Task</b> to add Daily GM, Gym, Pray…</div>' : ''}
   </div>
   ${colosseumCard()}
+  ${legionCard()}
   ${camp || cd ? `<div class="card" data-go="warroom" style="cursor:pointer"><div class="row"><div class="eyebrow">War Room</div><span class="sp"></span><span class="small mute">Open →</span></div>
     ${camp ? `<div style="margin-top:8px"><b>${esc(camp.title)}</b> <span class="small mute">· week ${campWeek(camp)} of ${campWeeks(camp)}</span><div class="bar" style="margin-top:6px"><i style="width:${campProgress(camp) * 100}%"></i></div></div>` : ''}
     ${cd ? `<div class="small" style="margin-top:8px"><b>${esc(cd.title)}</b> in <b class="goldt">${diffDays(t, cd.date)}</b> days</div>` : ''}</div>` : ''}
@@ -2045,7 +2171,7 @@ VIEWS.monthly = () => {
   for (let d = first; d <= last; d = addDays(d, 1)) {
     const r = d <= end ? dayRatio(d) : { due: 0, done: 0, r: 0 }; daysArr.push([d, r]);
     if (d > end) continue;
-    due += r.due; done += r.done; if (r.done) { active++; run++; bestRun = Math.max(bestRun, run); } else if (!isRestDay(d)) run = 0;
+    due += r.due; done += r.done; if (r.done) { active++; run++; bestRun = Math.max(bestRun, run); } else if (!shielded(d)) run = 0;
     if (r.due && r.r >= 1) perfect++; focus += (S.days[d] && S.days[d].focus) || 0;
   }
   const tr = all('trades').filter(t => tradeDate(t).startsWith(m)), s = computeStats(tr);
@@ -2300,7 +2426,7 @@ ACT.insDays = d => { UI.insDays = +d.n; render(); };
 /* ========== COMMAND BAR ========== */
 function parseCommand(raw) {
   const s = raw.trim(); if (!s) return null; const low = s.toLowerCase();
-  const views = { attributes: 'attributes', character: 'attributes', stats: 'attributes', colosseum: 'colosseum', arena: 'colosseum', trials: 'colosseum', conquests: 'conquests', map: 'conquests', countries: 'conquests', travel: 'conquests', gazette: 'gazette', 'the gazette': 'gazette', paper: 'gazette', newspaper: 'gazette', mastery: 'focus', laurels: 'trophies', medals: 'trophies', coins: 'trophies', mint: 'trophies', treasury: 'treasury', 'the treasury': 'treasury', 'net worth': 'treasury', wealth: 'treasury', 'war room': 'warroom', warroom: 'warroom', today: 'home', home: 'home', schedule: 'schedule', trading: 'trading', goals: 'goals', faith: 'faith', reading: 'reading', heatmap: 'heatmap', focus: 'focus', 'weekly review': 'review', review: 'review', monthly: 'monthly', 'monthly report': 'monthly', insights: 'insights', trophies: 'trophies', 'trophy hall': 'trophies', settings: 'settings', tasks: 'tasks', 'all tasks': 'tasks', morning: 'morning', 'begin the day': 'morning', shutdown: 'shutdown', 'close the day': 'shutdown' };
+  const views = { provinces: 'provinces', income: 'provinces', revenue: 'provinces', legion: 'legion', 'the legion': 'legion', gym: 'legion', training: 'legion', workouts: 'legion', records: 'legion', widget: 'widget', signet: 'widget', pardon: 'trophies', pardons: 'trophies', targets: 'treasury', attributes: 'attributes', character: 'attributes', stats: 'attributes', colosseum: 'colosseum', arena: 'colosseum', trials: 'colosseum', conquests: 'conquests', map: 'conquests', countries: 'conquests', travel: 'conquests', gazette: 'gazette', 'the gazette': 'gazette', paper: 'gazette', newspaper: 'gazette', mastery: 'focus', laurels: 'trophies', medals: 'trophies', coins: 'trophies', mint: 'trophies', treasury: 'treasury', 'the treasury': 'treasury', 'net worth': 'treasury', wealth: 'treasury', 'war room': 'warroom', warroom: 'warroom', today: 'home', home: 'home', schedule: 'schedule', trading: 'trading', goals: 'goals', faith: 'faith', reading: 'reading', heatmap: 'heatmap', focus: 'focus', 'weekly review': 'review', review: 'review', monthly: 'monthly', 'monthly report': 'monthly', insights: 'insights', trophies: 'trophies', 'trophy hall': 'trophies', settings: 'settings', tasks: 'tasks', 'all tasks': 'tasks', morning: 'morning', 'begin the day': 'morning', shutdown: 'shutdown', 'close the day': 'shutdown' };
   if (views[low]) return { label: 'Open ' + s, run: () => go(views[low]) };
   let m;
   if ((m = s.match(/^(?:trade)\s+(\S+)(.*)$/i))) {
@@ -2314,6 +2440,18 @@ function parseCommand(raw) {
   if ((m = s.match(/^trial\s+(.+?)(?:\s+(\d+)\s*days?)?$/i))) { const nm = m[1].trim(), dd = Math.max(1, Math.min(365, +(m[2] || 30))); return { label: `Begin a ${dd}-day trial: ${nm}`, run: () => { put('trials', uid(), { name: nm[0].toUpperCase() + nm.slice(1), days: dd, start: today(), checks: {}, status: 'active', t: Date.now() }); go('colosseum'); toast('The trial begins ⚔'); } }; }
   if (/^(?:verse memory|memori[sz]e|memory verse)$/i.test(s)) return { label: 'Open verse memory', run: () => ACT.memGo() };
   if (/^(?:letter|seal(?:ed)?(?: orders?)?)$/i.test(s)) return { label: 'Write a sealed order', run: () => { UI.wrTab = 'sealed'; go('warroom'); ACT.sealWrite(); } };
+  if (/^(?:workout|log workout|lift)$/i.test(s)) return { label: 'Log a workout', run: () => ACT.wkNew({}) };
+  if (/^(?:goodreads|import goodreads|import books)$/i.test(s)) return { label: 'Import from Goodreads', run: () => { go('reading'); ACT.grImport(); } };
+  if ((m = s.match(/^(?:income|revenue)\s+\$?\s*(\d+(?:[.,]\d+)?k?)\s*(?:([a-z]{3})\b)?\s*(.*)$/i))) {
+    const amt = parseAmt(m[1]); let cur = '', name = m[3].trim();
+    if (m[2]) { const k = m[2].toUpperCase(); if (CURS.includes(k)) cur = k; else name = (m[2] + ' ' + name).trim(); }
+    const ps = provList(false).filter(q => !q.auto), low2 = name.toLowerCase(), pv = name ? ps.find(q => q.name.toLowerCase() === low2) || ps.find(q => q.name.toLowerCase().startsWith(low2)) : ps[0];
+    if (amt != null) { const c2 = cur || (pv && pv.cur) || normCur(tCfg().base)[0];
+      return { label: `Log income: ${fmtCur(amt, c2)} · ${pv ? pv.name : name ? 'new province “' + name + '”' : 'choose a province'}`, run: () => {
+        if (!pv && !name) { go('provinces'); ACT.incLog({}); return; }
+        let id = pv && pv.id; if (!pv) { id = uid(); put('provinces', id, { name: name[0].toUpperCase() + name.slice(1), type: 'Other', cur: c2, created: Date.now() }); }
+        put('income', uid(), { prov: id, amount: String(amt), cur: c2, date: today(), note: '', t: Date.now() }); toast('Income logged 👑'); } }; }
+  }
   if (/^(?:tribute|payouts?)$/i.test(s)) return { label: 'Open Tribute', run: () => { UI.tTab = 'tribute'; go('trading'); } };
   if ((m = s.match(/^(?:tribute|payout)\s+\$?\s*(\d+(?:[.,]\d+)?)\s*(?:([a-z]{3})\b)?\s*(.*)$/i))) { const amt = m[1].replace(',', '.'); let cur = 'USD', src = m[3].trim(); if (m[2]) { const k = m[2].toUpperCase(); if (CURS.includes(k)) cur = k; else src = (m[2] + ' ' + src).trim(); } return { label: `Log tribute: ${fmtCur(+amt, cur)}${src ? ' · ' + src : ''}`, run: () => { put('payouts', uid(), { amount: amt, cur, date: today(), src, t: Date.now() }); toast('Tribute received 👑'); } }; }
   if ((m = s.match(/^watch\s+(\S+)(?:.*?(?:target|tp)\s*(\d+(?:\.\d+)?))?(.*)$/i))) return { label: `Add ${m[1].toUpperCase()} to watchlist${m[2] ? ' (target ' + m[2] + ')' : ''}`, run: () => { put('watch', uid(), armSentinel({ sym: m[1].toUpperCase(), target: m[2] || '', why: (m[3] || '').trim(), added: today() })); toast('Added to watchlist'); refreshQuotes(true); } };
@@ -2337,7 +2475,7 @@ function parseCommand(raw) {
 function openCommand() {
   openModal(`<div class="row" style="gap:8px"><span style="color:var(--gold);width:22px">${ICON.sword}</span><input type="text" id="cmd" placeholder="Command, Emperor…" autocomplete="off" autocapitalize="sentences" style="font-size:18px;border:none;background:transparent;padding:8px 0"><button class="iconbtn" data-act="close">${ICON.x}</button></div>
    <div id="cmd-out" style="border-top:1px solid var(--line);margin-top:6px;padding-top:10px"></div>
-   <div class="tiny mute" style="margin-top:10px;line-height:1.7"><b style="color:var(--text)">Examples</b><br>gym at 18:00 daily · call broker tomorrow 10:00<br>trade NQ long 2 contracts @ 18000 stop 17980<br>pray for my family · watch TSLA target 380<br>tribute 1500 Topstep payout · net worth · gazette · letter<br>trial cold showers · conquer Japan · memorize<br>focus 50 · book Meditations by Marcus Aurelius<br>battle pass phase 1 · d-day Eval ends in 12 days<br>mission pass the eval · lock · war room</div>`, m => {
+   <div class="tiny mute" style="margin-top:10px;line-height:1.7"><b style="color:var(--text)">Examples</b><br>gym at 18:00 daily · call broker tomorrow 10:00<br>trade NQ long 2 contracts @ 18000 stop 17980<br>pray for my family · watch TSLA target 380<br>tribute 1500 Topstep payout · net worth · gazette · letter<br>trial cold showers · conquer Japan · memorize<br>focus 50 · book Meditations by Marcus Aurelius<br>battle pass phase 1 · d-day Eval ends in 12 days<br>mission pass the eval · lock · war room<br>income 2500 chf Salary · workout · goodreads</div>`, m => {
     m.querySelector('.modal').style.maxWidth = '560px';
     const inp = m.querySelector('#cmd'), out = m.querySelector('#cmd-out');
     const upd = () => { const c = parseCommand(inp.value); out.innerHTML = c ? `<button class="btn pri" id="cmd-go" style="width:100%;text-align:left;white-space:normal">↵ ${esc(c.label)}</button>` : '<div class="small mute">Type a command…</div>'; const b = out.querySelector('#cmd-go'); if (b) b.onclick = exec; };
@@ -2402,7 +2540,7 @@ function curNeeded() {
   s.delete('USD'); return [...s];
 }
 /* every rate the Treasury shows: the ones the net worth needs, plus the second currency and the target's currency */
-function fxList() { const c = tCfg(), s = new Set(curNeeded()), a = altCur(c); if (a) s.add(a); if (num(c.target) != null && c.targetCur) s.add(normCur(c.targetCur)[0]); s.delete('USD'); return [...s]; }
+function fxList() { const c = tCfg(), s = new Set(curNeeded()), a = altCur(c); if (a) s.add(a); (Array.isArray(c.targets) ? c.targets : c.targetCur ? [{ cur: c.targetCur }] : []).forEach(x => x.cur && s.add(normCur(x.cur)[0])); all('provinces').forEach(x => x.cur && s.add(normCur(x.cur)[0])); all('income').forEach(x => x.cur && s.add(normCur(x.cur)[0])); s.delete('USD'); return [...s]; }
 function treasurySyms() { return all('treasury').filter(x => trSym(x)).map(trSym).concat(fxList().map(fxSym)); }
 function fxMissing() {
   const now = Date.now(), out = fxList().map(fxSym).filter(s => !(UI.quotes[s] && UI.quotes[s].price > 0) && !(now - (UI.fxTried[s] || 0) < 10 * 60e3)).slice(0, 30);
@@ -2453,7 +2591,7 @@ function treasuryTick(t) {
     nwPutAt = Date.now(); const snap = { v, a: Math.round(t.assets), d: Math.round(t.debts), base: t.base, t: Date.now() };
     setTimeout(() => put('nw', d, snap), 0);
   }
-  setTimeout(() => mintCheck(t), 0);
+  setTimeout(() => { mintCheck(t); targetCheck(t); }, 0);
 }
 
 /* ---------- The Mint: a coin for each net-worth milestone, kept forever ---------- */
@@ -2516,9 +2654,6 @@ const nwChange = t => { const p = nwPrevSnap(); if (!p || p.v == null) return nu
 const chgTxt = ch => ch ? `<span class="${cls(ch.abs)}">${ch.abs >= 0 ? '▲' : '▼'} ${tm(Math.abs(ch.abs))}${ch.rel != null ? ` (${(Math.abs(ch.rel) * 100).toFixed(2)}%)` : ''}</span> <span class="mute">${ch.d === addDays(today(), -1) ? 'since yesterday' : 'since ' + fmtDate(ch.d, { day: 'numeric', month: 'short' })}</span>` : '';
 const SWAP_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h15M15.5 5L19 8.5 15.5 12M20 15.5H5M8.5 12L5 15.5 8.5 19"/></svg>';
 const CUR_TONES = ['#ecd9a6', '#c9a45c', '#8c96a8', '#b0743f', '#7fae8a', '#5aa6e0', '#c77dff', '#c9675f'];
-/* the target is kept in the currency it was set in, and converted for the progress bar */
-const tgCurOf = c => normCur(c.targetCur || c.base)[0];
-const tgOf = (c, base) => { const v = num(c.target); return v == null ? null : conv(v, tgCurOf(c), base); };
 function curCard(t) {
   const base = t.base, alt = altCur(t.c), rows = Object.entries(t.byCur).filter(([k, e]) => e.a || e.d).sort((a, b) => b[1].a - a[1].a);
   if (!(rows.length > 1 || (rows.length === 1 && rows[0][0] !== base))) return '';
@@ -2532,7 +2667,7 @@ function curCard(t) {
 }
 VIEWS.treasury = () => {
   const t = treasury(), c = t.c, base = t.base; treasuryTick(t);
-  const ch = nwChange(t), tgRaw = num(c.target), tgCur = tgCurOf(c), tg = tgOf(c, base), st = mintState(), nCoins = Object.keys(st.coins).length, next = MINT.find(v => !st.coins[v] && v > t.net);
+  const ch = nwChange(t), st = mintState(), nCoins = Object.keys(st.coins).length, next = MINT.find(v => !st.coins[v] && v > t.net);
   const alt = altCur(c), altTxt = tm2(t.net);
   const own = t.lines.filter(l => l.id), assets = own.filter(l => l.kind === 'asset'), debts = own.filter(l => l.kind === 'debt');
   /* each item shows the amount in its own currency; other currencies also show ≈ the main one */
@@ -2548,8 +2683,9 @@ VIEWS.treasury = () => {
    ${altTxt ? `<div><button class="nwalt" data-act="trSwap" aria-label="Show ${alt} first">≈ ${altTxt}${SWAP_SVG}</button></div>` : ''}
    <div class="small" style="margin-top:6px">${ch ? chgTxt(ch) : '<span class="mute">Today\'s change shows from tomorrow</span>'}</div>
    <div class="row small" style="justify-content:center;gap:22px;margin-top:14px"><span class="mute">Assets <b class="goldt">${tm(t.assets)}</b></span><span class="mute">Debts <b style="color:var(--text)">${tm(t.debts)}</b></span></div>
-   ${tgRaw != null ? (tg ? `<div class="bar" style="margin-top:16px"><i style="width:${Math.max(1, Math.min(100, t.net / tg * 100))}%"></i></div><div class="tiny mute" style="margin-top:6px">${Math.max(0, Math.round(t.net / tg * 100))}% of your ${UI.discreet ? '••••••' : fmtCur(tgRaw, tgCur, { round: true })} target${t.net < tg ? ' · ' + tm(tg - t.net, { round: true }) + ' to go' : ' · reached 👑'}</div>` : '') : '<button class="btn sm ghost" data-act="trFocus" style="margin-top:12px">Set a target</button>'}
+   ${tgHero(t)}
    <div class="tiny" style="margin-top:12px;cursor:pointer" data-go="trophies"><span class="goldt">The Mint</span> <span class="mute">· ${nCoins} coin${nCoins === 1 ? '' : 's'}${next ? ' · next ' + mintLabel(next) + (UI.discreet ? '' : ' (' + Math.max(0, Math.floor(t.net / next * 100)) + '%)') : ''}</span></div></div>
+  ${tgCard(t)}
   <div class="card"><div class="row"><h2 style="margin:0">History</h2><span class="sp"></span><div class="seg">${['1M', '3M', '1Y', 'All'].map(k => `<button class="${UI.trRange === k ? 'on' : ''}" data-act="trRange" data-k="${k}">${k}</button>`).join('')}</div></div><div style="margin-top:12px">${nwChart(UI.trRange)}</div></div>
   ${al.length ? `<div class="card"><h2>Allocation</h2><div style="display:flex;height:8px;overflow:hidden">${al.map(([k, v], i) => `<div style="width:${v / t.assets * 100}%;background:${TR_COLORS[i % TR_COLORS.length]}"></div>`).join('')}</div>
    <div class="row wrap small" style="margin-top:10px;gap:12px">${al.map(([k, v], i) => `<span><span class="dot" style="background:${TR_COLORS[i % TR_COLORS.length]}"></span> ${esc(k)} ${pct(v / t.assets, 0)}</span>`).join('')}</div></div>` : ''}
@@ -2563,12 +2699,12 @@ VIEWS.treasury = () => {
    ${t.accs.map(x => `<div class="tr-row"><div class="nm"><div>${esc(x.a.name)}</div><div class="tiny mute">${esc(x.a.type || '')} · balance ${UI.discreet ? '••••' : money(x.bal)}</div></div><span class="tiny ${x.on ? 'goldt' : 'mute'}">${x.on ? 'Counted' : 'Not counted'}</span><button class="sw ${x.on ? 'on' : ''}" data-act="tAccT" data-id="${x.a.id}" aria-label="Count this account"></button></div>`).join('')}
    ${!all('holdings').length && !t.accs.length ? '<div class="empty small">Your portfolio and trading accounts show up here.</div>' : ''}</div>
    ${t.accs.some(x => ['Prop firm', 'Demo'].includes(x.a.type)) ? '<div class="tiny mute" style="margin-top:8px">Prop firm and demo balances aren\'t your own money, so they\'re not counted unless you switch them on. Your payouts are: log them as Tribute.</div>' : ''}</div>
+  ${provTreasuryCard()}
   <div class="card" data-act="trOpen" data-k="tribute" style="cursor:pointer"><div class="row"><h2 style="margin:0">Tribute</h2><span class="sp"></span><span class="small mute">Open →</span></div>
    ${T.n ? `<div class="grid g2 keep" style="gap:10px;margin-top:10px"><div class="stat"><div class="k">This year</div><div class="v">${UI.discreet ? '••••' : money(T.year)}</div></div><div class="stat"><div class="k">Lifetime</div><div class="v">${UI.discreet ? '••••' : money(T.life)}</div></div></div>` : '<div class="small mute" style="margin-top:8px">Log every payout and profit withdrawal. It\'s the money trading has actually paid you.</div>'}</div>
   <div class="card"><h2>Treasury settings</h2><div class="grid g2 keep" style="gap:10px"><div><label class="f">Main currency</label><select data-chg="trBase">${curOpts(base)}</select></div>
    <div><label class="f">Also show in</label><select data-chg="trAlt"><option value="none" ${alt ? '' : 'selected'}>None</option>${CURS.filter(k => k !== base).map(k => `<option ${k === alt ? 'selected' : ''}>${k}</option>`).join('')}</select></div>
-   <div><label class="f">Target net worth</label><input type="number" inputmode="decimal" id="tr-target" data-chg="trTarget" value="${esc(c.target || '')}" placeholder="e.g. 1000000"></div>
-   <div><label class="f">Target currency</label><select data-chg="trTgCur">${curOpts(tgCur)}</select></div></div>
+</div>
    <div class="toggle"><span>Show on the Today screen</span><button class="sw ${c.home !== false ? 'on' : ''}" data-act="trFlag" data-k="home"></button></div>
    <div class="tiny mute">Each asset keeps its own currency and is converted at live exchange rates. Tap the ≈ amount under your net worth to swap your two currencies. Tap the eye to hide every amount.</div></div>`;
 };
@@ -2577,10 +2713,10 @@ function treasuryCard() {
   const t = treasury();
   if (!t.has) return `<button class="card treacta" data-go="treasury"><span class="seal" style="width:44px;height:44px;font-size:19px;margin:0;flex-shrink:0">B</span><span style="flex:1;text-align:left"><span class="eyebrow">The Treasury</span><span class="small mute" style="display:block;margin-top:3px">Add what you own. Your net worth appears here every morning.</span></span><span class="goldt">→</span></button>`;
   treasuryTick(t);
-  const ch = nwChange(t), tg = tgOf(c, t.base), altTxt = tm2(t.net);
+  const ch = nwChange(t), nx = tgNext(trTargets(c), t.net), altTxt = tm2(t.net);
   return `<div class="card treacard" data-go="treasury"><div class="row"><span style="width:34px"></span><span class="sp"></span><div class="eyebrow">The Treasury</div><span class="sp"></span>${eyeBtn()}</div>
    <div class="tval">${tm(t.net)}</div>${altTxt ? `<div class="talt">≈ ${altTxt}</div>` : ''}<div class="small" style="margin-top:4px">${ch ? chgTxt(ch) : '<span class="mute">Net worth</span>'}</div>
-   ${tg ? `<div class="bar" style="margin:14px auto 0;max-width:260px"><i style="width:${Math.max(1, Math.min(100, t.net / tg * 100))}%"></i></div><div class="tiny mute" style="margin-top:6px">${Math.max(0, Math.round(t.net / tg * 100))}% of target</div>` : ''}</div>`;
+   ${nx && nx.vb ? `<div class="bar" style="margin:14px auto 0;max-width:260px"><i style="width:${Math.max(1, Math.min(100, t.net / nx.vb * 100))}%"></i></div><div class="tiny mute" style="margin-top:6px">${Math.floor(Math.max(0, Math.min(1, t.net / nx.vb)) * 100)}% of your next target${UI.discreet ? '' : ', ' + esc(tgFmt(nx))}</div>` : ''}</div>`;
 }
 ACT.discreet = () => { UI.discreet = !UI.discreet; try { localStorage.setItem('em-discreet', UI.discreet ? '1' : '0'); } catch (e) { } render(); };
 ACT.trRange = d => { UI.trRange = d.k; render(); };
@@ -2588,20 +2724,17 @@ ACT.trRange = d => { UI.trRange = d.k; render(); };
 ACT.trBase = (d, el) => { el.blur(); const c = tCfg(), ob = normCur(c.base)[0], nb = el.value; put('misc', 'treasury', { ...c, base: nb, alt: altCur(c) === nb ? ob : (c.alt || '') }); UI.quotesAt = 0; refreshQuotes(true); };
 ACT.trAlt = (d, el) => { el.blur(); put('misc', 'treasury', { ...tCfg(), alt: el.value }); UI.quotesAt = 0; refreshQuotes(true); };
 ACT.trSwap = () => { const c = tCfg(), b = normCur(c.base)[0], a = altCur(c); if (!a || conv(1, b, a) == null) return; put('misc', 'treasury', { ...c, base: a, alt: b }); toast('Net worth in ' + a + ' first'); };
-ACT.trTarget = (d, el) => { const v = el.value.trim(), c = tCfg(); if (v === String(c.target || '')) return; put('misc', 'treasury', { ...c, target: v, targetCur: tgCurOf(c) }); toast('Target saved'); };
-ACT.trTgCur = (d, el) => { el.blur(); put('misc', 'treasury', { ...tCfg(), targetCur: el.value }); UI.quotesAt = 0; refreshQuotes(true); };
-ACT.trFocus = () => { const el = $('#tr-target'); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => el.focus(), 350); } };
 ACT.trFlag = d => { const c = tCfg(); put('misc', 'treasury', { ...c, [d.k]: c[d.k] === false }); };
 ACT.tAccT = d => { const c = tCfg(), a = S.accounts[d.id]; if (!a) return; put('misc', 'treasury', { ...c, acc: { ...(c.acc || {}), [d.id]: !accCounted(a, c) } }); };
 /* amount + currency field: one tap for your two currencies, "Other" opens the full list, with a live ≈ preview */
-function curField(name, val, cur) {
+function curField(name, val, cur, o = {}) {
   cur = normCur(cur || tCfg().base)[0]; const p = curPair(), other = !p.includes(cur);
-  return `<div class="curwrap"><div class="curpick"><input type="number" step="any" inputmode="decimal" name="${name}" value="${esc(val || '')}" data-amt><div class="seg">${p.map(k => `<button type="button" class="${k === cur ? 'on' : ''}" data-act="curPick" data-k="${k}">${k}</button>`).join('')}<button type="button" class="${other ? 'on' : ''}" data-act="curPick" data-k="" data-o>${other ? esc(cur) : 'Other'}</button></div></div>
+  return `<div class="curwrap"><div class="curpick"><input ${o.text ? `type="text" autocapitalize="off" autocomplete="off" data-multi placeholder="${esc(o.ph || '')}"` : 'type="number" step="any" inputmode="decimal"'} name="${name}" value="${esc(val || '')}" data-amt><div class="seg">${p.map(k => `<button type="button" class="${k === cur ? 'on' : ''}" data-act="curPick" data-k="${k}">${k}</button>`).join('')}<button type="button" class="${other ? 'on' : ''}" data-act="curPick" data-k="" data-o>${other ? esc(cur) : 'Other'}</button></div></div>
    <select name="cur" class="curother" data-chg="curOther" style="margin-top:8px;${other ? '' : 'display:none'}">${curOpts(cur)}</select><div class="tiny mute curprev" style="margin-top:6px;min-height:14px"></div></div>`;
 }
 function curPrev(w) {
-  const out = w && w.querySelector('.curprev'); if (!out) return;
-  const v = num(w.querySelector('[data-amt]').value), cur = w.querySelector('select.curother').value, b = normCur(tCfg().base)[0], to = cur !== b ? b : altCur();
+  const out = w && w.querySelector('.curprev'), inp = w && w.querySelector('[data-amt]'); if (!out || !inp || inp.hasAttribute('data-multi')) return;
+  const v = num(inp.value), cur = w.querySelector('select.curother').value, b = normCur(tCfg().base)[0], to = cur !== b ? b : altCur();
   const x = v == null || !to ? null : conv(v, cur, to);
   out.textContent = x == null ? '' : '≈ ' + fmtCur(x, to) + ' at today’s rate';
 }
@@ -2998,6 +3131,9 @@ function attrXP() {
   const rules = (tSettings().rules || []).map(r => r.id);
   if (rules.length) Object.entries(S.tjournal).forEach(([d, j]) => { if (j.rulesOk && rules.every(r => j.rulesOk[r])) add('dis', 10, d, 'Rules kept'); });
   all('trials').forEach(x => { const n = Object.keys(x.checks || {}).length; add('dis', 5 * n, null, 'Colosseum'); if (x.status === 'won') add('dis', 100, x.endedOn, 'Colosseum'); });
+  all('workouts').forEach(w => add('str', 25, w.date, 'The Legion'));
+  if (all('workouts').length) Object.values(legionRecords()).forEach(r => r.prs.forEach(p => add('str', 15, p.date, 'Personal records')));
+  all('income').forEach(x => add('wea', 20, x.date, 'Provinces'));
   return X;
 }
 const attrList = () => { const X = attrXP(); return ATTRS.map(a => ({ ...a, ...X[a.k], lv: lvlOf(X[a.k].xp) })); };
@@ -3199,6 +3335,724 @@ function memNudge() {
   return `<div class="tiny" style="margin-top:12px;cursor:pointer" data-act="memGo"><span class="goldt">Verse memory</span> <span class="mute">· ${due.length} verse${due.length === 1 ? '' : 's'} to practise →</span></div>`;
 }
 
+/* ======================================================================
+   13 Dec 2026: Treasury targets, Provinces, The Legion, The Signet (home-screen widget), Goodreads import.
+   (Imperial Pardon's core sits next to the streak logic.)
+   ====================================================================== */
+Object.assign(ICON, {
+  banner: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19M6 5h12"/><path d="M7.5 5v9l4.5-2.4 4.5 2.4V5"/></svg>',
+  dumbbell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 7v10M17.5 7v10M3.8 9.6v4.8M20.2 9.6v4.8M6.5 12h11"/></svg>',
+  widget: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="3.5" y="13" width="17" height="7.5" rx="2"/></svg>',
+});
+Object.assign(LICON, {
+  dumbbell: '<path d="M6.5 7v10M17.5 7v10M3.8 9.6v4.8M20.2 9.6v4.8M6.5 12h11"/>',
+  bolt: '<path d="M13.2 3L6.2 13.4h5.1L10.4 21l7.2-10.6h-5.2z"/>',
+  scroll: '<path d="M7.5 4.5h9a2 2 0 0 1 2 2v10.8a2.4 2.4 0 0 1-2.4 2.4H7.5"/><path d="M7.5 4.5a2 2 0 0 0-2 2V8h2.6M7.5 19.7a2 2 0 0 1-2-2V8M10.5 9h5M10.5 12.2h5M10.5 15.4h3"/>',
+  banner: '<path d="M12 3v18M6.5 5.2h11"/><path d="M7.8 5.2v8.6l4.2-2.2 4.2 2.2V5.2"/>',
+});
+const UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 14.5L12 9l5.5 5.5"/></svg>';
+const DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5L12 15l5.5-5.5"/></svg>';
+
+/* ---------- shared helpers ---------- */
+const addMonths = (ym, n) => { let [y, m] = ym.split('-').map(Number); m += n; while (m < 1) { m += 12; y--; } while (m > 12) { m -= 12; y++; } return y + '-' + pad(m); };
+const diffMonths = (a, b) => { const [y1, m1] = a.split('-').map(Number), [y2, m2] = b.split('-').map(Number); return (y2 - y1) * 12 + (m2 - m1); };
+const monthLabel = (ym, o = { month: 'long' }) => fmtDate(ym + '-01', o);
+/* "10k", "2.5m", "1'000'000", "1,000,000", "CHF 250000" → number (null if unreadable) */
+function parseAmt(raw) {
+  let s = String(raw == null ? '' : raw).trim().toLowerCase().replace(/[\s'’_]/g, '').replace(/^(?:[$€£]|chf|usd|eur|gbp)/, '');
+  let mult = 1; const m = s.match(/(mio|mn|bn|k|m|b)$/);
+  if (m) { mult = { k: 1e3, m: 1e6, mio: 1e6, mn: 1e6, b: 1e9, bn: 1e9 }[m[1]]; s = s.slice(0, -m[1].length); }
+  if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, ''); else s = s.replace(',', '.');
+  return /^\d*\.?\d+$/.test(s) ? parseFloat(s) * mult : null;
+}
+const shortAmt = (v, cur) => { const sym = { USD: '$', EUR: '€', GBP: '£' }[cur], n = v >= 1e9 ? +(v / 1e9).toFixed(2) + 'B' : v >= 1e6 ? +(v / 1e6).toFixed(2) + 'M' : v >= 1e3 ? +(v / 1e3).toFixed(1) + 'K' : String(Math.round(v)); return sym ? sym + n : cur + ' ' + n; };
+/* many writes at once: one queue save and one sync run (used by the Goodreads import) */
+function putMany(col, list) {
+  list.forEach(([id, data]) => { const body = JSON.parse(JSON.stringify({ ...data })); delete body.id; S[col][id] = { ...body, id }; Q[qkey(col, id)] = { op: 'set', col, id, data: body, t: Date.now() }; });
+  saveQ(); saveCache(); scheduleRender(); flush();
+}
+/* a currency choice without an amount (CHF / USD / Other) */
+function curPick(cur) {
+  cur = normCur(cur || tCfg().base)[0]; const p = curPair(), other = !p.includes(cur);
+  return `<div class="curwrap"><div class="seg">${p.map(k => `<button type="button" class="${k === cur ? 'on' : ''}" data-act="curPick" data-k="${k}">${k}</button>`).join('')}<button type="button" class="${other ? 'on' : ''}" data-act="curPick" data-k="" data-o>${other ? esc(cur) : 'Other'}</button></div>
+   <select name="cur" class="curother" data-chg="curOther" style="margin-top:8px;${other ? '' : 'display:none'}">${curOpts(cur)}</select></div>`;
+}
+
+/* ========== TREASURY TARGETS: a ladder of goals (10K → 50K → 100K…), each in its own currency ========== */
+function trTargets(c = tCfg()) {
+  const base = normCur(c.base)[0];
+  const L = Array.isArray(c.targets) ? c.targets : num(c.target) != null ? [{ id: 'legacy', v: String(c.target), cur: c.targetCur || base }] : [];
+  return L.filter(x => num(x.v) > 0).map(x => { const cur = normCur(x.cur || base)[0], n = num(x.v); return { ...x, cur, n, vb: conv(n, cur, base) }; })
+    .sort((a, b) => (a.vb ?? a.n) - (b.vb ?? b.n));
+}
+const tgHit = (x, net) => !!x.reached || (x.vb != null && net >= x.vb);
+const tgNext = (TG, net) => TG.find(x => !tgHit(x, net)) || null;
+const tgFmt = x => fmtCur(x.n, x.cur, { round: true });
+const tgRaw = c => Array.isArray(c.targets) ? c.targets : trTargets(c).map(({ id, v, cur, reached }) => ({ id, v, cur, reached }));
+function saveTargets(list) { const c = tCfg(); put('misc', 'treasury', { ...c, targets: list.map(({ id, v, cur, reached }) => ({ id, v: String(v), cur, reached: reached || null })), target: '', targetCur: '' }); }
+function tgLadder(TG, net) {
+  if (UI.discreet || TG.length < 2) return '';
+  const nx = TG.findIndex(x => !tgHit(x, net)), from = Math.max(0, Math.min(nx < 0 ? TG.length : nx - 2, TG.length - 6));
+  return `<div class="tgl">${TG.slice(from, from + 6).map((x, i) => `<span class="${tgHit(x, net) ? 'r' : from + i === nx ? 'n' : ''}">${esc(shortAmt(x.n, x.cur))}</span>`).join('')}</div>`;
+}
+function tgHero(t) {
+  const TG = trTargets(t.c);
+  if (!TG.length) return '<button class="btn sm ghost" data-act="tgAdd" style="margin-top:12px">Set your targets</button>';
+  const nx = tgNext(TG, t.net);
+  if (!nx) return `<div class="small goldt" style="margin-top:14px">All ${TG.length} target${TG.length === 1 ? '' : 's'} reached 👑</div>${tgLadder(TG, t.net)}`;
+  if (nx.vb == null) return tgLadder(TG, t.net);
+  const r = Math.max(0, Math.min(1, t.net / nx.vb));
+  return `<div class="bar" style="margin-top:16px"><i style="width:${Math.max(1, r * 100)}%"></i></div><div class="tiny mute" style="margin-top:6px">${Math.floor(r * 100)}% of your next target, ${UI.discreet ? '••••••' : esc(tgFmt(nx))} · ${tm(nx.vb - t.net, { round: true })} to go</div>${tgLadder(TG, t.net)}`;
+}
+function tgCard(t) {
+  const TG = trTargets(t.c), base = t.base, nx = tgNext(TG, t.net);
+  return `<div class="card"><div class="row"><h2 style="margin:0">Targets</h2><span class="sp"></span><button class="btn sm" data-act="tgAdd">${ICON.plus} Target</button></div>
+   ${TG.length ? `<div class="list" style="margin-top:6px">${TG.map(x => {
+      const hit = tgHit(x, t.net), isN = x === nx, r = x.vb ? Math.max(0, Math.min(1, t.net / x.vb)) : 0;
+      const sub = hit ? (x.reached ? 'Reached ' + fmtDate(x.reached, { day: 'numeric', month: 'short', year: 'numeric' }) : 'Reached') : x.vb == null ? 'converting…' : isN ? Math.floor(r * 100) + '% · ' + tm(Math.max(0, x.vb - t.net), { round: true }) + ' to go' : 'Ahead';
+      return `<div class="tg-row" data-act="tgEdit" data-id="${esc(x.id)}"><span class="tgdot ${hit ? 'r' : isN ? 'n' : ''}"></span><div class="nm"><div class="tgv">${UI.discreet ? '••••••' : esc(tgFmt(x))}</div><div class="tiny mute">${sub}${x.cur !== base && x.vb != null && !UI.discreet ? ' · ≈ ' + fmtCur(x.vb, base, { round: true }) : ''}</div>${isN && x.vb ? `<div class="bar" style="margin-top:7px"><i style="width:${Math.max(1, r * 100)}%"></i></div>` : ''}</div>${hit ? '<span class="goldt">✓</span>' : ''}</div>`;
+    }).join('')}</div>`
+    : '<div class="empty small">Set a ladder of targets, like 10K, 50K and 100K. The Treasury tracks your progress to the next one and celebrates each one you reach.</div>'}</div>`;
+}
+const tgSplit = s => String(s || '').split(/[\s;|/→>]+/).map(x => x.replace(/^,+|,+$/g, '')).filter(Boolean);
+ACT.tgAdd = () => {
+  const c = tCfg();
+  openModal(mh('Add targets') + `<label class="f">Amounts</label>${curField('tgv', '', CURS.includes(lsGet('em-lastcur')) ? lsGet('em-lastcur') : normCur(c.base)[0], { text: true, ph: '10k 50k 100k 250k 1m' })}
+   <div class="tiny mute">One or several, separated by spaces: 10k, 2.5m, 1'000'000…</div><div class="tgchips" id="tg-chips"></div>
+   <div class="actions"><button class="btn" data-act="close">Cancel</button><button class="btn pri" id="tg-s">Add</button></div>`, m => {
+    curMount(m);
+    const inp = m.querySelector('[name=tgv]'), chips = m.querySelector('#tg-chips'), vals = () => tgSplit(inp.value).map(parseAmt);
+    const draw = () => { const cur = fv(m, 'cur'); chips.innerHTML = vals().map(x => x == null || !(x > 0) ? '<span class="neg">?</span>' : `<span>${esc(fmtCur(x, cur, { round: true }))}</span>`).join(''); };
+    inp.addEventListener('input', draw); m.querySelector('.curwrap').addEventListener('click', () => setTimeout(draw, 0)); m.querySelector('select.curother').addEventListener('change', draw);
+    setTimeout(() => inp.focus(), 50);
+    m.querySelector('#tg-s').onclick = () => {
+      const v = vals(); if (!v.length || v.some(x => x == null || !(x > 0))) { toast('Check the amounts, e.g. 10k 50k 1m'); return; }
+      const cur = fv(m, 'cur'), t = treasury(), ready = trReady(t), L = tgRaw(tCfg());
+      const add = [...new Set(v)].filter(x => !L.some(y => normCur(y.cur || t.base)[0] === cur && Math.abs(num(y.v) - x) < 1e-6)).map(x => { const vb = conv(x, cur, t.base); return { id: uid(), v: String(x), cur, reached: ready && vb != null && t.net >= vb ? today() : null }; });
+      lsSet('em-lastcur', cur); saveTargets([...L, ...add]); closeModal();
+      toast(add.length ? `${add.length} target${add.length === 1 ? '' : 's'} added` : 'Already on your list');
+    };
+  });
+};
+ACT.tgEdit = d => {
+  const c = tCfg(), L = tgRaw(c), x = L.find(y => y.id === d.id); if (!x) return;
+  openModal(mh('Target') + `<label class="f">Amount</label>${curField('tgv1', x.v, x.cur || normCur(c.base)[0])}${x.reached ? `<div class="tiny goldt">Reached ${fmtDate(x.reached, { day: 'numeric', month: 'long', year: 'numeric' })}</div>` : ''}
+   <div class="actions"><button class="btn danger" id="tg-del">Delete</button><span class="sp"></span><button class="btn" data-act="close">Cancel</button><button class="btn pri" id="tg-s">Save</button></div>`, m => {
+    curMount(m);
+    m.querySelector('#tg-s').onclick = () => {
+      const v = parseAmt(fv(m, 'tgv1')); if (!(v > 0)) { toast('Enter an amount'); return; }
+      const cur = fv(m, 'cur'), t = treasury(), vb = conv(v, cur, t.base), same = Math.abs(v - num(x.v)) < 1e-6 && cur === normCur(x.cur || c.base)[0];
+      saveTargets(L.map(y => y.id === x.id ? { ...y, v: String(v), cur, reached: same ? y.reached : (trReady(t) && vb != null && t.net >= vb ? today() : null) } : y)); closeModal();
+    };
+    m.querySelector('#tg-del').onclick = () => { saveTargets(L.filter(y => y.id !== x.id)); closeModal(); };
+  });
+};
+/* mark targets reached once fresh prices show the net worth above them, with a ceremony */
+function targetCheck(t) {
+  if (!trReady(t) || celebrating) return;
+  const c = t.c;
+  if (!Array.isArray(c.targets)) { if (num(c.target) != null) saveTargets(trTargets(c).map(x => ({ ...x, id: uid() }))); return; }
+  const TG = trTargets(c), fresh = TG.filter(x => !x.reached && x.vb != null && t.net >= x.vb);
+  if (!fresh.length) return;
+  const d = today(); saveTargets(c.targets.map(x => fresh.some(f => f.id === x.id) ? { ...x, reached: d } : x));
+  const top = fresh[fresh.length - 1], nx = TG.find(x => !x.reached && !fresh.includes(x));
+  celebrating = true;
+  const el = document.createElement('div'); el.className = 'celebrate';
+  el.innerHTML = `<div class="eyebrow">Target reached</div><div class="medalwrap">${laurelSVG('flag', true)}</div><h1 style="font-size:28px;margin-top:6px">${esc(tgFmt(top))}</h1>
+    <p class="mute">Your net worth crossed ${fresh.length > 1 ? fresh.length + ' of your targets' : 'your target'}.${nx ? ' Next target: ' + esc(tgFmt(nx)) + '.' : ' Every target on your list is reached. Set the next one.'}</p><button class="btn pri" style="margin-top:14px">Continue, Emperor</button>`;
+  coronate(el, () => { celebrating = false; });
+}
+
+/* ========== PROVINCES: every income stream is a province ========== */
+const PROV_TYPES = ['Trading', 'Business', 'Content', 'Job', 'Investments', 'Property', 'Other'];
+const PROV_TONES = ['#ecd9a6', '#c9a45c', '#7fae8a', '#5aa6e0', '#c77dff', '#b0743f', '#8c96a8', '#c9675f', '#4fd1c5', '#e6a23c'];
+const TRIB_PROV = 'tribute';
+function provList(withArchived) {
+  const L = all('provinces').filter(p => withArchived || !p.archived).sort((a, b) => (a.created || 0) - (b.created || 0));
+  if (all('payouts').length) L.unshift({ id: TRIB_PROV, name: 'Trading payouts', type: 'Trading', cur: 'USD', auto: true, created: 0 });
+  return L;
+}
+const provById = id => provList(true).find(p => p.id === id) || null;
+/* payments of one province: { date, amount (its own currency), cur, note } */
+function provEntries(p) {
+  if (p.id === TRIB_PROV) return all('payouts').filter(x => x.date && num(x.amount) != null).map(x => ({ id: x.id, date: x.date, amount: num(x.amount), cur: normCur(x.cur || 'USD')[0], note: x.src || '', auto: true }));
+  return all('income').filter(x => x.prov === p.id && x.date && num(x.amount) != null).map(x => ({ ...x, amount: num(x.amount), cur: normCur(x.cur || p.cur || tCfg().base)[0] }));
+}
+/* monthly totals { 'YYYY-MM': amount } in one currency (main currency by default) */
+function provMonths(p, to) { to = to || normCur(tCfg().base)[0]; const out = {}; provEntries(p).forEach(e => { const v = conv(e.amount, e.cur, to); if (v == null) return; const k = e.date.slice(0, 7); out[k] = (out[k] || 0) + v; }); return out; }
+/* last full month against the three before it */
+function provStatus(M, cm) {
+  const v = i => M[addMonths(cm, -i)] || 0, last = v(1), prev = (v(2) + v(3) + v(4)) / 3, hist = Object.keys(M).filter(k => k < cm && M[k] > 0).length;
+  if (!hist) return { k: 'New', c: 'mute' };
+  if (!(M[cm] > 0) && !last && !v(2)) return { k: 'Silent', c: 'neg' };
+  if (hist < 2) return { k: 'New', c: 'mute' };
+  if (last > 0 && last >= prev * 1.1) return { k: 'Growing', c: 'pos' };
+  if (last <= prev * 0.9) return { k: 'Slipping', c: 'neg' };
+  return { k: 'Steady', c: 'mute' };
+}
+function incomeRange(from, to) {
+  const base = normCur(tCfg().base)[0]; let total = 0; const ps = new Set();
+  provList(true).forEach(p => provEntries(p).forEach(e => { if (e.date >= from && e.date <= to) { const v = conv(e.amount, e.cur, base); if (v != null) { total += v; ps.add(p.id); } } }));
+  return { total, n: ps.size };
+}
+function provData() {
+  const cm = today().slice(0, 7);
+  return provList(false).map((p, i) => { const M = provMonths(p); return { p, M, tone: PROV_TONES[i % PROV_TONES.length], st: provStatus(M, cm), now: M[cm] || 0, last: M[addMonths(cm, -1)] || 0 }; });
+}
+function provSpark(M, cm, tone) {
+  const vs = Array.from({ length: 6 }, (_, i) => Math.max(0, M[addMonths(cm, i - 5)] || 0)), mx = Math.max(1, ...vs);
+  return `<svg class="spark" viewBox="0 0 64 24" preserveAspectRatio="none">${vs.map((v, i) => { const h = v ? Math.max(1.5, v / mx * 22) : .8; return `<rect x="${(i * 10.8 + 1).toFixed(1)}" y="${(24 - h).toFixed(1)}" width="8" height="${h.toFixed(1)}" fill="${v ? tone : 'rgba(201,164,92,.22)'}"/>`; }).join('')}</svg>`;
+}
+function provChart(D, months) {
+  const W = 320, H = 132, bw = W / months.length, mx = Math.max(1, ...months.map(k => sum(D.map(x => Math.max(0, x.M[k] || 0)))));
+  const bars = months.map((k, i) => { let y = H; return D.map(x => { const v = Math.max(0, x.M[k] || 0); if (!v) return ''; const h = v / mx * (H - 6); y -= h; return `<rect x="${(i * bw + bw * .2).toFixed(1)}" y="${y.toFixed(1)}" width="${(bw * .6).toFixed(1)}" height="${h.toFixed(1)}" fill="${x.tone}"/>`; }).join(''); }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:140px;display:block"><line x1="0" y1="${H - .5}" x2="${W}" y2="${H - .5}" stroke="rgba(201,164,92,.25)"/>${bars}</svg><div class="pmonths">${months.map(k => `<span>${MONTHS[+k.slice(5) - 1][0]}</span>`).join('')}</div>`;
+}
+function provRow(x, cm) {
+  const p = x.p, own = normCur(p.cur || tCfg().base)[0], Mo = provMonths(p, own), v = Mo[cm] || 0, l = Mo[addMonths(cm, -1)] || 0;
+  return `<div class="prow" data-act="provOpen" data-id="${p.id}"><span class="dot" style="background:${x.tone};flex-shrink:0"></span><div class="nm"><div>${esc(p.name)}</div><div class="tiny mute">${esc(p.type || 'Other')} · <span class="chip ${x.st.c}">${x.st.k}</span></div></div>${provSpark(x.M, cm, x.tone)}
+    <div class="vv">${UI.discreet ? '••••' : fmtCur(v, own, { round: true })}<div class="tiny mute">last ${UI.discreet ? '••' : fmtCur(l, own, { round: true })}</div></div>${p.auto ? '<span style="width:30px"></span>' : `<button class="iconbtn" data-act="incLog" data-id="${p.id}" aria-label="Log income">${ICON.plus}</button>`}</div>`;
+}
+VIEWS.provinces = () => {
+  if (trWantsLive()) refreshQuotes();
+  const cm = today().slice(0, 7), D = provData(), base = normCur(tCfg().base)[0], arch = all('provinces').filter(p => p.archived);
+  const months = Array.from({ length: 12 }, (_, i) => addMonths(cm, i - 11)), tot = k => sum(D.map(x => x.M[k] || 0));
+  const now = tot(cm), last = tot(addMonths(cm, -1)), y12 = sum(months.map(tot)), first = D.flatMap(x => Object.keys(x.M).filter(k => x.M[k] > 0)).sort()[0];
+  const fullN = first ? Math.min(12, Math.max(0, diffMonths(first, cm))) : 0, avgM = fullN ? sum(Array.from({ length: fullN }, (_, i) => tot(addMonths(cm, -1 - i)))) / fullN : null;
+  const paying = D.filter(x => x.now > 0).length, alt = tm2(now);
+  return `<div class="pagehead"><div><div class="eyebrow">Provinces</div><h1>Your income</h1></div><button class="btn pri sm" data-act="provEdit">${ICON.plus} Province</button></div>
+  ${D.length ? `<div class="card gold treahero"><div class="eyebrow">${esc(monthLabel(cm))} so far</div><div class="nwbig" style="font-size:44px">${tm(now, { round: true })}</div>${alt ? `<div class="small" style="color:var(--gold2);margin-top:4px">≈ ${alt}</div>` : ''}
+    <div class="small mute" style="margin-top:10px">${paying} of ${D.length} province${D.length === 1 ? '' : 's'} paid tribute this month</div>
+    <div class="row small" style="justify-content:center;gap:18px;margin-top:12px;flex-wrap:wrap"><span class="mute">Last month <b class="goldt">${tm(last, { round: true })}</b></span>${avgM != null ? `<span class="mute">Monthly average <b style="color:var(--text)">${tm(avgM, { round: true })}</b></span>` : ''}<span class="mute">12 months <b style="color:var(--text)">${tm(y12, { round: true })}</b></span></div></div>
+  <div class="card"><h2>Last 12 months</h2>${provChart(D, months)}<div class="row wrap small" style="margin-top:10px;gap:12px">${D.map(x => `<span><span class="dot" style="background:${x.tone}"></span> ${esc(x.p.name)}</span>`).join('')}</div></div>
+  <div class="card" style="padding:4px 18px 8px"><div class="list">${D.map(x => provRow(x, cm)).join('')}</div></div>
+  <div class="tiny mute" style="padding:0 4px 14px">Totals are in ${base}, at live exchange rates. Growing or slipping compares last month with the three before it. Trading payouts come from Tribute.</div>`
+  : `<div class="card empty">Every income stream is a province of your empire: trading, a business, content, a job, rent, dividends… Add each one and log what it pays. You'll see which provinces are growing and which are slipping.<br><br><button class="btn pri" data-act="provEdit">Add your first province</button></div>`}
+  ${arch.length ? `<div class="card"><h2>Archived</h2><div class="list">${arch.map(p => `<div class="tr-row" data-act="provOpen" data-id="${p.id}"><div class="nm"><div>${esc(p.name)}</div><div class="tiny mute">${esc(p.type || '')}</div></div><span class="small mute">Open →</span></div>`).join('')}</div></div>` : ''}`;
+};
+ACT.provOpen = d => {
+  const p = provById(d.id); if (!p) return;
+  const own = normCur(p.cur || tCfg().base)[0], cm = today().slice(0, 7), Mo = provMonths(p, own), E = provEntries(p).sort((a, b) => b.date.localeCompare(a.date) || (b.t || 0) - (a.t || 0));
+  const months = Array.from({ length: 12 }, (_, i) => addMonths(cm, -i)), y12 = sum(months.map(k => Mo[k] || 0)), st = provStatus(provMonths(p), cm), H = v => UI.discreet ? '••••' : fmtCur(v, own, { round: true });
+  openModal(mh(esc(p.name)) + `<div class="small mute" style="margin-top:-2px">${esc(p.type || 'Other')} · ${own} · <span class="chip ${st.c}">${st.k}</span>${p.archived ? ' · archived' : ''}</div>
+   <div class="grid g3 keep" style="gap:8px;margin-top:12px">${statCard('This month', H(Mo[cm] || 0))}${statCard('Last month', H(Mo[addMonths(cm, -1)] || 0))}${statCard('12 months', H(y12))}</div>
+   <div class="eyebrow" style="margin:16px 0 4px">By month</div><div class="list">${months.filter((k, i) => i < 6 || Mo[k]).map(k => `<div class="row" style="padding:7px 0"><span style="flex:1" class="small">${esc(monthLabel(k, { month: 'long', year: 'numeric' }))}</span><span class="small ${Mo[k] ? '' : 'mute'}">${H(Mo[k] || 0)}</span></div>`).join('')}</div>
+   ${E.length ? `<div class="eyebrow" style="margin:16px 0 4px">Payments</div><div class="list">${E.slice(0, 40).map(e => `<div class="row" style="padding:8px 0;${e.auto ? '' : 'cursor:pointer'}" ${e.auto ? '' : `data-act="incLog" data-e="${e.id}"`}><span class="small mute" style="width:86px;flex-shrink:0">${fmtDate(e.date, { day: 'numeric', month: 'short', year: '2-digit' })}</span><span class="small" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(e.note || '')}</span><b class="small">${UI.discreet ? '••••' : fmtCur(e.amount, e.cur)}</b></div>`).join('')}</div>` : '<div class="empty small">No payments logged yet.</div>'}
+   <div class="actions">${p.auto ? '<button class="btn pri" data-act="provTrib">Open Tribute</button>' : `<button class="btn" data-act="provEdit" data-id="${p.id}">Edit</button><button class="btn pri" data-act="incLog" data-id="${p.id}">${ICON.plus} Log income</button>`}</div>`);
+};
+ACT.provTrib = () => { closeModal(); UI.tTab = 'tribute'; go('trading'); };
+ACT.provEdit = d => {
+  const p = d.id ? S.provinces[d.id] : { type: 'Business', cur: CURS.includes(lsGet('em-lastcur')) ? lsGet('em-lastcur') : normCur(tCfg().base)[0] };
+  if (!p) return;
+  openModal(mh(d.id ? 'Edit province' : 'New province') + `<label class="f">Name</label><input type="text" name="name" value="${esc(p.name || '')}" placeholder="Salary, agency, YouTube, apartment rent…">
+   <label class="f">Kind</label><select name="type">${PROV_TYPES.map(k => `<option ${k === p.type ? 'selected' : ''}>${k}</option>`).join('')}</select>
+   <label class="f">It pays in</label>${curPick(p.cur)}
+   <div class="actions">${d.id ? `<button class="btn danger" id="pv-del">Delete</button><button class="btn" id="pv-arch">${p.archived ? 'Restore' : 'Archive'}</button><span class="sp"></span>` : ''}<button class="btn" data-act="close">Cancel</button><button class="btn pri" id="pv-s">Save</button></div>`, m => {
+    m.querySelector('#pv-s').onclick = () => {
+      const name = fv(m, 'name'); if (!name) { toast('Give it a name'); return; }
+      const id = d.id || uid(); put('provinces', id, { ...p, name, type: fv(m, 'type'), cur: fv(m, 'cur'), created: p.created || Date.now() }); closeModal();
+      if (!d.id) { toast('Province added'); setTimeout(() => ACT.incLog({ id }), 120); }
+    };
+    const dl = m.querySelector('#pv-del'); if (dl) dl.onclick = () => confirmBox('Delete “' + (p.name || '') + '” and every payment logged for it?', () => { all('income').filter(x => x.prov === p.id).forEach(x => del('income', x.id)); del('provinces', p.id); });
+    const ar = m.querySelector('#pv-arch'); if (ar) ar.onclick = () => { put('provinces', p.id, { ...p, archived: !p.archived }); closeModal(); toast(p.archived ? 'Province restored' : 'Province archived'); };
+  });
+};
+ACT.incLog = d => {
+  const e = d.e ? S.income[d.e] : null, ps = provList(true).filter(p => !p.auto && (!p.archived || (e && p.id === e.prov) || p.id === d.id));
+  const p = e ? S.provinces[e.prov] : d.id ? S.provinces[d.id] : ps.find(q => !q.archived);
+  if (!p) { ACT.provEdit({}); return; }
+  const x = e || { prov: p.id, date: today(), cur: p.cur };
+  openModal(mh(e ? 'Payment' : 'Log income') + `<label class="f">Province</label><select name="prov">${ps.map(q => `<option value="${q.id}" ${q.id === x.prov ? 'selected' : ''}>${esc(q.name)}</option>`).join('')}</select>
+   <label class="f">Amount</label>${curField('amount', x.amount, x.cur || p.cur)}
+   <div class="grid g2 keep" style="gap:10px"><div><label class="f">Date</label><input type="date" name="date" value="${esc(x.date || today())}"></div><div><label class="f">Note</label><input type="text" name="note" value="${esc(x.note || '')}" placeholder="Client, invoice…"></div></div>
+   <div class="actions">${e ? '<button class="btn danger" id="in-del">Delete</button><span class="sp"></span>' : ''}<button class="btn" data-act="close">Cancel</button><button class="btn pri" id="in-s">Save</button></div>`, m => {
+    curMount(m);
+    m.querySelector('#in-s').onclick = () => {
+      const amount = fv(m, 'amount'); if (num(amount) == null) { toast('Enter the amount'); return; }
+      const cur = fv(m, 'cur'); put('income', (e && e.id) || uid(), { ...(e || {}), prov: fv(m, 'prov'), amount, cur, date: fv(m, 'date') || today(), note: fv(m, 'note'), t: (e && e.t) || Date.now() });
+      closeModal(); toast(e ? 'Saved' : 'Income logged 👑'); if (!perUSD(normCur(cur)[0])) { UI.quotesAt = 0; refreshQuotes(true); }
+    };
+    const dl = m.querySelector('#in-del'); if (dl) dl.onclick = () => confirmBox('Delete this payment?', () => del('income', e.id));
+  });
+};
+function provTreasuryCard() {
+  const D = provData();
+  if (!D.length) return `<div class="card" data-go="provinces" style="cursor:pointer"><div class="row"><h2 style="margin:0">Provinces</h2><span class="sp"></span><span class="small mute">Open →</span></div><div class="small mute" style="margin-top:8px">Track every income stream (trading, a business, content, a job, rent) and see which are growing.</div></div>`;
+  const cm = today().slice(0, 7);
+  return `<div class="card" data-go="provinces" style="cursor:pointer"><div class="row"><h2 style="margin:0">Provinces</h2><span class="sp"></span><span class="small mute">Open →</span></div><div class="grid g2 keep" style="gap:10px;margin-top:10px"><div class="stat"><div class="k">${esc(monthLabel(cm))}</div><div class="v">${tm(sum(D.map(x => x.now)), { round: true })}</div></div><div class="stat"><div class="k">Last month</div><div class="v">${tm(sum(D.map(x => x.last)), { round: true })}</div></div></div></div>`;
+}
+/* first five days of a month: remind to log last month's income */
+function provNudge() {
+  const t = today(); if (+t.slice(8) > 5) return '';
+  const lm = addMonths(t.slice(0, 7), -1), start = parseD(t.slice(0, 7) + '-01').getTime();
+  const miss = all('provinces').filter(p => !p.archived && (p.created || 0) < start && !all('income').some(x => x.prov === p.id && (x.date || '').startsWith(lm)));
+  if (!miss.length) return '';
+  return `<button class="card ritualcta" data-go="provinces"><span class="ricon">${ICON.banner}</span><span style="flex:1;text-align:left"><b>Log ${esc(monthLabel(lm))}'s income</b><span class="tiny mute" style="display:block">${miss.length === 1 ? esc(miss[0].name) + ' has' : miss.length + ' provinces have'} nothing logged for ${esc(monthLabel(lm))}</span></span><span class="goldt">→</span></button>`;
+}
+
+/* ========== IMPERIAL PARDON: ceremonies and displays (core next to the streak) ========== */
+function pardonCelebrate(kind, days, held, cur) {
+  celebrating = true;
+  const el = document.createElement('div'); el.className = 'celebrate';
+  const left = held ? `${held} pardon${held === 1 ? '' : 's'} left.` : `No pardons left. The next comes at day ${(Math.floor(cur / PARDON_EVERY) + 1) * PARDON_EVERY}.`;
+  const forgiven = days && days.length ? (days.length === 1 ? fmtDate(days[0], { weekday: 'long', day: 'numeric', month: 'long' }) + ' is' : days.length + ' missed days are') : '';
+  const [title, text] = kind === 'used' ? ['Pardon granted', `${forgiven} forgiven, and your streak lives on: day ${cur}. ${left}`]
+    : kind === 'firstused' ? ['Pardon granted', `Your streak earned you Imperial Pardons: every ${PARDON_EVERY} days of streak gives one, up to ${PARDON_MAX}. ${forgiven} forgiven with one, so your streak lives on: day ${cur}. ${left}`]
+    : kind === 'first'
+      ? ['Imperial Pardons', `Your ${cur}-day streak has earned you ${held} pardon${held === 1 ? '' : 's'}. Every ${PARDON_EVERY} days of streak earns another, and you can hold up to ${PARDON_MAX}. Miss a day and one is used automatically, so your streak lives on.`]
+      : ['Pardon earned', `${PARDON_EVERY} more days of discipline. You now hold ${held} of ${PARDON_MAX}. If you ever miss a day, one is used automatically and your streak lives on.`];
+  el.innerHTML = `<div class="eyebrow">Imperial Pardon</div><div class="medalwrap">${laurelSVG('scroll', true)}</div><h1 style="font-size:28px;margin-top:6px">${title}</h1><p class="mute">${text}</p><button class="btn pri" style="margin-top:14px">Continue, Emperor</button>`;
+  coronate(el, () => { celebrating = false; });
+}
+const SEAL = on => `<svg viewBox="0 0 24 24" class="pseal ${on ? 'on' : ''}"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/></svg>`;
+function pardonLine() { const h = Math.min(PARDON_MAX, pardonState().held || 0); return `<div class="pardons">${[0, 1, 2].map(i => SEAL(i < h)).join('')}<span>${h} pardon${h === 1 ? '' : 's'}</span></div>`; }
+function pardonCard() {
+  const st = pardonState(), h = Math.min(PARDON_MAX, st.held || 0), si = streakInfo(), nextAt = (Math.floor(si.cur / PARDON_EVERY) + 1) * PARDON_EVERY, U = Object.keys(st.used || {}).sort().reverse();
+  return `<div class="card"><h2>IMPERIAL PARDONS</h2><p class="small mute" style="margin:-4px 0 12px">Every ${PARDON_EVERY} days of streak earns a pardon, and you can hold up to ${PARDON_MAX}. Miss a day and one is used automatically, so your streak lives on. If you tick off a task for that day later, the pardon comes back.</p>
+   <div class="row" style="gap:14px"><div class="pbig">${[0, 1, 2].map(i => SEAL(i < h)).join('')}</div><div><b>${h} of ${PARDON_MAX}</b><div class="tiny mute">${h >= PARDON_MAX ? 'You hold the most you can.' : 'The next comes at day ' + nextAt + ' of your streak, in ' + (nextAt - si.cur) + ' day' + (nextAt - si.cur === 1 ? '' : 's') + '.'}</div></div></div>
+   ${U.length ? `<div class="tiny mute" style="margin-top:12px">Pardoned: ${U.slice(0, 12).map(d => fmtDate(d, { day: 'numeric', month: 'short', year: 'numeric' })).join(' · ')}</div>` : ''}</div>`;
+}
+
+/* ========== THE LEGION: workouts, personal records, honours ========== */
+const LB = 0.45359237;
+const legionCfg = () => ({ unit: 'kg', goal: 3, honours: {}, ...misc('legion') });
+const exKey = n => String(n || '').trim().toLowerCase().replace(/\s+/g, ' ');
+const kgOf = (w, unit) => { const v = num(w); return v == null ? null : unit === 'lb' ? v * LB : v; };
+const e1rm = (kg, r) => kg > 0 && r > 0 ? (r === 1 ? kg : kg * (1 + Math.min(r, 12) / 30)) : 0;
+/* a set's score: estimated one-rep max for weighted sets, reps for bodyweight */
+const setScore = (s, unit) => { const kg = kgOf(s.w, unit), r = Math.round(num(s.r) || 0); if (!(r > 0)) return null; return kg > 0 ? { bw: false, v: e1rm(kg, r), kg, r } : { bw: true, v: r, kg: 0, r }; };
+const beats = (a, b) => !b || (a.bw === b.bw ? a.v > b.v + 1e-9 : !a.bw && b.bw);
+const workoutsSorted = () => all('workouts').filter(w => w.date).sort((a, b) => a.date.localeCompare(b.date) || (a.t || 0) - (b.t || 0));
+const wkVol = w => sum((w.ex || []).flatMap(e => (e.sets || []).map(s => (kgOf(s.w, w.unit) || 0) * (num(s.r) || 0))));
+const wTxt = (kg, u) => +(u === 'lb' ? kg / LB : kg).toFixed(1) + ' ' + u;
+const setTxt = (s, u) => s.bw ? s.r + ' reps' : wTxt(s.kg, u) + ' × ' + s.r;
+/* records per exercise, in date order. The first time you log an exercise sets the baseline; beating it is a record. */
+function legionRecords() {
+  const R = {};
+  workoutsSorted().forEach(w => (w.ex || []).forEach(e => {
+    const k = exKey(e.n); if (!k) return;
+    let top = null; (e.sets || []).forEach(s => { const sc = setScore(s, w.unit); if (sc && beats(sc, top)) top = sc; });
+    if (!top) return;
+    const r = R[k] || (R[k] = { name: String(e.n).trim(), best: null, hist: [], prs: [], n: 0 });
+    r.n++; r.name = String(e.n).trim(); r.hist.push({ date: w.date, ...top });
+    if (beats(top, r.best)) { if (r.best) r.prs.push({ date: w.date, wid: w.id, ...top, prev: r.best }); r.best = { ...top, date: w.date, wid: w.id }; }
+  }));
+  return R;
+}
+function legionStats() {
+  const W = workoutsSorted(), t = today(), cfg = legionCfg(), cnt = s0 => W.filter(w => w.date >= s0 && w.date <= addDays(s0, 6)).length;
+  let run = 0, s = weekStart(t); if (cnt(s) < cfg.goal) s = addDays(s, -7);
+  for (let g = 0; g < 520 && cnt(s) >= cfg.goal; g++) { run++; s = addDays(s, -7); }
+  return { W, wk: cnt(weekStart(t)), mo: W.filter(w => w.date.startsWith(t.slice(0, 7))).length, run, total: W.length };
+}
+const LEGION_HONOURS = [
+  { k: 'enlist', n: 'Enlisted', d: 'Your first workout logged', ic: 'dumbbell' },
+  { k: 'week3', n: 'Three in a Week', d: 'Three workouts in one week', ic: 'cal' },
+  { k: 'pr1', n: 'First Record', d: 'Your first personal record', ic: 'bolt' },
+  { k: 'month12', n: 'Iron Month', d: 'Twelve workouts in one month', ic: 'shield' },
+  { k: 'tonnes', n: 'Ten Tonnes', d: '10,000 kg moved in a single workout', ic: 'txt:10T' },
+  { k: 'pr10', n: 'Ten Records', d: 'Ten personal records broken', ic: 'txt:X' },
+  { k: 'w50', n: 'Legionary', d: 'Fifty workouts logged', ic: 'txt:L' },
+  { k: 'w100', n: 'Centurion of Iron', d: 'One hundred workouts logged', ic: 'txt:C' },
+];
+function legionEarned() {
+  const out = {}, W = workoutsSorted(); if (!W.length) return out;
+  out.enlist = W[0].date;
+  const byW = {}, byM = {}; W.forEach(w => { (byW[weekStart(w.date)] = byW[weekStart(w.date)] || []).push(w); (byM[w.date.slice(0, 7)] = byM[w.date.slice(0, 7)] || []).push(w); });
+  const w3 = Object.keys(byW).sort().find(k => byW[k].length >= 3); if (w3) out.week3 = byW[w3][2].date;
+  const m12 = Object.keys(byM).sort().find(k => byM[k].length >= 12); if (m12) out.month12 = byM[m12][11].date;
+  const prs = Object.values(legionRecords()).flatMap(r => r.prs).sort((a, b) => a.date.localeCompare(b.date));
+  if (prs.length) out.pr1 = prs[0].date; if (prs.length >= 10) out.pr10 = prs[9].date;
+  const big = W.find(w => wkVol(w) >= 10000); if (big) out.tonnes = big.date;
+  if (W.length >= 50) out.w50 = W[49].date; if (W.length >= 100) out.w100 = W[99].date;
+  return out;
+}
+let legionSig = '', legionRetry = null;
+function legionCheck() {
+  if (!SYNC.fresh) return;
+  if (celebrating) { clearTimeout(legionRetry); legionRetry = setTimeout(legionCheck, 1500); return; }
+  const sig = all('workouts').length + '|' + all('workouts').reduce((n, w) => n + (w.ex || []).length + (w.t || 0) % 997, 0);
+  if (sig === legionSig) return; legionSig = sig;
+  const cfg = legionCfg(), got = legionEarned(), fresh = LEGION_HONOURS.filter(h => got[h.k] && !(cfg.honours || {})[h.k]);
+  if (!fresh.length) return;
+  const honours = { ...(cfg.honours || {}) }; fresh.forEach(h => honours[h.k] = got[h.k]);
+  put('misc', 'legion', { ...misc('legion'), honours });
+  const h = fresh[fresh.length - 1]; celebrating = true;
+  const el = document.createElement('div'); el.className = 'celebrate';
+  el.innerHTML = `<div class="eyebrow">The Legion</div><div class="medalwrap">${laurelSVG(h.ic, true)}</div><h1 style="font-size:28px;margin-top:6px">${esc(h.n)}</h1><p class="mute">${esc(h.d)}.${fresh.length > 1 ? ` ${fresh.length - 1} more honour${fresh.length > 2 ? 's' : ''} won as well.` : ''}</p><button class="btn pri" style="margin-top:14px">Continue, Emperor</button>`;
+  coronate(el, () => { celebrating = false; });
+}
+ACT.lgHonour = d => { const h = LEGION_HONOURS.find(x => x.k === d.k), at = (legionCfg().honours || {})[d.k]; if (!h || !at || celebrating) return; celebrating = true; const el = document.createElement('div'); el.className = 'celebrate'; el.innerHTML = `<div class="eyebrow">The Legion</div><div class="medalwrap">${laurelSVG(h.ic, true)}</div><h1 style="font-size:28px;margin-top:6px">${esc(h.n)}</h1><p class="mute">${esc(h.d)}. Won ${fmtDate(at, { day: 'numeric', month: 'long', year: 'numeric' })}.</p><button class="btn pri" style="margin-top:14px">Continue, Emperor</button>`; coronate(el, () => { celebrating = false; }); };
+function legionHonoursCard() {
+  const hs = legionCfg().honours || {}, n = LEGION_HONOURS.filter(h => hs[h.k]).length;
+  return `<div class="card"><h2>LEGION HONOURS</h2><p class="small mute" style="margin:-4px 0 14px">Honours for training. ${n} of ${LEGION_HONOURS.length} won.</p><div class="laurels">${LEGION_HONOURS.map(h => `<div class="lcell" ${hs[h.k] ? `data-act="lgHonour" data-k="${h.k}"` : ''}>${laurelSVG(h.ic, !!hs[h.k])}<b>${esc(h.n)}</b><span>${hs[h.k] ? fmtDate(hs[h.k], { day: 'numeric', month: 'short', year: 'numeric' }) : esc(h.d)}</span></div>`).join('')}</div></div>`;
+}
+function prCelebrate(prs) {
+  celebrating = true; const u = legionCfg().unit, p = prs[0];
+  const el = document.createElement('div'); el.className = 'celebrate';
+  el.innerHTML = `<div class="eyebrow">New record</div><div class="medalwrap">${laurelSVG('bolt', true)}</div><h1 style="font-size:28px;margin-top:6px">${esc(p.name)}</h1>
+   <p class="mute">${setTxt(p, u)}${p.bw ? '' : ' · an estimated max of ' + wTxt(p.v, u)}. Your old record was ${setTxt(p.prev, u)}.${prs.length > 1 ? ' ' + (prs.length - 1) + ' more record' + (prs.length > 2 ? 's' : '') + ' today: ' + prs.slice(1).map(x => esc(x.name)).join(', ') + '.' : ''}</p>
+   <button class="btn pri" style="margin-top:14px">Continue, Emperor</button>`;
+  coronate(el, () => { celebrating = false; });
+}
+UI.lgAll = false; UI.lgRecAll = false;
+function wkRow(w, u, prN) {
+  const vol = wkVol(w);
+  return `<div class="tr-row" data-act="wkNew" data-id="${w.id}"><div class="nm"><div>${esc(w.title || 'Workout')} <span class="tiny mute">· ${fmtDate(w.date, { weekday: 'short', day: 'numeric', month: 'short' })}</span></div><div class="tiny mute" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${(w.ex || []).map(e => esc(e.n) + ' ' + (e.sets || []).length + '×').join(' · ')}</div></div>
+   <div class="vv" style="font-size:15px">${prN ? `<span class="pill g">${prN} record${prN === 1 ? '' : 's'}</span>` : ''}${vol ? `<div class="tiny mute">${Math.round(u === 'lb' ? vol / LB : vol).toLocaleString('en-US')} ${u}</div>` : ''}</div></div>`;
+}
+VIEWS.legion = () => {
+  setTimeout(legionCheck, 0);
+  const cfg = legionCfg(), u = cfg.unit, st = legionStats(), REC = legionRecords(), R = Object.values(REC).sort((a, b) => (b.best.date || '').localeCompare(a.best.date || '') || b.n - a.n);
+  const prBy = {}; R.forEach(r => r.prs.forEach(p => prBy[p.wid] = (prBy[p.wid] || 0) + 1));
+  const recent = st.W.slice().reverse().slice(0, UI.lgAll ? 500 : 8);
+  return `<div class="pagehead"><div><div class="eyebrow">The Legion</div><h1>Training</h1></div><button class="btn pri sm" data-act="wkNew">${ICON.plus} Workout</button></div>
+  <div class="card gold"><div class="row" style="gap:16px">${ringSVG(Math.min(1, st.wk / cfg.goal), 92, st.wk + '/' + cfg.goal, 'this week')}<div style="flex:1;min-width:0">
+    <div class="eyebrow">This week</div><div style="margin-top:6px">${st.wk >= cfg.goal ? 'Weekly goal met 👑' : (cfg.goal - st.wk) + ' more to meet your goal of ' + cfg.goal}</div>
+    <div class="small mute" style="margin-top:4px">${st.mo} this month · ${st.total} in total</div>
+    <div class="small mute" style="margin-top:2px">${st.run ? st.run + ' week' + (st.run === 1 ? '' : 's') + ' in a row on goal' : 'Meet your weekly goal to start a run'}</div></div></div></div>
+  <div class="card"><h2>Hall of Records</h2>${R.length ? `<div class="recs">${R.slice(0, UI.lgRecAll ? 500 : 9).map(r => `<div class="rec" data-act="exOpen" data-k="${esc(exKey(r.name))}">${laurelSVG('dumbbell', true)}<div class="rn">${esc(r.name)}</div><div class="rv">${setTxt(r.best, u)}</div><div class="rd">${fmtDate(r.best.date, { day: 'numeric', month: 'short' })}${r.prs.length ? ' · ' + r.prs.length + ' record' + (r.prs.length === 1 ? '' : 's') : ''}</div></div>`).join('')}</div>${R.length > 9 ? `<button class="btn sm ghost" data-act="lgRecAll" style="margin-top:12px">${UI.lgRecAll ? 'Show fewer' : 'All ' + R.length + ' exercises'}</button>` : ''}`
+    : '<div class="empty small">Your best lift for every exercise appears here, each with a laurel. Beat it and you set a new record.</div>'}</div>
+  <div class="card"><h2>Workouts</h2>${recent.length ? `<div class="list">${recent.map(w => wkRow(w, u, prBy[w.id] || 0)).join('')}</div>` : '<div class="empty small">No workouts yet. Tap <b>+ Workout</b> after your next session.</div>'}${st.W.length > 8 ? `<button class="btn sm ghost" data-act="lgAll" style="margin-top:10px">${UI.lgAll ? 'Show fewer' : 'All ' + st.W.length + ' workouts'}</button>` : ''}</div>
+  ${legionHonoursCard()}
+  <div class="card"><h2>Legion settings</h2><div class="grid g2 keep" style="gap:10px"><div><label class="f">Units</label><div class="seg">${['kg', 'lb'].map(x => `<button class="${u === x ? 'on' : ''}" data-act="lgUnit" data-v="${x}">${x}</button>`).join('')}</div></div><div><label class="f">Workouts per week</label><div class="seg">${[2, 3, 4, 5, 6].map(x => `<button class="${cfg.goal === x ? 'on' : ''}" data-act="lgGoal" data-v="${x}">${x}</button>`).join('')}</div></div></div>
+   <div class="tiny mute" style="margin-top:12px">Records use your estimated one-rep max, so 100 kg × 5 beats 105 kg × 1. For bodyweight moves like pull-ups, leave the weight empty and reps count.</div></div>`;
+};
+ACT.lgAll = () => { UI.lgAll = !UI.lgAll; render(); };
+ACT.lgRecAll = () => { UI.lgRecAll = !UI.lgRecAll; render(); };
+ACT.lgUnit = d => put('misc', 'legion', { ...misc('legion'), unit: d.v });
+ACT.lgGoal = d => put('misc', 'legion', { ...misc('legion'), goal: +d.v });
+ACT.exOpen = d => {
+  const r = legionRecords()[d.k]; if (!r) return;
+  const u = legionCfg().unit, H = r.hist, W = 320, Hh = 110, P = 6;
+  let chart = '<div class="empty small">Log this exercise a few more times to see your progress.</div>';
+  if (H.length >= 2 && H.every(h => h.bw === H[0].bw)) {
+    const vs = H.map(h => h.bw ? h.v : (u === 'lb' ? h.v / LB : h.v)), mn = Math.min(...vs), mx = Math.max(...vs), span = mx - mn || 1;
+    const xy = vs.map((v, i) => [P + i / (vs.length - 1) * (W - 2 * P), P + (1 - (v - mn) / span) * (Hh - 2 * P)]), line = xy.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+    chart = `<svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" style="width:100%;height:130px;display:block"><path d="${line}" fill="none" stroke="#ecd9a6" stroke-width="1.6" vector-effect="non-scaling-stroke"/>${xy.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.4" fill="#c9a45c"/>`).join('')}</svg><div class="row tiny mute" style="margin-top:4px"><span>${fmtDate(H[0].date, { day: 'numeric', month: 'short' })}</span><span class="sp"></span><span>${H[0].bw ? 'Best reps' : 'Estimated max'} ${+mn.toFixed(1)} → ${+mx.toFixed(1)}${H[0].bw ? '' : ' ' + u}</span><span class="sp"></span><span>${fmtDate(H[H.length - 1].date, { day: 'numeric', month: 'short' })}</span></div>`;
+  }
+  openModal(mh(esc(r.name)) + `<div class="row" style="gap:12px;margin-bottom:10px"><div style="width:58px">${laurelSVG('dumbbell', true)}</div><div><div class="eyebrow">Record</div><div class="serif" style="font-size:24px;color:var(--gold2)">${setTxt(r.best, u)}</div><div class="tiny mute">${fmtDate(r.best.date, { day: 'numeric', month: 'long', year: 'numeric' })}${r.best.bw ? '' : ' · estimated max ' + wTxt(r.best.v, u)}</div></div></div>
+   ${chart}<div class="eyebrow" style="margin:14px 0 4px">Sessions</div><div class="list">${H.slice().reverse().slice(0, 30).map(h => `<div class="row" style="padding:7px 0"><span class="small mute" style="width:92px">${fmtDate(h.date, { day: 'numeric', month: 'short', year: '2-digit' })}</span><span class="small" style="flex:1">${setTxt(h, u)}</span>${r.prs.some(p => p.date === h.date && Math.abs(p.v - h.v) < 1e-9) ? '<span class="pill g">record</span>' : ''}</div>`).join('')}</div>
+   <div class="actions"><button class="btn pri" data-act="close">Done</button></div>`);
+};
+/* the workout form: exercises with sets of weight × reps */
+let WK = null;
+ACT.wkNew = d => wkOpen(d && d.id ? S.workouts[d.id] : null);
+function wkOpen(w) {
+  const cfg = legionCfg(), Ws = workoutsSorted();
+  WK = w ? JSON.parse(JSON.stringify({ ...w, ex: (w.ex || []).length ? w.ex : [{ n: '', sets: [{ w: '', r: '' }] }] })) : { date: today(), title: '', unit: cfg.unit, ex: [{ n: '', sets: [{ w: '', r: '' }] }], note: '' };
+  const titles = [...new Set(Ws.slice().reverse().map(x => (x.title || '').trim()).filter(Boolean))].slice(0, 8);
+  const names = Object.values(legionRecords()).sort((a, b) => b.n - a.n).map(r => r.name);
+  const gymTask = w ? null : (() => { const t = today(), { rep, once } = tasksForDate(t); return [...rep, ...once].find(x => !isDoneOn(x, t) && /gym|work ?out|lift|train|legion|sport|fitness/i.test(x.title || '')); })();
+  openModal(mh(w ? 'Workout' : 'Log a workout') + `
+    <div class="grid g2 keep" style="gap:10px"><div><label class="f">Date</label><input type="date" name="date" value="${esc(WK.date)}"></div><div><label class="f">Name</label><input type="text" name="title" value="${esc(WK.title || '')}" placeholder="Push, Legs…" list="wk-titles"></div></div>
+    <datalist id="wk-titles">${titles.map(x => `<option value="${esc(x)}">`).join('')}</datalist><datalist id="wk-exs">${names.map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+    ${!w && titles.length ? `<div class="row wrap" style="gap:6px;margin-top:10px"><span class="tiny mute">Repeat last:</span>${titles.slice(0, 4).map(x => `<button type="button" class="btn sm ghost" data-act="wkCopy" data-t="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''}
+    <div id="wk-ex-list"></div>
+    <button type="button" class="btn sm" data-act="wkAddEx" style="margin-top:10px">${ICON.plus} Exercise</button>
+    <label class="f">Note</label><input type="text" name="note" value="${esc(WK.note || '')}" placeholder="How it felt, bodyweight…">
+    ${gymTask ? `<label class="toggle" style="cursor:pointer;gap:12px"><span class="small">Also tick off “${esc(gymTask.title)}” for today</span><input type="checkbox" id="wk-task" checked style="width:auto;flex-shrink:0"></label>` : ''}
+    <div class="actions">${w ? '<button class="btn danger" id="wk-del">Delete</button><span class="sp"></span>' : ''}<button class="btn" data-act="close">Cancel</button><button class="btn pri" id="wk-s">Save</button></div>`, m => {
+    wkDraw(m);
+    m.querySelector('#wk-ex-list').addEventListener('input', e => { const el = e.target, i = +el.dataset.i; if (!el.dataset.f || isNaN(i) || !WK.ex[i]) return; if (el.dataset.f === 'n') WK.ex[i].n = el.value; else if (WK.ex[i].sets[+el.dataset.j]) WK.ex[i].sets[+el.dataset.j][el.dataset.f] = el.value; });
+    m.querySelector('#wk-s').onclick = () => wkSave(m, w, gymTask);
+    const dl = m.querySelector('#wk-del'); if (dl) dl.onclick = () => confirmBox('Delete this workout?', () => del('workouts', w.id));
+  });
+}
+function wkDraw(m) {
+  const box = m.querySelector('#wk-ex-list'), u = WK.unit || 'kg';
+  box.innerHTML = WK.ex.map((e, i) => `<div class="wkex"><div class="row" style="gap:6px"><input type="text" list="wk-exs" data-i="${i}" data-f="n" value="${esc(e.n)}" placeholder="Exercise, e.g. Bench press" style="flex:1;min-width:0"><button type="button" class="iconbtn" data-act="wkDelEx" data-i="${i}" aria-label="Remove exercise">${ICON.x}</button></div>
+    ${(e.sets || []).map((s, j) => `<div class="wkset"><span class="tiny mute">${j + 1}</span><input type="number" inputmode="decimal" step="any" data-i="${i}" data-j="${j}" data-f="w" value="${esc(s.w)}" placeholder="${u}"><span class="mute">×</span><input type="number" inputmode="numeric" data-i="${i}" data-j="${j}" data-f="r" value="${esc(s.r)}" placeholder="reps"><button type="button" class="iconbtn" data-act="wkDelSet" data-i="${i}" data-j="${j}" aria-label="Remove set">${ICON.x}</button></div>`).join('')}
+    <button type="button" class="btn sm ghost" data-act="wkAddSet" data-i="${i}" style="margin-top:6px">${ICON.plus} Set</button></div>`).join('') || '<div class="empty small">Add your first exercise.</div>';
+}
+ACT.wkAddEx = (d, el) => { const m = el.closest('.modal'); WK.ex.push({ n: '', sets: [{ w: '', r: '' }] }); wkDraw(m); const ins = m.querySelectorAll('#wk-ex-list input[data-f=n]'); if (ins.length) ins[ins.length - 1].focus(); };
+ACT.wkDelEx = (d, el) => { WK.ex.splice(+d.i, 1); wkDraw(el.closest('.modal')); };
+ACT.wkAddSet = (d, el) => { const e = WK.ex[+d.i]; if (!e) return; const l = e.sets[e.sets.length - 1] || { w: '', r: '' }; e.sets.push({ w: l.w, r: l.r }); wkDraw(el.closest('.modal')); };
+ACT.wkDelSet = (d, el) => { const e = WK.ex[+d.i]; if (!e) return; e.sets.splice(+d.j, 1); wkDraw(el.closest('.modal')); };
+ACT.wkCopy = (d, el) => {
+  const src = workoutsSorted().filter(x => (x.title || '').trim() === d.t).pop(); if (!src) return;
+  const m = el.closest('.modal'), f = src.unit && src.unit !== WK.unit ? (src.unit === 'lb' ? LB : 1 / LB) : 1;
+  WK.title = src.title; WK.ex = (src.ex || []).map(e => ({ n: e.n, sets: (e.sets || []).map(s => ({ w: f === 1 || num(s.w) == null ? s.w : String(Math.round(num(s.w) * f * 2) / 2), r: s.r })) }));
+  m.querySelector('[name=title]').value = src.title; wkDraw(m);
+};
+function wkSave(m, w, gymTask) {
+  const date = fv(m, 'date') || today(), title = fv(m, 'title'), note = fv(m, 'note');
+  const ex = WK.ex.map(e => ({ n: String(e.n || '').trim(), sets: (e.sets || []).filter(s => num(s.r) > 0).map(s => ({ w: String(s.w == null ? '' : s.w).trim(), r: String(Math.round(num(s.r))) })) })).filter(e => e.n && e.sets.length);
+  if (!ex.length) { toast('Add an exercise with at least one set of reps'); return; }
+  const id = (w && w.id) || uid();
+  put('workouts', id, { ...(w || {}), date, title, note, unit: WK.unit || legionCfg().unit, ex, t: (w && w.t) || Date.now() });
+  const tick = m.querySelector('#wk-task'); if (gymTask && tick && tick.checked && date === today() && !isDoneOn(gymTask, today())) toggleTask(gymTask, today());
+  closeModal();
+  const prs = Object.values(legionRecords()).flatMap(r => r.prs.filter(p => p.wid === id).map(p => ({ ...p, name: r.name })));
+  if (prs.length && !celebrating) prCelebrate(prs); else toast(w ? 'Saved' : 'Workout logged ⚔');
+  setTimeout(legionCheck, 400);
+}
+function legionCard() {
+  if (!all('workouts').length) return '';
+  const cfg = legionCfg(), t = today(), ws = weekStart(t), n = all('workouts').filter(w => w.date >= ws && w.date <= t).length, tw = all('workouts').some(w => w.date === t);
+  return `<div class="card"><div class="row"><div class="eyebrow">The Legion</div><span class="sp"></span><button class="btn sm ghost" data-go="legion">Training →</button></div><div class="row" style="margin-top:10px;gap:12px"><div style="flex:1;min-width:0"><b>${n} of ${cfg.goal}</b> <span class="small mute">workouts this week${tw ? ' · trained today ✓' : ''}</span><div class="bar" style="margin-top:8px"><i style="width:${Math.max(2, Math.min(100, n / cfg.goal * 100))}%"></i></div></div>${tw ? '' : `<button class="btn sm pri" data-act="wkNew">${ICON.plus} Workout</button>`}</div></div>`;
+}
+
+/* ========== THE SIGNET: a home-screen widget, drawn by the free Scriptable app ========== */
+const WIDGET_ITEMS = [
+  { k: 'streak', n: 'Streak & rank' }, { k: 'tasks', n: "Today's orders" }, { k: 'next', n: 'Next order' }, { k: 'networth', n: 'Net worth' }, { k: 'target', n: 'Next net-worth target' },
+  { k: 'pardons', n: 'Imperial pardons' }, { k: 'focus', n: 'Focus today' }, { k: 'pnl', n: 'Trading this week' }, { k: 'tribute', n: 'Tribute this month' }, { k: 'income', n: 'Provinces this month' },
+  { k: 'legion', n: 'Workouts this week' }, { k: 'trial', n: 'Colosseum trial' }, { k: 'countdown', n: 'Next countdown' }, { k: 'verse', n: 'Verse of the day' }, { k: 'lesson', n: 'Lesson of the day' }, { k: 'quote', n: 'Quote of the day' },
+];
+const WIDGET_DEFAULT = ['streak', 'tasks', 'networth', 'next', 'focus'];
+const WCAP = { small: 3, medium: 5, large: 8 };
+const wCfg = () => { const c = misc('widget'); return { hide: false, ...c, items: Array.isArray(c.items) ? c.items.filter(k => WIDGET_ITEMS.some(x => x.k === k)) : WIDGET_DEFAULT.slice() }; };
+/* one widget item for a day: { k: label, v: value, s: line under it } or { k, t: text, s } */
+function wItem(k, day, isToday, hide) {
+  const M = v => hide ? '••••' : v;
+  const openOf = () => { const { rep, once } = tasksForDate(day); const its = [...rep, ...once]; return { its, open: its.filter(x => !(isToday && isDoneOn(x, day))).sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99')) }; };
+  switch (k) {
+    case 'streak': { const si = streakInfo(), idx = pieceIndex(si.record); return { k: 'Streak', v: 'Day ' + si.cur, s: pieceName(idx) + ' · ' + (!isToday ? 'new day' : si.todayActive ? 'today counted' : si.restToday ? 'rest day' : 'today not yet') }; }
+    case 'tasks': { const { its, open } = openOf(), done = its.length - open.length; return { k: "Today's orders", v: its.length ? (open.length ? open.length + ' left' : 'All done') : 'None', s: its.length ? done + ' of ' + its.length + ' done' : 'No orders set', list: open.slice(0, 6).map(x => ({ t: x.title || '', at: x.time || '' })) }; }
+    case 'next': { const { open } = openOf(), nm = isToday ? hhmm() : '00:00', x = open.find(y => y.time && y.time >= nm) || open.find(y => !y.time) || open[0]; return { k: 'Next order', v: x ? (x.time || 'Anytime') : '—', s: x ? x.title || '' : 'Every order done' }; }
+    case 'networth': {
+      const t = treasury(); if (!t.has) return { k: 'Net worth', v: '—', s: 'Add what you own in the Treasury' };
+      const a = altCur(), x = a ? conv(t.net, t.base, a) : null, ch = nwChange(t);
+      return { k: 'Net worth', v: M(fmtCur(t.net, t.base, { round: true })), s: [x != null ? '≈ ' + M(fmtCur(x, a, { round: true })) : '', ch && ch.rel != null ? (ch.abs >= 0 ? '▲ ' : '▼ ') + (Math.abs(ch.rel) * 100).toFixed(1) + '%' : ''].filter(Boolean).join(' · ') };
+    }
+    case 'target': {
+      const t = treasury(), TG = trTargets(t.c), nx = tgNext(TG, t.net);
+      if (!TG.length) return { k: 'Next target', v: '—', s: 'Set targets in the Treasury' };
+      if (!nx) return { k: 'Targets', v: 'All reached', s: TG.length + ' of ' + TG.length };
+      return { k: 'Next target', v: nx.vb ? Math.floor(Math.max(0, Math.min(1, t.net / nx.vb)) * 100) + '%' : '—', s: 'of ' + M(tgFmt(nx)) };
+    }
+    case 'pardons': { const h = Math.min(PARDON_MAX, pardonState().held || 0), si = streakInfo(); return { k: 'Pardons', v: h + ' of ' + PARDON_MAX, s: h >= PARDON_MAX ? 'fully armed' : 'next at day ' + (Math.floor(si.cur / PARDON_EVERY) + 1) * PARDON_EVERY }; }
+    case 'focus': { const f = isToday ? ((S.days[day] || {}).focus || 0) : 0; return { k: 'Focus today', v: minsToHM(f), s: f ? 'deep work' : 'no session yet' }; }
+    case 'pnl': { const ws = weekStart(day), tr = tradesFiltered('all').filter(x => tradeDate(x) >= ws && tradeDate(x) <= day), p = sum(tr.map(pnlOf)); return { k: 'Trading this week', v: tr.length ? M(money(p, true)) : '–', s: tr.length + ' trade' + (tr.length === 1 ? '' : 's'), c: hide ? '' : cls(p) }; }
+    case 'tribute': { const T = tribTotals(day.slice(0, 7) + '-01', day); return { k: 'Tribute · ' + monthLabel(day.slice(0, 7), { month: 'short' }), v: M(money(T.range)), s: T.nRange + ' payout' + (T.nRange === 1 ? '' : 's') }; }
+    case 'income': { const r = incomeRange(day.slice(0, 7) + '-01', day); return { k: 'Income · ' + monthLabel(day.slice(0, 7), { month: 'short' }), v: M(fmtCur(r.total, normCur(tCfg().base)[0], { round: true })), s: r.n + ' province' + (r.n === 1 ? '' : 's') + ' paid' }; }
+    case 'legion': { const g = legionCfg().goal, ws = weekStart(day), n = all('workouts').filter(w => w.date >= ws && w.date <= day).length; return { k: 'Workouts this week', v: n + ' / ' + g, s: n >= g ? 'goal met' : (g - n) + ' to go' }; }
+    case 'trial': {
+      const x = all('trials').filter(y => y.status === 'active' && y.start <= day && diffDays(y.start, day) < (+y.days || 30)).sort((a, b) => (b.t || 0) - (a.t || 0))[0];
+      if (!x) return { k: 'Colosseum', v: '—', s: 'No trial in progress' };
+      return { k: x.name || 'Trial', v: 'Day ' + (diffDays(x.start, day) + 1), s: 'of ' + x.days + (isToday && (x.checks || {})[day] ? ' · survived today' : '') };
+    }
+    case 'countdown': { const c = all('countdowns').filter(y => y.date >= day).sort((a, b) => a.date.localeCompare(b.date))[0]; if (!c) return { k: 'Countdown', v: '—', s: 'No countdown set' }; const n = diffDays(day, c.date); return { k: c.title || 'Countdown', v: n ? n + ' day' + (n === 1 ? '' : 's') : 'Today', s: fmtDate(c.date, { day: 'numeric', month: 'short', year: 'numeric' }) }; }
+    case 'verse': { const v = verseOfDay(day); return { k: 'Verse of the day', t: v.t, s: v.r }; }
+    case 'lesson': { const l = lessonOfDay(day); return l ? { k: 'Lesson of the day', t: l.t, s: (l.b && l.b.title) || '' } : { k: 'Lesson of the day', t: 'Write the key lessons of your books in Reading.', s: '' }; }
+    case 'quote': { const q = quoteOfDay(day); return { k: 'Quote of the day', t: q.t, s: q.r }; }
+  }
+  return null;
+}
+function widgetSnapshot(cfg) {
+  const t = today(), t1 = addDays(t, 1), out = { v: 1, at: Date.now(), tz: appTz(), date: t, tmrDate: t1, items: {}, tmr: {} };
+  cfg.items.forEach(k => { try { const a = wItem(k, t, true, cfg.hide), b = wItem(k, t1, false, cfg.hide); if (a) out.items[k] = a; if (b) out.tmr[k] = b; } catch (e) { console.warn('widget', k, e); } });
+  return out;
+}
+/* the app keeps misc/widgetdata up to date while it's open; the widget reads it through the server with a private key */
+let wTimer = null, wPutAt = 0;
+const stableStr = v => v && typeof v === 'object' ? (Array.isArray(v) ? '[' + v.map(stableStr).join(',') + ']' : '{' + Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + stableStr(v[k])).join(',') + '}') : JSON.stringify(v === undefined ? null : v);
+function widgetSoon() { if (!misc('widget').token) return; clearTimeout(wTimer); wTimer = setTimeout(() => widgetTick(false), 1500); }
+function widgetTick(force) {
+  const cfg = wCfg(); if (!cfg.token || !SYNC.fresh || SYNC.loaded.size < COLS.length) return;
+  const snap = widgetSnapshot(cfg), prev = { ...misc('widgetdata') };
+  if ((cfg.items.includes('networth') || cfg.items.includes('target')) && !trReady(treasury()) && prev.items) ['networth', 'target'].forEach(k => { if (prev.items[k]) { snap.items[k] = prev.items[k]; snap.tmr[k] = (prev.tmr || {})[k] || prev.items[k]; } });
+  delete prev.id; delete prev.at; const a = { ...snap }; delete a.at;
+  if (stableStr(a) === stableStr(prev)) return;
+  if (!force && Date.now() - wPutAt < 20e3) { clearTimeout(wTimer); wTimer = setTimeout(() => widgetTick(true), 20e3); return; }
+  wPutAt = Date.now(); put('misc', 'widgetdata', snap);
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { try { widgetTick(true); } catch (e) { } } });
+/* in-app preview, laid out like the Scriptable widget */
+function widgetPreview(snap, order, size) {
+  const items = order.map(k => snap.items[k]).filter(Boolean), first = items[0], rest = items.slice(1).filter(x => !x.t);
+  const H = (x, big) => !x ? '<div class="ws" style="white-space:normal">Switch on what to show, below.</div>' : x.t ? `<div class="wl">${esc(x.k)}</div><div class="wq">“${esc(x.t)}”</div>${x.s ? `<div class="ws">${esc(x.s)}</div>` : ''}`
+    : `<div class="wl">${esc(x.k)}</div><div class="wv ${x.c || ''}" style="font-size:${big}px">${esc(x.v)}</div>${x.s ? `<div class="ws">${esc(x.s)}</div>` : ''}`;
+  const R = x => `<div class="wr"><span class="wl">${esc(x.k)}</span><span class="wv ${x.c || ''}">${esc(x.v)}</span></div>`;
+  if (size === 'small') return `<div class="wg small"><div>${H(first, 30)}</div><div class="wsp"></div>${rest.slice(0, 2).map(R).join('')}</div>`;
+  if (size === 'medium') return `<div class="wg medium"><div class="wcol whero">${H(first, 30)}</div><div class="wcol rows">${rest.slice(0, 4).map(R).join('')}</div></div>`;
+  const tasks = items.find(x => x.list && x.list.length), q = items.find(x => x.t && x !== first), n = q ? (tasks ? 3 : 5) : (tasks ? 4 : 6);
+  return `<div class="wg large"><div class="whead"><span class="wl" style="font-size:11px">Emperor's Mind</span><span class="sp"></span><span class="ws">${esc(fmtDate(snap.date, { weekday: 'short', day: 'numeric', month: 'short' }))}</span></div>
+   <div style="margin-top:10px">${H(first, 38)}</div><div class="wdiv"></div>${rest.slice(0, n).map(R).join('')}
+   ${tasks ? `<div class="wtasks">${tasks.list.slice(0, 3).map(x => `<div>◦&nbsp; ${x.at ? esc(x.at) + '&nbsp; ' : ''}${esc(x.t)}</div>`).join('')}</div>` : ''}<div class="wsp"></div>
+   ${q ? `<div class="wq" style="font-size:12px">“${esc(q.t)}”</div><div class="ws">${esc(q.s || '')}</div>` : ''}</div>`;
+}
+UI.wSize = 'medium';
+VIEWS.widget = () => {
+  const c = wCfg(), on = c.items, snap = widgetSnapshot(c), wd = misc('widgetdata');
+  const allK = [...on, ...WIDGET_ITEMS.map(x => x.k).filter(k => !on.includes(k))];
+  setTimeout(() => widgetTick(false), 300);
+  return `<div class="pagehead"><div><div class="eyebrow">The Signet</div><h1>Your widget</h1></div></div>
+  <div class="card"><div class="row"><h2 style="margin:0">Preview</h2><span class="sp"></span><div class="seg">${['small', 'medium', 'large'].map(k => `<button class="${UI.wSize === k ? 'on' : ''}" data-act="wSize" data-k="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}</div></div>
+   <div class="wprev">${widgetPreview(snap, on, UI.wSize)}</div>
+   <div class="tiny mute">The first item is the big one. A small widget shows ${WCAP.small} items, medium ${WCAP.medium}, large up to ${WCAP.large}. Verse, lesson and quote appear at the bottom of the large widget, or as the big item when they're first.</div></div>
+  <div class="card"><h2>What it shows</h2><div class="list">${allK.map(k => { const it = WIDGET_ITEMS.find(x => x.k === k), i = on.indexOf(k);
+    return `<div class="wrow ${i < 0 ? 'off' : ''}"><span class="wnum">${i >= 0 ? i + 1 : ''}</span><span style="flex:1;min-width:0">${esc(it.n)}</span>${i >= 0 ? `<button class="iconbtn" data-act="wMove" data-k="${k}" data-d="-1" aria-label="Move up" ${i === 0 ? 'disabled' : ''}>${UP}</button><button class="iconbtn" data-act="wMove" data-k="${k}" data-d="1" aria-label="Move down" ${i === on.length - 1 ? 'disabled' : ''}>${DOWN}</button>` : ''}<button class="sw ${i >= 0 ? 'on' : ''}" data-act="wToggle" data-k="${k}" aria-label="Show ${esc(it.n)}"></button></div>`; }).join('')}</div>
+   <div class="toggle"><span>Hide money amounts</span><button class="sw ${c.hide ? 'on' : ''}" data-act="wHide" aria-label="Hide money amounts"></button></div>
+   <div class="tiny mute">Anyone who sees your home screen sees the widget. Only the items switched on here are sent to it.</div></div>
+  ${widgetSetupCard(c, wd)}`;
+};
+function widgetSetupCard(c, wd) {
+  if (!c.token) return `<div class="card gold"><h2>Put it on your home screen</h2><p class="small mute" style="margin-top:-4px">iPhone widgets come from apps, so your widget runs in <b>Scriptable</b>, a free app for custom widgets. Emperor's Mind sends it only what you switch on above, through a private key.</p><button class="btn pri" data-act="wSetup">Create my widget</button></div>`;
+  return `<div class="card gold"><h2>Put it on your home screen</h2><ol class="steps">
+   <li>Install <b>Scriptable</b> from the App Store. It's free.</li>
+   <li>Tap <b>Copy widget script</b> below. Open Scriptable, tap <b>+</b>, paste, then tap the title at the top and name it <b>Emperor</b>.</li>
+   <li>On your home screen, press and hold an empty spot, tap <b>Edit</b> → <b>Add Widget</b> (or <b>+</b>), choose <b>Scriptable</b>, pick a size and add it.</li>
+   <li>Press and hold the new widget, tap <b>Edit Widget</b>, and choose <b>Emperor</b> as the script.</li></ol>
+   <button class="btn pri" data-act="wCopy">Copy widget script</button>
+   <div class="tiny mute" style="margin-top:12px">You can change what it shows here at any time without copying the script again. Your iPhone refreshes widgets on its own schedule, usually every 15 to 30 minutes.${wd && wd.at ? ' Last sent ' + (wd.date === today() ? 'today' : fmtDate(wd.date, { day: 'numeric', month: 'short' })) + ' at ' + hhmm(wd.at) + '.' : ''}</div>
+   <div class="row wrap" style="gap:8px;margin-top:12px"><button class="btn sm ghost" data-act="wReset">New private key</button><button class="btn sm ghost" data-act="wOff">Turn off</button></div></div>`;
+}
+ACT.wSize = d => { UI.wSize = d.k; render(); };
+ACT.wToggle = d => { let it = wCfg().items.slice(); it = it.includes(d.k) ? it.filter(k => k !== d.k) : [...it, d.k]; put('misc', 'widget', { ...misc('widget'), items: it }); };
+ACT.wMove = d => { const it = wCfg().items.slice(), i = it.indexOf(d.k), j = i + +d.d; if (i < 0 || j < 0 || j >= it.length) return; [it[i], it[j]] = [it[j], it[i]]; put('misc', 'widget', { ...misc('widget'), items: it }); };
+ACT.wHide = () => put('misc', 'widget', { ...misc('widget'), hide: !wCfg().hide });
+const newToken = () => { const b = new Uint8Array(24); crypto.getRandomValues(b); return btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+ACT.wSetup = () => { put('misc', 'widget', { items: WIDGET_DEFAULT.slice(), hide: false, ...misc('widget'), token: newToken(), created: Date.now() }); setTimeout(() => widgetTick(true), 200); };
+ACT.wReset = () => confirmBox('Make a new private key? Your widget stops updating until you copy the new script into Scriptable.', () => { put('misc', 'widget', { ...misc('widget'), token: newToken() }); toast('New key made. Copy the script again.'); }, 'New key');
+ACT.wOff = () => confirmBox('Turn off the widget? It stops updating, and its data is removed from your account.', () => { const c = { ...misc('widget') }; delete c.token; put('misc', 'widget', c); if (S.misc.widgetdata) del('misc', 'widgetdata'); }, 'Turn off');
+ACT.wCopy = () => {
+  const c = misc('widget'); if (!c.token) return; const txt = widgetScript(c.token);
+  widgetTick(true);
+  try { navigator.clipboard.writeText(txt).then(() => toast('Copied. Paste it into a new script in Scriptable.'), () => wScriptModal(txt)); } catch (e) { wScriptModal(txt); }
+};
+function wScriptModal(txt) { openModal(mh('Widget script') + `<p class="small mute">Select all of it, copy, and paste it into a new script in Scriptable.</p><textarea readonly style="min-height:260px;font-family:ui-monospace,Menlo,monospace;font-size:11px">${esc(txt)}</textarea><div class="actions"><button class="btn pri" data-act="close">Done</button></div>`, m => { const ta = m.querySelector('textarea'); ta.focus(); ta.select(); }); }
+/* the Scriptable script (plain JavaScript run by Scriptable on the iPhone) */
+function widgetScript(token) {
+  return [
+    "// Emperor's Mind · home-screen widget for Scriptable",
+    "// Choose what it shows in the app: More → Widget. Keep this script private: its key reads your widget data.",
+    'const KEY = "' + token + '";',
+    'const URL = "' + FN_URL + '";',
+    'const GOLD = new Color("#c9a45c"), CHAMP = new Color("#ecd9a6"), TEXT = new Color("#f3eee2"), MUTE = new Color("#989082"), GREEN = new Color("#7fae8a"), RED = new Color("#c9675f");',
+    'const SERIF = s => new Font("Didot", s), CAPS = s => new Font("Copperplate", s), ITAL = s => new Font("Georgia-Italic", s);',
+    'const fm = FileManager.local(), CACHE = fm.joinPath(fm.documentsDirectory(), "emperors-mind-widget.json");',
+    'async function load() {',
+    '  try {',
+    '    const r = new Request(URL); r.method = "POST"; r.timeoutInterval = 15;',
+    '    r.headers = { "Content-Type": "application/json" }; r.body = JSON.stringify({ action: "widget", token: KEY });',
+    '    const j = await r.loadJSON();',
+    '    if (j && j.snap) { fm.writeString(CACHE, JSON.stringify(j)); return j; }',
+    '    if (j && j.code === "key") return { error: "key" };',
+    '  } catch (e) {}',
+    '  try { return JSON.parse(fm.readString(CACHE)); } catch (e) { return null; }',
+    '}',
+    'function dayIn(tz) { try { return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); } catch (e) { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); } }',
+    'function txt(st, s, font, color, lines) { const t = st.addText(String(s == null ? "" : s)); t.font = font; t.textColor = color; t.lineLimit = lines || 1; t.minimumScaleFactor = 0.6; return t; }',
+    'const colorOf = it => it.c === "pos" ? GREEN : it.c === "neg" ? RED : null;',
+    'function hero(st, it, size, lines) {',
+    '  if (!it) { txt(st, "Choose what to show in Emperor\'s Mind: More → Widget.", Font.systemFont(11), MUTE, 3); return; }',
+    '  txt(st, String(it.k).toUpperCase(), CAPS(10), GOLD); st.addSpacer(3);',
+    '  if (it.t) { txt(st, "“" + it.t + "”", ITAL(13), TEXT, lines || 4); if (it.s) { st.addSpacer(2); txt(st, it.s, Font.systemFont(10), MUTE); } return; }',
+    '  txt(st, it.v, SERIF(size), colorOf(it) || CHAMP);',
+    '  if (it.s) { st.addSpacer(1); txt(st, it.s, Font.systemFont(11), MUTE); }',
+    '}',
+    'function row(st, it) { const r = st.addStack(); r.layoutHorizontally(); r.centerAlignContent(); txt(r, String(it.k).toUpperCase(), CAPS(9), GOLD); r.addSpacer(6); r.addSpacer(); txt(r, it.v, SERIF(15), colorOf(it) || TEXT); }',
+    'const data = await load();',
+    'const fam = config.widgetFamily || "large";',
+    'const W = new ListWidget();',
+    'const g = new LinearGradient(); g.colors = [new Color("#17130d"), new Color("#050505")]; g.locations = [0, 1]; g.startPoint = new Point(0, 0); g.endPoint = new Point(1, 1); W.backgroundGradient = g;',
+    'W.setPadding(14, 14, 14, 14);',
+    'if (!data || data.error || !data.snap) {',
+    '  txt(W, "EMPEROR\'S MIND", CAPS(11), GOLD); W.addSpacer(6);',
+    '  txt(W, data && data.error ? "This key no longer works. Copy the widget script again in the app: More → Widget." : "No data yet. Open Emperor\'s Mind once, then wait a minute.", Font.systemFont(12), MUTE, 4);',
+    '} else {',
+    '  const s = data.snap, today = dayIn(s.tz || "Europe/Zurich");',
+    '  let items = s.items || {}, stale = false;',
+    '  if (today !== s.date) { if (today === s.tmrDate && s.tmr) items = s.tmr; else stale = true; }',
+    '  const order = data.cfg && data.cfg.items && data.cfg.items.length ? data.cfg.items : Object.keys(items);',
+    '  const list = order.map(k => items[k]).filter(Boolean), first = list[0], rest = list.slice(1).filter(x => !x.t), stat = list.find(x => !x.t);',
+    '  if (fam === "accessoryInline") txt(W, list.filter(x => !x.t).slice(0, 2).map(x => x.v).join(" · ") || "Emperor\'s Mind", Font.systemFont(12), TEXT);',
+    '  else if (fam === "accessoryCircular") { W.addSpacer(); txt(W, stat ? String(stat.v).replace("Day ", "") : "–", Font.boldSystemFont(15), TEXT); txt(W, stat ? String(stat.k).slice(0, 7).toUpperCase() : "", Font.systemFont(8), TEXT); W.addSpacer(); }',
+    '  else if (fam === "accessoryRectangular") { if (stat) { txt(W, String(stat.k).toUpperCase(), Font.systemFont(10), TEXT); txt(W, stat.v, Font.boldSystemFont(17), TEXT); if (stat.s) txt(W, stat.s, Font.systemFont(11), TEXT); } }',
+    '  else if (fam === "small") { hero(W, first, 30, 5); W.addSpacer(); rest.slice(0, 2).forEach((x, i) => { if (i) W.addSpacer(3); row(W, x); }); }',
+    '  else if (fam === "medium") {',
+    '    const h = W.addStack(); h.layoutHorizontally();',
+    '    const L = h.addStack(); L.layoutVertically(); L.size = new Size(132, 0); hero(L, first, 30, 4); L.addSpacer();',
+    '    h.addSpacer(12);',
+    '    const R = h.addStack(); R.layoutVertically(); R.addSpacer(); rest.slice(0, 4).forEach((x, i) => { if (i) R.addSpacer(8); row(R, x); }); R.addSpacer();',
+    '  } else {',
+    '    const top = W.addStack(); top.layoutHorizontally(); top.centerAlignContent();',
+    '    txt(top, "EMPEROR\'S MIND", CAPS(11), GOLD); top.addSpacer(); txt(top, new Date().toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }), Font.systemFont(10), MUTE);',
+    '    W.addSpacer(10); hero(W, first, 38, 5); W.addSpacer(8);',
+    '    const line = W.addStack(); line.size = new Size(0, 1); line.backgroundColor = new Color("#c9a45c", 0.3); line.addSpacer();',
+    '    W.addSpacer(8);',
+    '    const tasks = list.find(x => x.list && x.list.length), q = list.find(x => x.t && x !== first), n = q ? (tasks ? 3 : 5) : (tasks ? 4 : 6);',
+    '    rest.slice(0, n).forEach((x, i) => { if (i) W.addSpacer(6); row(W, x); });',
+    '    if (tasks) { W.addSpacer(10); tasks.list.slice(0, 3).forEach(x => txt(W, "◦  " + (x.at ? x.at + "  " : "") + x.t, Font.systemFont(12), TEXT)); }',
+    '    W.addSpacer();',
+    '    if (q) { txt(W, "“" + q.t + "”", ITAL(12), TEXT, 3); if (q.s) txt(W, q.s, Font.systemFont(10), MUTE); }',
+    '  }',
+    '  if (stale && !String(fam).startsWith("accessory")) { W.addSpacer(4); txt(W, "Open the app to refresh", Font.systemFont(9), MUTE); }',
+    '}',
+    'W.refreshAfterDate = new Date(Date.now() + 15 * 60 * 1000);',
+    'if (config.runsInWidget) Script.setWidget(W);',
+    'else if (fam === "small") await W.presentSmall(); else if (fam === "medium") await W.presentMedium(); else await W.presentLarge();',
+    'Script.complete();',
+  ].join('\n');
+}
+
+/* ========== GOODREADS IMPORT: My Books → Import and export → Export Library ========== */
+function parseCSV(text) {
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += c;
+  }
+  if (f !== '' || row.length) { row.push(f); rows.push(row); }
+  return rows.filter(r => r.length > 1 || (r[0] || '').trim());
+}
+const grNorm = s => String(s || '').toLowerCase().replace(/\s*\(.*?\)\s*/g, ' ').replace(/:.*$/, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const grKey = (t, a) => grNorm(t) + '|' + String(a || '').toLowerCase().replace(/[^a-z]/g, '');
+function grParse(text) {
+  const rows = parseCSV(String(text || '').replace(/^﻿/, '')); if (rows.length < 2) return null;
+  const H = rows[0].map(h => h.trim()), ix = k => H.indexOf(k);
+  if (ix('Title') < 0 || ix('Exclusive Shelf') < 0) return null;
+  const g = (r, k) => { const i = ix(k); return i < 0 ? '' : String(r[i] || '').trim(); };
+  const dt = s => { const m = String(s || '').match(/^(\d{4})[/-](\d{1,2})[/-](\d{1,2})/); return m ? m[1] + '-' + pad(+m[2]) + '-' + pad(+m[3]) : ''; };
+  return rows.slice(1).filter(r => g(r, 'Title')).map(r => {
+    const shelf = g(r, 'Exclusive Shelf'), status = shelf === 'read' ? 'finished' : shelf === 'currently-reading' ? 'reading' : shelf === 'to-read' ? 'want' : null;
+    const pages = parseInt(g(r, 'Number of Pages'), 10), rating = parseInt(g(r, 'My Rating'), 10);
+    return { gr: g(r, 'Book Id'), title: g(r, 'Title'), author: g(r, 'Author'), status, shelf, pages: pages > 0 ? String(pages) : '', rating: rating > 0 ? Math.min(5, rating) : 0, finished: status === 'finished' ? dt(g(r, 'Date Read')) : '', added: dt(g(r, 'Date Added')) };
+  });
+}
+ACT.grImport = () => {
+  openModal(mh('Import from Goodreads') + `<ol class="steps small"><li>On <b>goodreads.com</b> (in Safari or on a computer), open <b>My Books</b>, then <b>Import and export</b> under Tools.</li><li>Tap <b>Export Library</b>. When the link to your file appears, download it.</li><li>Choose that file here. It's called <b>goodreads_library_export.csv</b>.</li></ol>
+   <label class="btn" style="display:inline-flex;cursor:pointer;margin-top:4px">Choose file<input type="file" accept=".csv,text/csv,text/comma-separated-values,text/plain" id="gr-f" style="display:none"></label>
+   <div id="gr-p" style="margin-top:12px"></div>
+   <div class="actions"><button class="btn" data-act="close">Cancel</button><button class="btn pri" id="gr-go" disabled>Import</button></div>`, m => {
+    let plan = null;
+    const box = m.querySelector('#gr-p'), go = m.querySelector('#gr-go');
+    const upd = () => { const k = plan ? plan.add.filter(b => plan.pick[b.status]).length : 0; go.disabled = !k; go.textContent = k ? 'Import ' + k + ' book' + (k === 1 ? '' : 's') : 'Import'; };
+    m.querySelector('#gr-f').onchange = async e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      let rows = null; try { rows = grParse(await f.text()); } catch (er) { rows = null; }
+      if (!rows) { plan = null; box.innerHTML = '<div class="small neg">This doesn\'t look like a Goodreads export. Use the file from Export Library: goodreads_library_export.csv.</div>'; upd(); return; }
+      const have = new Set(all('books').map(b => b.gr).filter(Boolean)), haveK = new Set(all('books').map(b => grKey(b.title, b.author))), seen = new Set(), add = [], dup = [], other = [];
+      rows.forEach(b => { const k = grKey(b.title, b.author); if (!b.status) { other.push(b); return; } if ((b.gr && have.has(b.gr)) || haveK.has(k) || seen.has(k)) { dup.push(b); return; } seen.add(k); add.push(b); });
+      const n = s => add.filter(b => b.status === s).length;
+      plan = { add, pick: { finished: true, reading: true, want: true } };
+      box.innerHTML = `<div class="small" style="margin-bottom:4px"><b>${rows.length}</b> book${rows.length === 1 ? '' : 's'} in the file.</div>
+        ${[['finished', 'Read'], ['reading', 'Currently reading'], ['want', 'Want to read']].map(([k, l]) => `<label class="toggle" style="cursor:pointer;padding:8px 0"><span>${l} <span class="mute">· ${n(k)} new</span></span><input type="checkbox" data-k="${k}" ${n(k) ? 'checked' : 'disabled'} style="width:auto"></label>`).join('')}
+        <div class="tiny mute">${dup.length ? dup.length + ' already in your library will be skipped. ' : ''}${other.length ? other.length + ' on other shelves, like did-not-finish, will be skipped.' : ''}</div>`;
+      box.querySelectorAll('input[type=checkbox]').forEach(c => c.onchange = () => { plan.pick[c.dataset.k] = c.checked; upd(); });
+      upd();
+    };
+    go.onclick = () => {
+      if (!plan) return; const L = plan.add.filter(b => plan.pick[b.status]); if (!L.length) return;
+      putMany('books', L.map((b, i) => [uid() + i.toString(36), { title: b.title, author: b.author, category: '', status: b.status, pages: b.pages, current: b.status === 'finished' ? b.pages : '', started: '', finished: b.finished || '', rating: b.rating || 0, lessons: '', gr: b.gr, src: 'goodreads', updated: parseD(b.finished || b.added || today()).getTime() + (L.length - i) }]));
+      const fin = L.filter(b => b.status === 'finished').length;
+      closeModal(); toast(L.length + ' book' + (L.length === 1 ? '' : 's') + ' imported from Goodreads'); UI.readTab = fin ? 'finished' : L[0].status; UI.readAll = false; render();
+    };
+  });
+};
+/* live search in long lists: <input data-filter="#id"> hides cards whose data-s doesn't match */
+document.addEventListener('input', e => {
+  const el = e.target.closest && e.target.closest('[data-filter]'); if (!el) return;
+  const box = document.querySelector(el.dataset.filter); if (!box) return;
+  const q = el.value.trim().toLowerCase(); box.classList.toggle('searching', !!q);
+  box.querySelectorAll('[data-s]').forEach(c => { c.style.display = !q || c.dataset.s.includes(q) ? '' : 'none'; });
+});
+
 /* ========== Supabase sync (standalone app build) — overrides the Claude-db store ========== */
 const SB_URL = 'https://npmlicuclezcptclwysv.supabase.co';
 const SB_KEY = 'sb_publishable_UxONMwXf1HQWvS1js6GF1g_z5ERc14Y';
@@ -3225,10 +4079,16 @@ async function flush() {
   if (!SESSION) return; if (flushing) { flushAgain = true; return; }
   flushing = true; clearTimeout(retryT);
   try {
-    for (const k of Object.keys(Q)) {
-      const it = Q[k]; if (!it) continue; let r;
-      if (it.op === 'set') r = await SB.from('docs').upsert({ user_id: SESSION.user.id, col: it.col, id: it.id, data: it.data, updated_at: new Date().toISOString() });
-      else r = await SB.from('docs').delete().match({ user_id: SESSION.user.id, col: it.col, id: it.id });
+    const keys = Object.keys(Q), sets = keys.filter(k => Q[k] && Q[k].op === 'set'), dels = keys.filter(k => Q[k] && Q[k].op !== 'set');
+    for (let i = 0; i < sets.length; i += 100) {
+      const part = sets.slice(i, i + 100).map(k => [k, Q[k]]).filter(([, it]) => it && it.op === 'set'); if (!part.length) continue;
+      const r = await SB.from('docs').upsert(part.map(([, it]) => ({ user_id: SESSION.user.id, col: it.col, id: it.id, data: it.data, updated_at: new Date().toISOString() })));
+      if (r.error) throw r.error;
+      let ch = false; part.forEach(([k, it]) => { if (Q[k] === it) { delete Q[k]; ch = true; } }); if (ch) saveQ();
+    }
+    for (const k of dels) {
+      const it = Q[k]; if (!it || it.op === 'set') continue;
+      const r = await SB.from('docs').delete().match({ user_id: SESSION.user.id, col: it.col, id: it.id });
       if (r.error) throw r.error;
       if (Q[k] === it) { delete Q[k]; saveQ(); }
     }

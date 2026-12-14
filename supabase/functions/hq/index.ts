@@ -1,4 +1,4 @@
-// Emperor's Mind — server function: push reminders, live quotes, economic calendar, headlines, Sentinel price alerts, Colosseum reminders.
+// Emperor's Mind — server function: push reminders, live quotes, economic calendar, headlines, Sentinel price alerts, Colosseum reminders, home-screen widget data.
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -106,9 +106,18 @@ async function streakOf(userId: string, today: string) {
   const prof = (await doc(userId, "misc", "profile")) || {};
   const rest: number[] = Array.isArray(prof.restDays) ? prof.restDays as number[] : [0];
   const isRest = (d: string) => rest.includes(dowOf(d));
+  // Imperial Pardon: pardoned days protect the streak like rest days. Days missed right before today
+  // will be pardoned when the app next opens, if enough pardons are held.
+  const pd = (await doc(userId, "misc", "pardon")) || {};
+  const used = (pd.used || {}) as Record<string, unknown>;
+  let spare = Math.max(0, Math.min(3, Number(pd.held) || 0)), started = false;
   let d = active.has(today) ? today : addDays(today, -1), n = 0, g = 0;
-  while (g++ < 900) { if (active.has(d)) n++; else if (!isRest(d)) break; d = addDays(d, -1); }
-  return { cur: n, todayActive: active.has(today), restToday: isRest(today) };
+  while (g++ < 900) {
+    if (active.has(d)) { n++; started = true; }
+    else if (!isRest(d) && !used[d]) { if (!started && spare > 0) spare--; else break; }
+    d = addDays(d, -1);
+  }
+  return { cur: started ? n : 0, todayActive: active.has(today), restToday: isRest(today), pardons: spare };
 }
 async function doc(userId: string, col: string, id: string) { const { data } = await admin.from("docs").select("data").eq("user_id", userId).eq("col", col).eq("id", id).maybeSingle(); return (data?.data || null) as Record<string, unknown> | null; }
 
@@ -185,7 +194,7 @@ async function notifyAll() {
     } });
     if (st.streak) due.push({ key: "streak", time: hm(st.streak as string), build: async () => {
       const s = await streakOf(uid, z.day); if (s.todayActive || s.restToday) return null;
-      return { title: s.cur ? `🔥 Your ${s.cur}-day streak is in danger` : "No task done today", body: "Complete one task before midnight to keep it alive.", url: "#home" };
+      return { title: s.cur ? `🔥 Your ${s.cur}-day streak is in danger` : "No task done today", body: s.cur && s.pardons ? `Complete one task before midnight, or one of your ${s.pardons} pardon${s.pardons === 1 ? "" : "s"} will be spent.` : "Complete one task before midnight to keep it alive.", url: "#home" };
     } });
     if (st.aar) due.push({ key: "aar", time: hm(st.aar as string), build: async () => {
       const a = await doc(uid, "aar", z.day); if (a && (a.happened || a.change)) return null;
@@ -214,6 +223,16 @@ async function notifyAll() {
   return { users: users.length, sent: total, at: new Date().toISOString() };
 }
 
+/* ---------- the Signet: home-screen widget (Scriptable) reads the snapshot the app keeps in misc/widgetdata ---------- */
+async function widgetData(token: string) {
+  if (!/^[A-Za-z0-9_-]{24,64}$/.test(token)) return null;
+  const { data } = await admin.from("docs").select("user_id,data").eq("col", "misc").eq("id", "widget").eq("data->>token", token).limit(2);
+  if (!data || data.length !== 1) return null;
+  const uid = data[0].user_id as string, cfg = (data[0].data || {}) as Record<string, unknown>;
+  const snap = await doc(uid, "misc", "widgetdata");
+  return { cfg: { items: Array.isArray(cfg.items) ? cfg.items : [], hide: !!cfg.hide }, snap };
+}
+
 async function userFrom(req: Request) {
   const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
   if (!jwt) return null;
@@ -233,12 +252,13 @@ Deno.serve(async (req) => {
     if (action === "calendar") return json({ events: await calendar() });
     if (action === "news") return json({ items: await news(((body.symbols as string[]) || []).map(String)) });
     if (action === "notify") return json(await notifyAll());
+    if (action === "widget") { const w = await widgetData(String(body.token || url.searchParams.get("token") || "")); return w ? json(w) : json({ error: "This widget key is not valid", code: "key" }, 401); }
     if (action === "test") {
       const u = await userFrom(req); if (!u) return json({ error: "Not signed in" }, 401);
       const n = await sendTo(u.id, { title: "Emperor's Mind", body: "Notifications are working. 👑", url: "#home" });
       return json({ sent: n });
     }
-    return json({ ok: true, actions: ["vapid", "quotes", "calendar", "news", "notify", "test"] });
+    return json({ ok: true, actions: ["vapid", "quotes", "calendar", "news", "notify", "test", "widget"] });
   } catch (e) {
     console.error(e); return json({ error: (e as Error).message }, 500);
   }
