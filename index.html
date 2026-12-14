@@ -436,6 +436,51 @@ input[type=text],input[type=number],input[type=date],input[type=time],input[type
 .coinwrap .coin{animation:coinIn 1.4s cubic-bezier(.2,.9,.3,1.15) .25s both}
 @keyframes coinIn{from{opacity:0;transform:rotateY(540deg) scale(.4)}}
 @media(prefers-reduced-motion:reduce){.coinwrap .coin{animation:none}}
+/* laurels + mastery */
+.laurels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}
+@media(min-width:640px){.laurels{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.lcell{text-align:center}
+.lcell[data-act]{cursor:pointer}
+.lcell svg{width:100%;max-width:96px;aspect-ratio:1;display:block;margin:0 auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+.lcell b{display:block;font-family:var(--serif2);font-size:15.5px;font-weight:600;margin-top:2px;line-height:1.15}
+.lcell span{display:block;font-size:10.5px;color:var(--mute);margin-top:3px;line-height:1.3}
+.medal.lock{opacity:.2;filter:grayscale(1)}
+.medalwrap{width:210px}
+.medalwrap svg{width:100%;display:block;animation:rise 1.3s cubic-bezier(.2,.9,.3,1.25) .25s both;filter:drop-shadow(0 12px 24px rgba(0,0,0,.6))}
+.mrow{display:flex;gap:12px;align-items:center;padding:12px 0}
+.memb{width:44px;flex-shrink:0}.memb svg{width:100%;display:block}
+/* sealed orders */
+.sealcard{cursor:pointer}
+.seal.sm{width:38px;height:38px;font-size:16px;margin:0;flex-shrink:0}
+/* the gazette */
+.gazette{max-width:780px;margin:0 auto}
+.gz-mast{text-align:center;border-top:3px double var(--gold3);border-bottom:1px solid var(--gold3);padding:9px 0 13px;margin-bottom:2px}
+.gz-top{display:flex;justify-content:space-between;font-size:9.5px;letter-spacing:.28em;color:var(--mute)}
+.gz-mast h1{font-family:var(--serif);font-size:27px;letter-spacing:.05em;margin:12px 0 7px;text-transform:uppercase;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+@media(min-width:640px){.gz-mast h1{font-size:44px}}
+.gz-date{font-size:10px;letter-spacing:.3em;color:var(--gold)}
+.gz-tape{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;border-bottom:1px solid var(--line);padding:9px 0 10px;font-size:12.5px;scrollbar-width:none}
+.gz-tape::-webkit-scrollbar{display:none}
+.gz-tape b{font-weight:400;color:var(--mute);margin-right:5px;letter-spacing:.04em}
+.gz-tape i{font-style:normal;margin-left:5px;font-size:11.5px}
+.gz-lead{display:block;padding:18px 0 16px;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none}
+.gz-kicker{font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.gz-lead h2{font-family:var(--serif2);font-size:30px;line-height:1.14;font-weight:500;margin-top:9px;letter-spacing:0}
+.gz-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:0 26px}
+@media(min-width:700px){.gz-cols{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.gz-cols section+section{border-left:1px solid var(--line);padding-left:26px}}
+.gz-cols h3{font-family:var(--serif);font-size:11px;letter-spacing:.3em;color:var(--gold);margin:20px 0 4px;text-transform:uppercase}
+.gz-item{display:block;padding:11px 0;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none}
+.gz-item b{display:block;font-family:var(--serif2);font-size:18.5px;font-weight:500;line-height:1.25}
+.gz-item span{display:block;font-size:11px;color:var(--mute);margin-top:3px;letter-spacing:.03em}
+.gz-ev{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.gz-ev span{min-width:70px;font-size:11px;color:var(--mute);letter-spacing:.04em}
+.gz-ev b{font-weight:400}
+.gz-verse{font-family:var(--serif2);font-style:italic;font-size:17.5px;line-height:1.4;margin:6px 0}
+.gz-verse span{font-style:normal;font-family:var(--sans);font-size:11px;color:var(--gold);letter-spacing:.05em;margin-left:4px}
+.gz-foot{text-align:center;font-size:9.5px;letter-spacing:.22em;color:var(--dim);margin:24px 0 6px;text-transform:uppercase}
+.gzcard{display:flex;flex-direction:column;gap:5px;width:100%;text-align:left;cursor:pointer;color:var(--text)}
+.gz-mini{font-family:var(--serif);font-size:11px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+.gz-hl{font-family:var(--serif2);font-size:20px;line-height:1.22;font-weight:500}
 </style></head>
 <body><div class="app"><aside class="side" id="side"></aside><main id="main"></main></div><nav class="nav" id="nav"></nav>
 <script src="supabase.js"></script>
@@ -503,11 +548,12 @@ const ICON = {
   sword: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></svg>',
   gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>',
   clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12" style="vertical-align:-1px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  paper: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h13v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM17 9h3v10a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4"/></svg>',
   treasury: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9.5L12 4l9 5.5zM5.5 12v5.5M9.8 12v5.5M14.2 12v5.5M18.5 12v5.5M3.5 20.5h17M4.5 18.5h15"/></svg>',
 };
 
 /* ========== store (synced via Claude db, local fallback) ========== */
-const COLS = ['tasks', 'days', 'goals', 'prayers', 'books', 'accounts', 'trades', 'tjournal', 'holdings', 'watch', 'reviews', 'misc', 'campaigns', 'enemies', 'aar', 'countdowns', 'treasury', 'nw', 'payouts'];
+const COLS = ['tasks', 'days', 'goals', 'prayers', 'books', 'accounts', 'trades', 'tjournal', 'holdings', 'watch', 'reviews', 'misc', 'campaigns', 'enemies', 'aar', 'countdowns', 'treasury', 'nw', 'payouts', 'letters'];
 const S = {}; COLS.forEach(c => S[c] = {});
 const SYNC = { mode: 'connecting', loaded: new Set(), timedOut: false };
 let BASE = null;
@@ -676,7 +722,7 @@ const timeGroup = time => { if (!time) return 'Anytime'; const h = +time.split('
 /* ========== router / render ========== */
 const NAV = [
   { id: 'home', label: 'Today', icon: 'today' }, { id: 'schedule', label: 'Schedule', icon: 'sched' }, { id: 'trading', label: 'Trading', icon: 'trend' },
-  { id: 'goals', label: 'Goals', icon: 'goal' }, { id: 'treasury', label: 'Treasury', icon: 'treasury' }, { id: 'warroom', label: 'War Room', icon: 'sword' }, { id: 'tasks', label: 'All Tasks', icon: 'tasks' },
+  { id: 'goals', label: 'Goals', icon: 'goal' }, { id: 'treasury', label: 'Treasury', icon: 'treasury' }, { id: 'gazette', label: 'Gazette', icon: 'paper' }, { id: 'warroom', label: 'War Room', icon: 'sword' }, { id: 'tasks', label: 'All Tasks', icon: 'tasks' },
   { id: 'faith', label: 'Faith', icon: 'faith' }, { id: 'reading', label: 'Reading', icon: 'book' },
   { id: 'heatmap', label: 'Heatmap', icon: 'heat' }, { id: 'focus', label: 'Focus', icon: 'focus' }, { id: 'review', label: 'Weekly Review', icon: 'review' }, { id: 'monthly', label: 'Monthly Report', icon: 'review' }, { id: 'insights', label: 'Insights', icon: 'trend' }, { id: 'trophies', label: 'Trophy Hall', icon: 'trophy' },
   { id: 'settings', label: 'Settings & Data', icon: 'gear' },
@@ -697,7 +743,7 @@ function render(force) {
   const navHTML = (arr, side) => arr.map(n => `<button data-go="${n.id}" class="${UI.view === n.id || (!side && n.id === 'more' && !mobileMain.includes(UI.view)) ? 'on' : ''}">${ICON[n.icon]}<span>${n.label}</span></button>`).join('');
   const byId = ids => ids.map(i => NAV.find(n => n.id === i)).filter(Boolean);
   $('#side').innerHTML = `<div class="brand"><img src="${EAGLE}" alt=""><div class="t">EMPEROR'S MIND</div></div><button data-act="cmd" class="cmdbtn">${ICON.sword}<span>Command</span><kbd>⌘K</kbd></button>`
-    + navHTML(byId(['home', 'schedule', 'trading', 'treasury', 'goals', 'warroom', 'tasks']), true) + '<div class="sec">LIFE</div>' + navHTML(byId(['faith', 'reading']), true)
+    + navHTML(byId(['home', 'schedule', 'trading', 'treasury', 'goals', 'warroom', 'tasks']), true) + '<div class="sec">LIFE</div>' + navHTML(byId(['faith', 'reading', 'gazette']), true)
     + '<div class="sec">DISCIPLINE</div>' + navHTML(byId(['heatmap', 'focus', 'review', 'monthly', 'insights', 'trophies']), true) + '<div class="sec">&nbsp;</div>' + navHTML(byId(['settings']), true);
   $('#nav').innerHTML = navHTML([...NAV.slice(0, 4), { id: 'more', label: 'More', icon: 'more' }], false);
   const syncTxt = typeof syncLabel === 'function' ? syncLabel() : SYNC.mode === 'cloud' ? (SYNC.timedOut ? '<span class="dot warn"></span>Sync slow' : SYNC.loaded.size < COLS.length ? '<span class="dot warn"></span>Syncing…' : '<span class="dot on"></span>Synced')
@@ -782,7 +828,7 @@ function coronate(el, done) {
   el.insertAdjacentHTML('afterbegin', '<div class="rays"></div>' + dust);
   el.querySelector('button').onclick = () => { el.remove(); if (done) done(); };
   document.body.appendChild(el);
-  try { navigator.vibrate && navigator.vibrate([40, 60, 120]); } catch (e) { }
+  try { if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate([40, 60, 120]); } catch (e) { }
 }
 ACT.replayRank = () => {
   const idx = pieceIndex(streakInfo().record); if (idx < 0) return;
@@ -925,7 +971,7 @@ VIEWS.trophies = () => {
   return `<div class="pagehead"><div><div class="eyebrow">Trophy Hall</div><h1>Your honours</h1></div></div>
   <div class="card gold"><div class="row"><div style="width:76px">${idx >= 0 ? pieceSVG(idx) : '<div style="opacity:.25">' + pieceSVG(0) + '</div>'}</div><div><div class="rankname">${pieceName(idx)}</div><div class="small mute">Record ${si.record} days · current streak ${si.cur} 🔥</div>
   <div class="tiny mute" style="margin-top:4px">A day counts when you complete your first task. Miss a day and the streak restarts — but every piece you earn is yours forever. You rise again once your new streak beats your record.</div></div></div>${idx >= 0 ? '<button class="btn sm" data-act="replayRank" style="margin-top:12px">Replay coronation</button>' : ''}</div>
-  ${METALS.map((m, mi) => `<div class="card"><h2 style="color:${m.b}">${m.name.toUpperCase()}</h2><div class="trophies">${PIECES.map((p, pi) => { const i = mi * 6 + pi; return `<div class="trophy ${i > idx ? 'lock' : ''} ${i === idx ? 'cur' : ''}">${pieceSVG(i)}<div class="small">${p}</div><div class="d">Day ${pieceDay(i)}</div></div>`; }).join('')}</div></div>`).join('')}${mintCard()}`;
+  ${METALS.map((m, mi) => `<div class="card"><h2 style="color:${m.b}">${m.name.toUpperCase()}</h2><div class="trophies">${PIECES.map((p, pi) => { const i = mi * 6 + pi; return `<div class="trophy ${i > idx ? 'lock' : ''} ${i === idx ? 'cur' : ''}">${pieceSVG(i)}<div class="small">${p}</div><div class="d">Day ${pieceDay(i)}</div></div>`; }).join('')}</div></div>`).join('')}${mintCard()}${laurelCard()}`;
 };
 
 /* ========== MORE (mobile) ========== */
@@ -973,6 +1019,7 @@ function accSelect() {
 }
 ACT.setAcc = (d, el) => { UI.tAcc = el.value; el.blur(); render(); };
 VIEWS.trading = () => {
+  setTimeout(laurelCheck, 0);
   const tabs = [['dash', 'Dashboard'], ['trades', 'Trades'], ['cal', 'Calendar'], ['tribute', 'Tribute'], ['journal', 'Journal & Rules'], ['portfolio', 'Portfolio'], ['watch', 'Watchlist'], ['news', 'News'], ['accounts', 'Accounts']];
   const body = { dash: tDash, trades: tTrades, cal: tCal, tribute: tTribute, journal: tJournal, portfolio: tPortfolio, watch: tWatch, news: tNews, accounts: tAccounts }[UI.tTab]();
   return `<div class="pagehead"><div><div class="eyebrow">Trading Desk</div><h1>The Vault</h1></div><div class="row">${['dash', 'trades', 'cal'].includes(UI.tTab) ? accSelect() : ''}${tradingLocked() ? '' : '<button class="btn sm lockbtn" data-act="tradeLock">🔒 Lock</button>'}<button class="btn pri sm" data-act="newTrade">${ICON.plus} Trade</button></div></div>${lockBanner()}
@@ -1449,7 +1496,8 @@ function fRemaining() { if (F.endAt) return Math.max(0, F.endAt - Date.now()); i
 let audioCtx = null;
 function beep() { try { if (!audioCtx) return; [0, .35, .7].forEach(t => { const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.frequency.value = 880; o.connect(g); g.connect(audioCtx.destination); g.gain.setValueAtTime(.0001, audioCtx.currentTime + t); g.gain.exponentialRampToValueAtTime(.3, audioCtx.currentTime + t + .02); g.gain.exponentialRampToValueAtTime(.0001, audioCtx.currentTime + t + .3); o.start(audioCtx.currentTime + t); o.stop(audioCtx.currentTime + t + .32); }); } catch (e) { } }
 function fFinish() {
-  const mins = F.dur, d = today(), day = S.days[d] || { done: {} };
+  const mins = F.dur, d = today(), day = S.days[d] || { done: {} }, lab = (F.label || '').trim() || 'Deep work', hBefore = masteryHours(lab);
+  setTimeout(() => masteryRankUp(lab, hBefore, hBefore + mins / 60), 600);
   put('days', d, { ...day, focus: (day.focus || 0) + mins, sessions: [...(day.sessions || []), { label: F.label || 'Deep work', min: mins, at: hhmm() }] });
   F.endAt = null; F.left = null; fSave(); fSync(); beep(); toast('Focus session complete — ' + mins + ' min logged 👑'); if (UI.view === 'focus') render();
 }
@@ -1467,7 +1515,7 @@ VIEWS.focus = () => {
   bars = last7.map(([k, m]) => `<div style="flex:1;text-align:center"><div style="height:90px;display:flex;align-items:flex-end;justify-content:center"><div style="width:60%;height:${m / mx * 100}%;min-height:2px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--gold2),var(--gold3))"></div></div><div class="tiny mute" style="margin-top:4px">${DOW[dow(k)]}</div><div class="tiny">${m ? minsToHM(m) : ''}</div></div>`).join('');
   return `<div class="pagehead"><div><div class="eyebrow">Focus Timer</div><h1>Deep Work</h1></div></div>
   <div class="grid g2"><div class="card gold" style="text-align:center">
-    <input type="text" data-chg="fLabel" value="${esc(F.label)}" placeholder="What are you working on?" style="text-align:center;max-width:340px;margin:0 auto 6px" ${running ? 'disabled' : ''}>
+    <input type="text" data-chg="fLabel" list="f-labels" value="${esc(F.label)}" placeholder="Skill or project, e.g. Trading" style="text-align:center;max-width:340px;margin:0 auto 6px" ${running ? 'disabled' : ''}><datalist id="f-labels">${masteryData().map(x => `<option value="${esc(x.name)}">`).join('')}</datalist>
     <div class="timer"><svg viewBox="0 0 240 240" style="width:100%;height:100%"><circle cx="120" cy="120" r="108" fill="none" stroke="#1c1f27" stroke-width="9"/><circle id="fring" data-c="${C}" cx="120" cy="120" r="108" fill="none" stroke="url(#rg2)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (r / (F.dur * 6e4))}" transform="rotate(-90 120 120)"/><defs><linearGradient id="rg2"><stop offset="0" stop-color="#8c6a1c"/><stop offset="1" stop-color="#e6c066"/></linearGradient></defs></svg>
      <div class="tt"><div class="big" id="ftime">${pad(Math.floor(r / 6e4))}:${pad(Math.floor(r / 1000) % 60)}</div><div class="tiny mute">${running ? 'Stay locked in' : paused ? 'Paused' : F.dur + ' min session'}</div></div></div>
     ${!running && !paused ? `<div class="seg" style="margin-bottom:12px">${[25, 50, 90].map(m => `<button class="${F.dur === m ? 'on' : ''}" data-act="fDur" data-m="${m}">${m} min</button>`).join('')}<button class="${![25, 50, 90].includes(F.dur) ? 'on' : ''}" data-act="fCustom">Custom</button></div>` : ''}
@@ -1475,7 +1523,7 @@ VIEWS.focus = () => {
     <div class="tiny mute" style="margin-top:12px">${typeof FN_URL !== 'undefined' ? (UI.push === 'on' ? 'You can close the app — a notification will tell you when the session ends.' : 'Turn on notifications in Settings to get the alarm even when the app is closed.') : 'Keep this tab open for the alarm.'} Minutes are logged to today when the session ends.</div></div>
    <div><div class="grid g2 keep">${statCard('Today', minsToHM(td.focus || 0))}${statCard('This week', minsToHM(week))}</div>
     <div class="card"><h2>Last 7 days</h2><div style="display:flex;gap:4px">${bars}</div></div>
-    <div class="card"><h2>Today's sessions</h2><div class="list">${(td.sessions || []).slice().reverse().map(s => `<div class="row small" style="padding:7px 0"><span class="mute">${s.at}</span><span style="flex:1">${esc(s.label)}</span><b>${minsToHM(s.min)}</b></div>`).join('') || '<div class="empty small">No sessions yet today.</div>'}</div></div></div></div>`;
+    <div class="card"><h2>Today's sessions</h2><div class="list">${(td.sessions || []).slice().reverse().map(s => `<div class="row small" style="padding:7px 0"><span class="mute">${s.at}</span><span style="flex:1">${esc(s.label)}</span><b>${minsToHM(s.min)}</b></div>`).join('') || '<div class="empty small">No sessions yet today.</div>'}</div></div></div></div>${masteryCard()}`;
 };
 ACT.fLabel = (d, el) => { F.label = el.value; fSave(); };
 ACT.fDur = d => { F.dur = +d.m; F.left = null; fSave(); render(); };
@@ -1650,6 +1698,7 @@ function ringSVG(r, size = 84, label = '', sub = '') {
 }
 const FLAME = on => `<svg viewBox="0 0 24 24" width="22" height="22" style="vertical-align:middle"><path d="M12 2.5c.6 3.3 4.8 5.6 4.8 10.6A4.8 4.8 0 0 1 12 18a4.8 4.8 0 0 1-4.8-4.9c0-2.3 1.2-3.7 2.3-4.9.3 1.4 1 2.4 2 2.7-.4-2.9.1-5.6.5-8.4z" fill="${on ? '#e0912f' : '#4a4640'}"/></svg>`;
 VIEWS.home = () => {
+  setTimeout(laurelCheck, 0);
   const t = today(), si = streakInfo(), idx = pieceIndex(si.record);
   const next = Math.min(23, idx + 1), nextDay = pieceDay(next);
   const { rep, once } = tasksForDate(t);
@@ -1671,6 +1720,7 @@ VIEWS.home = () => {
     <div class="hgreet">${greeting()},</div><div class="hname">Emperor Blanco</div></div>
   </div>
   ${(() => { const dd = S.days[t] || {}, h = wall().getHours(); const am = !dd.ritualAM && h >= 4 && h < 14, pm = !dd.closed && h >= 17; return am || pm ? `<button class="card ritualcta" data-go="${am ? 'morning' : 'shutdown'}"><span style="font-size:22px">${am ? '⚔' : '<i class="mark">◆</i>'}</span><span style="flex:1;text-align:left"><b>${am ? 'Begin the day' : 'Close the day'}</b><span class="tiny mute" style="display:block">${am ? 'Morning briefing · 2 minutes' : 'Night shutdown · debrief and plan tomorrow'}</span></span><span class="goldt">→</span></button>` : ''; })()}
+  ${sealedArrivedCard()}
   ${(S.days[t] || {}).mission ? `<div class="card mission"><span class="tiny">TODAY'S MISSION</span><b>${esc(S.days[t].mission)}</b></div>` : ''}
   <div class="card rankcard" data-go="trophies">
     <div class="rp">${idx >= 0 ? pieceSVG(idx) : '<div style="opacity:.28;filter:grayscale(1)">' + pieceSVG(0) + '</div>'}</div>
@@ -1679,6 +1729,7 @@ VIEWS.home = () => {
     ${idx < 23 ? `<div class="bar" style="margin-top:9px"><i style="width:${Math.max(2, Math.min(100, (si.record - (idx < 0 ? 0 : pieceDay(idx))) / (nextDay - (idx < 0 ? 0 : pieceDay(idx))) * 100))}%"></i></div>` : ''}</div>
   </div>
   ${treasuryCard()}
+  ${wall().getHours() >= 5 && wall().getHours() < 14 ? gazetteCard() : ''}
   <div class="grid g2 keep tiles">
     <div class="card tile" style="display:flex;flex-direction:column">${ringSVG(items.length ? doneN / items.length : 0, 92, doneN + '/' + items.length, 'today')}<div class="tk" style="margin-top:12px">Progress</div><div class="tsub">${items.length ? (left ? left + ' left today' : 'All done 👑') : 'No tasks yet'}</div></div>
     ${tile(si.cur, 'Day streak', si.todayActive ? 'Today is counted' : si.restToday ? 'Rest day · streak protected' : 'Complete one task to keep it')}
@@ -1694,6 +1745,7 @@ VIEWS.home = () => {
   ${camp || cd ? `<div class="card" data-go="warroom" style="cursor:pointer"><div class="row"><div class="eyebrow">War Room</div><span class="sp"></span><span class="small mute">Open →</span></div>
     ${camp ? `<div style="margin-top:8px"><b>${esc(camp.title)}</b> <span class="small mute">· week ${campWeek(camp)} of ${campWeeks(camp)}</span><div class="bar" style="margin-top:6px"><i style="width:${campProgress(camp) * 100}%"></i></div></div>` : ''}
     ${cd ? `<div class="small" style="margin-top:8px"><b>${esc(cd.title)}</b> in <b class="goldt">${diffDays(t, cd.date)}</b> days</div>` : ''}</div>` : ''}
+  ${wall().getHours() >= 5 && wall().getHours() < 14 ? '' : gazetteCard()}
   <div class="card"><div class="eyebrow">Verse of the day</div><div class="verse" style="margin-top:8px">“${esc(v.t)}”</div><div class="small goldt" style="margin-top:6px">${esc(v.r)}</div>
     <div style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px"><div class="eyebrow" style="color:var(--mute)">Quote of the day</div><div class="verse" style="margin-top:6px;font-size:17px">“${esc(quoteOfDay().t)}”</div><div class="small mute" style="margin-top:4px">— ${esc(quoteOfDay().r)}</div></div>${lessonBlock(false)}</div>
   ${tr.length || trW.length ? `<div class="card stat" data-go="trading" style="cursor:pointer"><div class="k">P&L today</div><div class="v ${cls(sum(tr.map(pnlOf)))}">${tr.length ? money(sum(tr.map(pnlOf)), true) : '–'}</div><div class="tiny mute">This week: <span class="${cls(sum(trW.map(pnlOf)))}">${money(sum(trW.map(pnlOf)), true)}</span></div></div>` : ''}
@@ -1719,8 +1771,8 @@ VIEWS.warroom = () => {
   const t = today(), camp = activeCampaign(), en = all('enemies').filter(e => !e.archived);
   const cds = all('countdowns').filter(c => c.date >= t).sort((a, b) => a.date.localeCompare(b.date));
   const readToday = !!(code().read || {})[t], aarToday = S.aar[t] && (S.aar[t].happened || S.aar[t].change);
-  const tabs = [['campaign', 'Campaign'], ['enemies', 'Enemies'], ['rules', 'Rules'], ['aar', 'After Action'], ['countdowns', 'D-Day']];
-  const body = { campaign: wrCampaign, enemies: wrEnemies, rules: wrRules, aar: wrAAR, countdowns: wrCountdowns }[UI.wrTab]();
+  const tabs = [['campaign', 'Campaign'], ['enemies', 'Enemies'], ['rules', 'Rules'], ['aar', 'After Action'], ['countdowns', 'D-Day'], ['sealed', 'Sealed Orders']];
+  const body = { campaign: wrCampaign, enemies: wrEnemies, rules: wrRules, aar: wrAAR, countdowns: wrCountdowns, sealed: wrSealed }[UI.wrTab]();
   return `<div class="pagehead"><div><div class="eyebrow">Command Center</div><h1>War Room</h1></div></div>
   <div class="card gold"><div class="eyebrow" style="margin-bottom:10px">Briefing · ${fmtDate(t, { weekday: 'long', day: 'numeric', month: 'short' })}</div>
    <div class="grid g2 keep" style="gap:10px">
@@ -2054,6 +2106,7 @@ VIEWS.morning = () => {
       ${en.length ? `<div class="card"><div class="tiny mute" style="margin-bottom:6px">ENEMIES</div>${en.map(e => `<div class="row" style="padding:4px 0"><span style="flex:1">${esc(e.name)}</span><b class="goldt">${enemyStats(e).cur}</b><span class="tiny mute">days clean</span></div>`).join('')}</div>` : ''}
       ${cds[0] ? `<div class="card"><div class="tiny mute">NEXT D-DAY</div><b>${esc(cds[0].title)}</b> in <b class="goldt">${diffDays(t, cds[0].date)}</b> days</div>` : ''}
       ${!camp && !en.length && !cds[0] ? '<p class="mute">No campaign, enemies or countdowns set yet. Set them up in the War Room.</p>' : ''}`,
+    gazStep,
     () => `<div class="eyebrow">Today's orders</div><h1 style="margin:8px 0 12px">${items.length} order${items.length === 1 ? '' : 's'} today</h1>
       ${HAS_LIVE() ? (refreshCalendar(), newsFiltered(t).filter(e => e.impact === 'High').length ? `<div class="card" style="border-color:rgba(224,86,91,.45)"><b class="small" style="color:#e98a8d">📰 Red folders</b>${newsFiltered(t).filter(e => e.impact === 'High').map(e => `<div class="small" style="margin-top:4px">${evTime(e.w)} · ${esc(e.country)} ${esc(e.title)}</div>`).join('')}</div>` : '') : ''}
       <div class="card"><div class="list">${items.map(x => `<div class="row small" style="padding:8px 0"><span style="width:46px" class="mute">${x.time || '—'}</span><span style="flex:1">${esc(x.title)}</span>${isDoneOn(x, t) ? '<span class="goldt">✓</span>' : ''}</div>`).join('') || '<div class="empty small">No orders set for today.</div>'}</div></div>`,
@@ -2197,7 +2250,7 @@ ACT.insDays = d => { UI.insDays = +d.n; render(); };
 /* ========== COMMAND BAR ========== */
 function parseCommand(raw) {
   const s = raw.trim(); if (!s) return null; const low = s.toLowerCase();
-  const views = { treasury: 'treasury', 'the treasury': 'treasury', 'net worth': 'treasury', wealth: 'treasury', 'war room': 'warroom', warroom: 'warroom', today: 'home', home: 'home', schedule: 'schedule', trading: 'trading', goals: 'goals', faith: 'faith', reading: 'reading', heatmap: 'heatmap', focus: 'focus', 'weekly review': 'review', review: 'review', monthly: 'monthly', 'monthly report': 'monthly', insights: 'insights', trophies: 'trophies', 'trophy hall': 'trophies', settings: 'settings', tasks: 'tasks', 'all tasks': 'tasks', morning: 'morning', 'begin the day': 'morning', shutdown: 'shutdown', 'close the day': 'shutdown' };
+  const views = { gazette: 'gazette', 'the gazette': 'gazette', paper: 'gazette', newspaper: 'gazette', mastery: 'focus', laurels: 'trophies', medals: 'trophies', coins: 'trophies', mint: 'trophies', treasury: 'treasury', 'the treasury': 'treasury', 'net worth': 'treasury', wealth: 'treasury', 'war room': 'warroom', warroom: 'warroom', today: 'home', home: 'home', schedule: 'schedule', trading: 'trading', goals: 'goals', faith: 'faith', reading: 'reading', heatmap: 'heatmap', focus: 'focus', 'weekly review': 'review', review: 'review', monthly: 'monthly', 'monthly report': 'monthly', insights: 'insights', trophies: 'trophies', 'trophy hall': 'trophies', settings: 'settings', tasks: 'tasks', 'all tasks': 'tasks', morning: 'morning', 'begin the day': 'morning', shutdown: 'shutdown', 'close the day': 'shutdown' };
   if (views[low]) return { label: 'Open ' + s, run: () => go(views[low]) };
   let m;
   if ((m = s.match(/^(?:trade)\s+(\S+)(.*)$/i))) {
@@ -2207,6 +2260,7 @@ function parseCommand(raw) {
     return { label: `Log trade: ${m[1].toUpperCase()} ${side}${qty ? ' ×' + qty : ''}${entry ? ' @ ' + entry : ''}`, run: () => { if (tradingLocked()) { toast('Trading is locked 🔒'); return; } go('trading'); tradeModal(null); setTimeout(() => { const md = $('#modal'); if (!md) return; const set = (n, v) => { const el = md.querySelector(`[name=${n}]`); if (el && v != null) el.value = v; }; set('sym', m[1].toUpperCase()); set('qty', qty); set('entry', entry); set('exit', exit); set('stop', stop); set('target', tp); const b = md.querySelector(`#tr-side button[data-v=${side}]`); if (b) b.click(); md.dispatchEvent(new Event('input')); }, 60); } };
   }
   if ((m = s.match(/^(?:pray(?:er)?(?:\s+for)?|🙏)\s+(.+)$/i))) return { label: 'Add prayer: ' + m[1], run: () => { put('prayers', uid(), { text: m[1], date: today(), created: Date.now(), answered: false }); toast('Prayer added 🙏'); } };
+  if (/^(?:letter|seal(?:ed)?(?: orders?)?)$/i.test(s)) return { label: 'Write a sealed order', run: () => { UI.wrTab = 'sealed'; go('warroom'); ACT.sealWrite(); } };
   if (/^(?:tribute|payouts?)$/i.test(s)) return { label: 'Open Tribute', run: () => { UI.tTab = 'tribute'; go('trading'); } };
   if ((m = s.match(/^(?:tribute|payout)\s+\$?(\d+(?:[.,]\d+)?)\s*(.*)$/i))) { const amt = m[1].replace(',', '.'), src = m[2].trim(); return { label: `Log tribute: ${money(+amt)}${src ? ' · ' + src : ''}`, run: () => { put('payouts', uid(), { amount: amt, cur: 'USD', date: today(), src, t: Date.now() }); toast('Tribute received 👑'); } }; }
   if ((m = s.match(/^watch\s+(\S+)(?:.*?(?:target|tp)\s*(\d+(?:\.\d+)?))?(.*)$/i))) return { label: `Add ${m[1].toUpperCase()} to watchlist${m[2] ? ' (target ' + m[2] + ')' : ''}`, run: () => { put('watch', uid(), armSentinel({ sym: m[1].toUpperCase(), target: m[2] || '', why: (m[3] || '').trim(), added: today() })); toast('Added to watchlist'); refreshQuotes(true); } };
@@ -2230,7 +2284,7 @@ function parseCommand(raw) {
 function openCommand() {
   openModal(`<div class="row" style="gap:8px"><span style="color:var(--gold);width:22px">${ICON.sword}</span><input type="text" id="cmd" placeholder="Command, Emperor…" autocomplete="off" autocapitalize="sentences" style="font-size:18px;border:none;background:transparent;padding:8px 0"><button class="iconbtn" data-act="close">${ICON.x}</button></div>
    <div id="cmd-out" style="border-top:1px solid var(--line);margin-top:6px;padding-top:10px"></div>
-   <div class="tiny mute" style="margin-top:10px;line-height:1.7"><b style="color:var(--text)">Examples</b><br>gym at 18:00 daily · call broker tomorrow 10:00<br>trade NQ long 2 contracts @ 18000 stop 17980<br>pray for my family · watch TSLA target 380<br>tribute 1500 Topstep payout · net worth<br>focus 50 · book Meditations by Marcus Aurelius<br>battle pass phase 1 · d-day Eval ends in 12 days<br>mission pass the eval · lock · war room</div>`, m => {
+   <div class="tiny mute" style="margin-top:10px;line-height:1.7"><b style="color:var(--text)">Examples</b><br>gym at 18:00 daily · call broker tomorrow 10:00<br>trade NQ long 2 contracts @ 18000 stop 17980<br>pray for my family · watch TSLA target 380<br>tribute 1500 Topstep payout · net worth · gazette · letter<br>focus 50 · book Meditations by Marcus Aurelius<br>battle pass phase 1 · d-day Eval ends in 12 days<br>mission pass the eval · lock · war room</div>`, m => {
     m.querySelector('.modal').style.maxWidth = '560px';
     const inp = m.querySelector('#cmd'), out = m.querySelector('#cmd-out');
     const upd = () => { const c = parseCommand(inp.value); out.innerHTML = c ? `<button class="btn pri" id="cmd-go" style="width:100%;text-align:left;white-space:normal">↵ ${esc(c.label)}</button>` : '<div class="small mute">Type a command…</div>'; const b = out.querySelector('#cmd-go'); if (b) b.onclick = exec; };
@@ -2548,6 +2602,238 @@ function lessonBlock(big) {
     : `<div style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px"><div class="eyebrow" style="color:var(--mute)">Lesson of the day</div><div class="verse" style="margin-top:6px;font-size:17px">“${esc(l.t)}”</div><div class="small mute" style="margin-top:4px">— from <i>${esc(l.b.title || 'your library')}</i></div></div>`;
 }
 
+/* ========== LAURELS (trading honours) ========== */
+const LAURELS = [
+  { k: 'first', n: 'First Blood', d: 'Your first winning trade', ic: 'drop' },
+  { k: 'greenweek', n: 'Green Week', d: 'A week that closes in profit', ic: 'cal' },
+  { k: 'hot5', n: 'Hot Hand', d: 'Five green trading days in a row', ic: 'flame' },
+  { k: 'flawless', n: 'Flawless Week', d: 'Five or more trades in a week and not one loss', ic: 'star' },
+  { k: 'iron', n: 'Iron Discipline', d: 'A week with every trading rule kept, every day you traded', ic: 'shield' },
+  { k: 'sniper', n: 'Sniper', d: 'A single trade worth 3R or more', ic: 'aim' },
+  { k: 'greenmonth', n: 'Green Month', d: 'A month that closes in profit', ic: 'sun' },
+  { k: 'target', n: 'Mission Complete', d: 'An account reaches its profit target', ic: 'flag' },
+  { k: 'tribute1', n: 'First Tribute', d: 'Your first payout', ic: 'coin' },
+  { k: 'tribute5', n: 'Five Tributes', d: 'Five payouts collected', ic: 'coins' },
+  { k: 'tribute10k', n: 'Five Figures', d: '$10,000 collected in tribute', ic: 'crown' },
+  { k: 'century', n: 'Centurion', d: 'One hundred trades logged', ic: 'txt:C' },
+];
+const LICON = {
+  drop: '<path d="M12 3c3.5 4.6 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.4 6-11z"/>',
+  cal: '<rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8.5 14.5l2.5 2.5 4.5-4.5"/>',
+  flame: '<path d="M12 3c.6 3.2 4.6 5.4 4.6 10.2A4.6 4.6 0 0 1 12 18a4.6 4.6 0 0 1-4.6-4.7c0-2.2 1.1-3.6 2.2-4.7.3 1.3 1 2.3 1.9 2.6-.4-2.8.1-5.4.5-8.2z"/>',
+  star: '<path d="M12 3.2l2.7 5.5 6 .9-4.4 4.2 1 6L12 17l-5.3 2.8 1-6-4.4-4.2 6-.9z"/>',
+  shield: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+  aim: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M5.2 18.8l2.1-2.1M16.7 7.3l2.1-2.1"/>',
+  flag: '<path d="M6 21V4M6 4h11l-2.2 3.5L17 11H6"/>',
+  coin: '<circle cx="12" cy="12" r="7.5"/><path d="M12 7.6v8.8M14.3 9.8c0-1-1-1.6-2.3-1.6s-2.3.6-2.3 1.6 1 1.4 2.3 1.6 2.3.6 2.3 1.6-1 1.6-2.3 1.6-2.3-.6-2.3-1.6"/>',
+  coins: '<ellipse cx="12" cy="7" rx="6.5" ry="2.5"/><path d="M5.5 7v4c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5V7M5.5 11v4c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-4"/>',
+  crown: '<path d="M4 17l-1-9 5 4 4-7 4 7 5-4-1 9z"/><path d="M4 20.5h16"/>',
+};
+function laurelSVG(ic, on) {
+  const g = 'lm' + (++svgN);
+  let leaves = '';
+  [-1, 1].forEach(side => { for (let i = 0; i < 9; i++) { const deg = side < 0 ? 116 + i * 15.5 : 64 - i * 15.5, a = deg * Math.PI / 180, x = 50 + 40 * Math.cos(a), y = 53 + 40 * Math.sin(a), rot = deg + 90 - side * 32; leaves += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="7" ry="2.8" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`; } });
+  const glyph = ic.startsWith('txt:') ? `<text x="50" y="${53 + 6.5}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="${ic.length > 6 ? 13 : 18}" fill="#ecd9a6">${esc(ic.slice(4))}</text>`
+    : `<g transform="translate(35 38) scale(1.25)" fill="none" stroke="#ecd9a6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${LICON[ic] || ''}</g>`;
+  return `<svg class="medal ${on ? '' : 'lock'}" viewBox="0 0 100 100"><defs><radialGradient id="${g}" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fbefc8"/><stop offset=".55" stop-color="#c9a45c"/><stop offset="1" stop-color="#5e4519"/></radialGradient>
+   <linearGradient id="${g}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1dfa6"/><stop offset="1" stop-color="#8c6a2c"/></linearGradient></defs>
+   <g fill="url(#${g}l)">${leaves}</g><path d="M42 92l8-6 8 6" fill="none" stroke="#c9a45c" stroke-width="2" stroke-linecap="round"/>
+   <circle cx="50" cy="53" r="25.5" fill="url(#${g})"/><circle cx="50" cy="53" r="20.5" fill="#080706" stroke="#5e4519" stroke-width="1"/>${glyph}</svg>`;
+}
+function laurelsEarned() {
+  const out = {}, tr = all('trades').filter(t => tradeDate(t)).sort((a, b) => String(a.closeAt || a.openAt).localeCompare(String(b.closeAt || b.openAt)));
+  const fw = tr.find(t => pnlOf(t) > 0); if (fw) out.first = tradeDate(fw);
+  const dayP = {}; tr.forEach(t => { const d = tradeDate(t); dayP[d] = (dayP[d] || 0) + pnlOf(t); });
+  const days = Object.keys(dayP).sort();
+  let run = 0; for (const d of days) { if (dayP[d] > 0) { run++; if (run >= 5 && !out.hot5) out.hot5 = d; } else run = 0; }
+  const wk = {}, curW = weekStart(today()), rules = (tSettings().rules || []).map(r => r.id);
+  days.forEach(d => (wk[weekStart(d)] = wk[weekStart(d)] || []).push(d));
+  Object.keys(wk).sort().forEach(w => {
+    if (w >= curW) return; const end = addDays(w, 6), wt = tr.filter(t => tradeDate(t) >= w && tradeDate(t) <= end);
+    if (!out.greenweek && sum(wk[w].map(d => dayP[d])) > 0) out.greenweek = end;
+    if (!out.flawless && wt.length >= 5 && wt.every(t => pnlOf(t) >= 0)) out.flawless = end;
+    if (!out.iron && rules.length && wk[w].length >= 3 && wk[w].every(d => { const j = S.tjournal[d]; return j && j.rulesOk && rules.every(r => j.rulesOk[r]); })) out.iron = end;
+  });
+  const curM = today().slice(0, 7), mo = {}; days.forEach(d => mo[d.slice(0, 7)] = (mo[d.slice(0, 7)] || 0) + dayP[d]);
+  Object.keys(mo).sort().forEach(m => { if (!out.greenmonth && m < curM && mo[m] > 0) { const [y, mm] = m.split('-').map(Number); out.greenmonth = m + '-' + pad(new Date(y, mm, 0).getDate()); } });
+  const sn = tr.find(t => (rOf(t) || 0) >= 3); if (sn) out.sniper = tradeDate(sn);
+  if (tr.length >= 100) out.century = tradeDate(tr[99]);
+  all('accounts').forEach(a => { const tg = num(a.target); if (!(tg > 0)) return; let c = 0; for (const t of tradesFiltered(a.id)) { c += pnlOf(t); if (c >= tg) { if (tradeDate(t) && (!out.target || tradeDate(t) < out.target)) out.target = tradeDate(t); break; } } });
+  const ps = all('payouts').filter(p => p.date).sort((a, b) => a.date.localeCompare(b.date));
+  if (ps.length) out.tribute1 = ps[0].date; if (ps.length >= 5) out.tribute5 = ps[4].date;
+  let c = 0; for (const p of ps) { c += tribUSD(p); if (c >= 1e4) { out.tribute10k = p.date; break; } }
+  return out;
+}
+const laurelState = () => ({ earned: {}, ...misc('laurels') });
+function laurelCelebrate(l, n, date) {
+  celebrating = true;
+  const el = document.createElement('div'); el.className = 'celebrate';
+  el.innerHTML = `<div class="eyebrow">Laurels</div><div class="medalwrap">${laurelSVG(l.ic, true)}</div><h1 style="font-size:28px;margin-top:6px">${esc(l.n)}</h1>
+    <p class="mute">${esc(l.d)}.${date ? ' Won ' + fmtDate(date, { day: 'numeric', month: 'long', year: 'numeric' }) + '.' : ''}${n > 1 ? ` ${n - 1} more laurel${n > 2 ? 's' : ''} won as well. See them in the Trophy Hall.` : ''}</p>
+    <button class="btn pri" style="margin-top:14px">Continue, Emperor</button>`;
+  coronate(el, () => { celebrating = false; });
+}
+let laurelSig = '';
+function laurelCheck() {
+  if (!SYNC.fresh || celebrating) return;
+  const sig = [all('trades').length, sum(all('trades').map(pnlOf)).toFixed(2), all('payouts').length, Object.values(S.tjournal).reduce((n, j) => n + Object.values(j.rulesOk || {}).filter(Boolean).length, 0), all('accounts').map(a => a.target || '').join(','), (tSettings().rules || []).length, weekStart(today())].join('|');
+  if (sig === laurelSig) return; laurelSig = sig;
+  const st = laurelState(), got = laurelsEarned(), fresh = LAURELS.filter(l => got[l.k] && !st.earned[l.k]);
+  if (!fresh.length) return;
+  const earned = { ...st.earned }; fresh.forEach(l => earned[l.k] = got[l.k]);
+  put('misc', 'laurels', { ...st, earned });
+  const top = fresh[fresh.length - 1]; laurelCelebrate(top, fresh.length);
+}
+ACT.laurelShow = d => { const l = LAURELS.find(x => x.k === d.k), st = laurelState(); if (l && st.earned[l.k] && !celebrating) laurelCelebrate(l, 1, st.earned[l.k]); };
+function laurelCard() {
+  const st = laurelState(), n = LAURELS.filter(l => st.earned[l.k]).length;
+  return `<div class="card"><h2>LAURELS</h2><p class="small mute" style="margin:-4px 0 14px">Honours for trading feats. ${n} of ${LAURELS.length} won. Like your pieces and coins, they're yours forever.</p>
+   <div class="laurels">${LAURELS.map(l => `<div class="lcell" ${st.earned[l.k] ? `data-act="laurelShow" data-k="${l.k}"` : ''}>${laurelSVG(l.ic, !!st.earned[l.k])}<b>${esc(l.n)}</b><span>${st.earned[l.k] ? fmtDate(st.earned[l.k], { day: 'numeric', month: 'short', year: 'numeric' }) : esc(l.d)}</span></div>`).join('')}</div></div>`;
+}
+
+/* ========== MASTERY (focus hours per skill) ========== */
+const MASTERY = [[0, 'Initiate'], [10, 'Apprentice'], [100, 'Journeyman'], [500, 'Adept'], [1000, 'Expert'], [5000, 'Master'], [10000, 'Grandmaster']];
+const mRank = h => { let i = 0; MASTERY.forEach(([t], j) => { if (h >= t) i = j; }); return i; };
+function masteryData() {
+  const sk = {}, cutoff = addDays(today(), -29);
+  const add = (name, m, d) => { const k = name.toLowerCase(); const s = sk[k] = sk[k] || { name, min: 0, recent: 0 }; s.min += m; if (d >= cutoff) s.recent += m; };
+  Object.entries(S.days).forEach(([d, day]) => {
+    let covered = 0;
+    (day.sessions || []).forEach(s => { const m = num(s.min) || 0; covered += m; add(String(s.label || '').trim() || 'Deep work', m, d); });
+    const extra = (num(day.focus) || 0) - covered; if (extra > 0) add('Deep work', extra, d);
+  });
+  return Object.values(sk).filter(s => s.min > 0).sort((a, b) => b.min - a.min);
+}
+const masteryHours = name => { const k = String(name || '').trim().toLowerCase() || 'deep work', s = masteryData().find(x => x.name.toLowerCase() === k); return s ? s.min / 60 : 0; };
+const hoursTxt = h => h < 10 ? h.toFixed(1).replace(/\.0$/, '') : Math.round(h).toLocaleString('en-US');
+function masteryCard() {
+  const L = masteryData();
+  if (!L.length) return `<div class="card"><h2>Mastery</h2><div class="empty small">Name each focus session after a skill: Trading, Spanish, Chess… Your hours add up into ranks, from Apprentice at 10 hours to Grandmaster at 10,000.</div></div>`;
+  return `<div class="card"><div class="row"><h2 style="margin:0">Mastery</h2><span class="sp"></span><span class="tiny mute">Grandmaster at 10,000 h</span></div><div class="list" style="margin-top:6px">${L.slice(0, 10).map(s => {
+    const h = s.min / 60, i = mRank(h), nx = MASTERY[i + 1], p = nx ? (h - MASTERY[i][0]) / (nx[0] - MASTERY[i][0]) : 1, left = nx ? nx[0] - h : 0;
+    return `<div class="mrow"><div class="memb">${laurelSVG('txt:' + roman(i + 1), i > 0)}</div><div style="flex:1;min-width:0"><div class="row"><b style="font-size:15px">${esc(s.name)}</b><span class="pill g">${MASTERY[i][1]}</span><span class="sp"></span><span class="serif" style="font-size:19px">${hoursTxt(h)} h</span></div>
+      <div class="bar" style="margin-top:8px"><i style="width:${Math.max(1, p * 100)}%"></i></div><div class="tiny mute" style="margin-top:5px">${nx ? (left < 1 ? Math.ceil(left * 60) + ' min' : hoursTxt(left) + ' h') + ' to ' + nx[1] : 'The summit. Long live the Grandmaster.'}${s.recent ? ' · ' + minsToHM(s.recent) + ' in the last 30 days' : ''}</div></div></div>`; }).join('')}</div></div>`;
+}
+function masteryRankUp(name, before, after) {
+  const a = mRank(before), b = mRank(after); if (b <= a || b < 1 || celebrating) return;
+  celebrating = true; const nx = MASTERY[b + 1];
+  const el = document.createElement('div'); el.className = 'celebrate';
+  el.innerHTML = `<div class="eyebrow">Mastery</div><div class="medalwrap">${laurelSVG('txt:' + roman(b + 1), true)}</div><h1 style="font-size:28px;margin-top:6px">${esc(name)} · ${MASTERY[b][1]}</h1>
+    <p class="mute">${MASTERY[b][0].toLocaleString('en-US')} hours of deep work.${nx ? ` Next: ${nx[1]} at ${nx[0].toLocaleString('en-US')} hours.` : ' The summit.'}</p><button class="btn pri" style="margin-top:14px">Continue, Emperor</button>`;
+  coronate(el, () => { celebrating = false; });
+}
+
+/* ========== SEALED ORDERS (letters to your future self) ========== */
+const longD = s => fmtDate(s, { day: 'numeric', month: 'long', year: 'numeric' });
+const letterArrived = () => all('letters').filter(l => l.opens && l.opens <= today() && !l.openedAt).sort((a, b) => a.opens.localeCompare(b.opens));
+function sealedArrivedCard() {
+  const a = letterArrived(); if (!a.length) return '';
+  const l = a[0];
+  return `<button class="card gold lettercta" data-act="sealOpen" data-id="${l.id}"><span class="seal">B</span><span><span class="eyebrow">A sealed order has arrived</span><br><span class="verse">Written by you on ${longD(l.written)}</span></span></button>`;
+}
+function wrSealed() {
+  const t = today(), L = all('letters').sort((a, b) => (a.opens || '').localeCompare(b.opens || ''));
+  const arrived = L.filter(l => l.opens <= t && !l.openedAt), sealed = L.filter(l => l.opens > t), opened = L.filter(l => l.openedAt).sort((a, b) => b.openedAt - a.openedAt);
+  return `<div class="row" style="margin-bottom:12px"><span class="small mute">Letters to your future self, sealed until the day you choose.</span><span class="sp"></span><button class="btn sm pri" data-act="sealWrite">${ICON.plus} Letter</button></div>
+  ${arrived.map(l => `<button class="card gold lettercta" data-act="sealOpen" data-id="${l.id}"><span class="seal">B</span><span><span class="eyebrow">Arrived · written ${fmtDate(l.written, { day: 'numeric', month: 'short', year: 'numeric' })}</span><br><span class="verse">${esc(l.title || 'A letter from your past self')}</span></span></button>`).join('')}
+  ${sealed.length ? `<div class="grid g2">${sealed.map(l => { const n = diffDays(t, l.opens); return `<div class="card sealcard" data-act="sealTry" data-id="${l.id}"><div class="row"><span class="seal sm">B</span><div style="flex:1;min-width:0"><b>${esc(l.title || 'Sealed order')}</b><div class="tiny mute">Sealed ${fmtDate(l.written, { day: 'numeric', month: 'short', year: 'numeric' })} · opens ${fmtDate(l.opens, { day: 'numeric', month: 'short', year: 'numeric' })}</div></div></div>
+    <div class="row" style="margin-top:12px;align-items:flex-end"><span class="serif" style="font-size:38px;line-height:1">${n.toLocaleString('en-US')}</span><span class="tiny mute" style="padding-bottom:4px">day${n === 1 ? '' : 's'} until it opens</span><span class="sp"></span><button class="btn sm ghost" data-act="sealBurn" data-id="${l.id}">Burn</button></div></div>`; }).join('')}</div>`
+    : !arrived.length ? '<div class="card empty">No sealed orders yet. Write to yourself a year from now: where you expect to be, what you promise, what you fear.</div>' : ''}
+  ${opened.length ? `<div class="card"><h2 class="mute">Opened</h2><div class="list">${opened.map(l => `<div class="row small" style="padding:10px 0;cursor:pointer" data-act="sealRead" data-id="${l.id}"><span style="flex:1">${esc(l.title || 'Sealed order')}</span><span class="mute">written ${fmtDate(l.written, { day: 'numeric', month: 'short', year: 'numeric' })}</span></div>`).join('')}</div></div>` : ''}`;
+}
+ACT.sealWrite = () => {
+  const presets = [['3 months', 91], ['6 months', 182], ['1 year', 365], ['5 years', 1826]];
+  openModal(mh('Write a sealed order') + `<label class="f">Title (optional)</label><input type="text" name="title" placeholder="To the Emperor of ${+today().slice(0, 4) + 1}">
+   <label class="f">Your letter</label><textarea name="body" style="min-height:220px;font-family:var(--serif2);font-size:18px;line-height:1.45" placeholder="Where do you expect to be? What do you promise yourself? What are you afraid of?"></textarea>
+   <label class="f">Opens in</label><div class="seg" id="so-p">${presets.map(([l, n], i) => `<button type="button" data-n="${n}" class="${i === 2 ? 'on' : ''}">${l}</button>`).join('')}<button type="button" data-n="0">Pick a date</button></div>
+   <input type="date" name="opens" value="${addDays(today(), 365)}" min="${addDays(today(), 1)}" style="margin-top:10px">
+   <div class="tiny mute" style="margin-top:8px">Once it's sealed, you can't read or change it until that day. A notification tells you when it arrives.</div>
+   <div class="actions"><button class="btn" data-act="close">Cancel</button><button class="btn pri" id="so-s">Seal it</button></div>`, m => {
+    const inp = m.querySelector('[name=opens]');
+    m.querySelectorAll('#so-p button').forEach(b => b.onclick = () => { m.querySelectorAll('#so-p button').forEach(x => x.classList.toggle('on', x === b)); if (+b.dataset.n) inp.value = addDays(today(), +b.dataset.n); else { try { inp.showPicker(); } catch (e) { inp.focus(); } } });
+    m.querySelector('#so-s').onclick = () => {
+      const body = m.querySelector('[name=body]').value.trim(), opens = inp.value;
+      if (!body) { toast('Write your letter first'); return; }
+      if (!opens || opens <= today()) { toast('Pick a day in the future'); return; }
+      put('letters', uid(), { title: fv(m, 'title'), body, written: today(), opens, t: Date.now() }); closeModal(); toast('Sealed until ' + longD(opens));
+    };
+  });
+};
+ACT.sealTry = d => { const l = S.letters[d.id]; if (!l) return; if (l.opens <= today()) return ACT.sealOpen(d); const n = diffDays(today(), l.opens); toast('Sealed until ' + longD(l.opens) + ' · ' + n + ' day' + (n === 1 ? '' : 's') + ' to go'); };
+ACT.sealBurn = d => confirmBox('Burn this letter? It will be gone without ever being read.', () => del('letters', d.id), 'Burn');
+function sealOverlay(html) { ACT.letterClose(); const bg = document.createElement('div'); bg.className = 'letterbg'; bg.id = 'letter'; bg.innerHTML = html; document.body.appendChild(bg); document.body.style.overflow = 'hidden'; }
+function sealedHTML(l) {
+  const op = l.openedAt ? ymd(wall(l.openedAt)) : today();
+  return `<article class="letter"><header><img src="${EAGLE}" alt=""><div>SEALED ORDERS</div><div style="color:var(--mute)">WRITTEN ${fmtDate(l.written, { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase()} · OPENED ${fmtDate(op, { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase()}</div></header>
+    ${l.title ? `<p class="sal">${esc(l.title)}</p>` : ''}${esc(l.body).split(/\n{2,}/).map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('')}
+    <footer>Yourself, on ${longD(l.written)}</footer><button class="btn pri" data-act="letterClose">Close the letter</button></article>`;
+}
+ACT.sealOpen = d => {
+  const l = S.letters[d.id]; if (!l || l.opens > today()) return;
+  sealOverlay(`<div class="envelope" data-act="sealBreak" data-id="${l.id}"><svg viewBox="0 0 70 50" preserveAspectRatio="none" fill="none" stroke="rgba(201,164,92,.4)" stroke-width=".25"><path d="M0 0L35 27L70 0M0 50L27 21M70 50L43 21"/></svg><span class="seal">B</span><small>Break the seal</small></div>`);
+};
+ACT.sealBreak = d => { const l = S.letters[d.id]; if (!l) return; const at = l.openedAt || Date.now(); if (!l.openedAt) put('letters', l.id, { ...l, openedAt: at }); const bg = $('#letter'); if (bg) { bg.innerHTML = sealedHTML({ ...l, openedAt: at }); bg.scrollTop = 0; } };
+ACT.sealRead = d => { const l = S.letters[d.id]; if (l) sealOverlay(sealedHTML(l)); };
+
+/* ========== THE IMPERIAL GAZETTE ========== */
+const GAZ_MKTS = [['NQ=F', 'Nasdaq'], ['ES=F', 'S&P 500'], ['YM=F', 'Dow'], ['GC=F', 'Gold'], ['CL=F', 'Oil'], ['BTC-USD', 'Bitcoin'], ['EURUSD=X', 'EUR/USD'], ['^TNX', 'US 10Y']];
+UI.gaz = null; UI.gazAt = 0; UI.gazQAt = 0; UI.gazBusy = false; UI.gazFail = 0;
+const gazSyms = () => [...new Set([...all('holdings'), ...all('watch')].map(dataSym).filter(Boolean).concat(['NQ=F', 'ES=F']))].slice(0, 12);
+async function refreshGazette(withQuotes = true, force = false) {
+  if (!HAS_LIVE() || UI.gazBusy || (!force && Date.now() - UI.gazFail < 60e3)) return;
+  if (!UI.gaz) { try { const c = JSON.parse(localStorage.getItem('em-gaz') || 'null'); if (c && Date.now() - c.t < 6 * 3600e3) { UI.gaz = c.items; UI.gazAt = c.t; } } catch (e) { } }
+  const needN = force || !UI.gaz || Date.now() - UI.gazAt > 20 * 60e3, needQ = withQuotes && (force || Date.now() - UI.gazQAt > 120e3);
+  if (!needN && !needQ) return;
+  UI.gazBusy = true;
+  try {
+    await Promise.all([
+      needQ ? fnCall({ action: 'quotes', symbols: GAZ_MKTS.map(x => x[0]) }).then(j => { UI.quotes = { ...UI.quotes, ...(j.quotes || {}) }; UI.gazQAt = Date.now(); }) : null,
+      needN ? fnCall({ action: 'news', symbols: gazSyms() }).then(j => { UI.gaz = j.items || []; UI.gazAt = Date.now(); try { localStorage.setItem('em-gaz', JSON.stringify({ t: UI.gazAt, items: UI.gaz })); } catch (e) { } }) : null,
+    ]);
+  } catch (e) { console.warn(e); UI.gazFail = Date.now(); }
+  UI.gazBusy = false; scheduleRender();
+}
+function ago(pub) { const t = Date.parse(pub); if (!isFinite(t)) return ''; const m = Math.max(0, (Date.now() - t) / 6e4); return m < 60 ? Math.round(m) + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : fmtDate(ymd(wall(t)), { day: 'numeric', month: 'short' }); }
+const chgPct = q => q && q.prev ? (q.price - q.prev) / q.prev : null;
+function gazTape() {
+  return GAZ_MKTS.map(([s, n]) => { const q = UI.quotes[s], c = chgPct(q); return `<span><b>${n}</b>${q ? (s === '^TNX' ? q.price.toFixed(2) + '%' : priceTxt(q.price)) : '–'}${c != null ? `<i class="${cls(c)}">${c >= 0 ? '▲' : '▼'}${Math.abs(c * 100).toFixed(2)}%</i>` : ''}</span>`; }).join('');
+}
+const gazItem = i => `<a class="gz-item" href="${esc(i.link)}" target="_blank" rel="noopener"><b>${esc(i.title)}</b><span>${esc(i.src)}${i.pub ? ' · ' + ago(i.pub) : ''}</span></a>`;
+VIEWS.gazette = () => {
+  refreshGazette(); if (HAS_LIVE()) refreshCalendar();
+  const t = today(), doy = diffDays(t.slice(0, 4) + '-01-01', t) + 1, items = UI.gaz || [], lead = items[0];
+  const red = HAS_LIVE() && UI.cal ? newsFiltered().filter(e => e.impact === 'High' && e.d >= new Date(Date.now() - 3600e3)).slice(0, 6) : [];
+  const si = streakInfo(), T = treasury(), ch = T.has ? nwChange(T) : null, wk = tradesFiltered('all').filter(x => tradeDate(x) >= weekStart(t)), wp = sum(wk.map(pnlOf));
+  const trib = tribTotals(t.slice(0, 7) + '-01', t), v = verseOfDay(), l = lessonOfDay();
+  return `<div class="gazette"><div class="gz-mast"><div class="gz-top"><span>VOL. ${roman(Math.max(1, +t.slice(0, 4) - 2025))}</span><span>No. ${doy}</span><span>PRICELESS</span></div>
+   <h1>The Imperial Gazette</h1><div class="gz-date">${fmtDate(t, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase()}</div></div>
+   <div class="gz-tape">${gazTape()}</div>
+   ${lead ? `<a class="gz-lead" href="${esc(lead.link)}" target="_blank" rel="noopener"><div class="gz-kicker">Lead story · ${esc(lead.src)}${lead.pub ? ' · ' + ago(lead.pub) : ''}</div><h2>${esc(lead.title)}</h2></a>`
+    : `<div class="gz-lead"><h2 class="mute">${!HAS_LIVE() ? 'The Gazette prints in the installed app.' : UI.gazBusy || !UI.gazAt ? 'The presses are rolling…' : 'No headlines yet today.'}</h2></div>`}
+   <div class="gz-cols"><section><h3>Headlines</h3>${items.slice(1, 10).map(gazItem).join('') || '<p class="mute small">More headlines arrive through the day.</p>'}</section>
+    <section><h3>Red folders</h3>${red.length ? red.map(e => `<div class="gz-ev"><span>${ymd(e.w) === t ? evTime(e.w) : fmtDate(ymd(e.w), { weekday: 'short' }) + ' ' + evTime(e.w)}</span><b>${esc(e.country)} · ${esc(e.title)}</b></div>`).join('') : '<p class="mute small">No high-impact events ahead this week.</p>'}
+     <h3>The Empire</h3><div class="gz-ev"><span>Streak</span><b>Day ${si.cur} · ${pieceName(pieceIndex(si.record))}</b></div>
+     ${T.has ? `<div class="gz-ev"><span>Treasury</span><b>${tm(T.net)}${ch ? ` <i class="${cls(ch.abs)}" style="font-style:normal">${ch.abs >= 0 ? '▲' : '▼'} ${ch.rel != null ? (Math.abs(ch.rel) * 100).toFixed(2) + '%' : ''}</i>` : ''}</b></div>` : ''}
+     ${wk.length ? `<div class="gz-ev"><span>This week</span><b class="${cls(wp)}">${money(wp, true)}</b></div>` : ''}${trib.range ? `<div class="gz-ev"><span>Tribute</span><b>${UI.discreet ? '••••' : money(trib.range)} this month</b></div>` : ''}
+     <h3>Verse of the day</h3><p class="gz-verse">“${esc(v.t)}” <span>${esc(v.r)}</span></p>
+     ${l ? `<h3>Lesson of the day</h3><p class="gz-verse">“${esc(l.t)}” <span>${esc(l.b.title || '')}</span></p>` : ''}</section></div>
+   <div class="gz-foot">Headlines via Yahoo Finance${UI.gazAt ? ' · printed ' + hhmm(UI.gazAt) : ''}</div></div>`;
+};
+function gazetteCard() {
+  if (HAS_LIVE()) refreshGazette(false);
+  const lead = (UI.gaz || [])[0];
+  return `<button class="card gzcard" data-go="gazette"><span class="gz-mini">The Imperial Gazette</span><span class="gz-hl">${lead ? esc(lead.title) : 'Today\'s edition'}</span><span class="tiny mute">Markets · headlines · red folders →</span></button>`;
+}
+function gazStep() {
+  refreshGazette();
+  const it = (UI.gaz || []).slice(0, 4);
+  return `<div class="eyebrow">The Imperial Gazette</div><h1 style="margin:8px 0 12px">Markets & headlines</h1>
+   <div class="card" style="padding:4px 16px"><div class="gz-tape" style="flex-wrap:wrap;white-space:normal;border:0;gap:8px 18px;padding:10px 0">${gazTape()}</div></div>
+   <div class="card" style="padding:4px 16px">${it.map(gazItem).join('') || '<div class="empty small">Loading headlines…</div>'}</div>
+   <button class="btn sm ghost" data-go="gazette">Read the full edition →</button>`;
+}
+
 /* ========== Supabase sync (standalone app build) — overrides the Claude-db store ========== */
 const SB_URL = 'https://npmlicuclezcptclwysv.supabase.co';
 const SB_KEY = 'sb_publishable_UxONMwXf1HQWvS1js6GF1g_z5ERc14Y';
@@ -2791,8 +3077,8 @@ ACT.pushTest = async () => {
 /* ========== boot ========== */
 (function boot() {
   try { document.documentElement.style.setProperty('--eagle', 'url("' + EAGLE + '")'); } catch (e) { }
-  const ALIAS = { watch: ['trading', 'watch'], tribute: ['trading', 'tribute'], portfolio: ['trading', 'portfolio'] };
-  const route = v => { if (ALIAS[v]) { UI.tTab = ALIAS[v][1]; return ALIAS[v][0]; } return VIEWS[v] ? v : null; };
+  const ALIAS = { watch: ['trading', 'tTab', 'watch'], tribute: ['trading', 'tTab', 'tribute'], portfolio: ['trading', 'tTab', 'portfolio'], sealed: ['warroom', 'wrTab', 'sealed'] };
+  const route = v => { if (ALIAS[v]) { UI[ALIAS[v][1]] = ALIAS[v][2]; return ALIAS[v][0]; } return VIEWS[v] ? v : null; };
   const h = route((location.hash || '').slice(1));
   if (h) UI.view = h;
   window.addEventListener('hashchange', () => { const raw = location.hash.slice(1), v = route(raw); if (v && (v !== UI.view || ALIAS[raw])) { UI.view = v; render(); } });
