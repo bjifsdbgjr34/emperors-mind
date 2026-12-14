@@ -1,4 +1,4 @@
-// Emperor's Mind — server function: push reminders, live quotes, economic calendar, headlines, Sentinel price alerts.
+// Emperor's Mind — server function: push reminders, live quotes, economic calendar, headlines, Sentinel price alerts, Colosseum reminders.
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -154,6 +154,19 @@ async function sealedOrders(uid: string, z: { day: string; mins: number }, morni
   }
   return sent;
 }
+/* ---------- the Colosseum: an evening reminder when today's trial day isn't marked ---------- */
+const dayDiff = (a: string, b: string) => Math.round((Date.parse(b + "T12:00:00Z") - Date.parse(a + "T12:00:00Z")) / 864e5);
+async function arena(uid: string, z: { day: string; mins: number }, st: Record<string, unknown>) {
+  const at = st.trialsTime === "" ? -1 : hm((st.trialsTime as string) || "20:30");
+  if (at < 0 || z.mins < at || z.mins - at > 30) return 0;
+  const { data } = await admin.from("docs").select("id,data").eq("user_id", uid).eq("col", "trials");
+  const open = (data || []).map((r) => (r.data || {}) as Record<string, unknown>).filter((x) => x.status === "active" && typeof x.start === "string" && (x.start as string) <= z.day && dayDiff(x.start as string, z.day) < Number(x.days || 30) && !((x.checks || {}) as Record<string, unknown>)[z.day]);
+  if (!open.length) return 0;
+  const { error } = await admin.from("push_log").insert({ user_id: uid, key: "arena", day: z.day });
+  if (error) return 0;
+  const x = open[0];
+  return await sendTo(uid, { title: "⚔ The arena awaits", body: `${x.name} · day ${dayDiff(x.start as string, z.day) + 1} of ${x.days}${open.length > 1 ? ` (+${open.length - 1} more)` : ""}. Mark it survived before midnight.`, url: "#colosseum", tag: "arena" });
+}
 
 async function notifyAll() {
   const { data: subs } = await admin.from("push_subs").select("user_id");
@@ -189,6 +202,7 @@ async function notifyAll() {
     }
     if (st.alerts !== false) { try { total += await sentinels(uid, z.day); } catch (e) { console.error("sentinels", (e as Error).message); } }
     try { total += await sealedOrders(uid, z, st.morning as string); } catch (e) { console.error("sealed", (e as Error).message); }
+    try { total += await arena(uid, z, st); } catch (e) { console.error("arena", (e as Error).message); }
     for (const r of due) {
       if (r.time < 0 || z.mins < r.time || z.mins - r.time > 30) continue;
       const { error } = await admin.from("push_log").insert({ user_id: uid, key: r.key, day: z.day });
