@@ -421,6 +421,21 @@ input[type=text],input[type=number],input[type=date],input[type=time],input[type
 .tr-row .nm>div:first-child{font-size:15px}
 .tr-row .vv{text-align:right;font-family:var(--serif2);font-size:19px;white-space:nowrap}
 .tr-row .sw{flex-shrink:0}
+.tr-row .vv .tiny{font-family:var(--sans);margin-top:2px}
+.treahero .nwalt{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:4px 8px;background:none;border:none;cursor:pointer;font-family:var(--serif2);font-size:21px;color:var(--gold2);font-variant-numeric:lining-nums}
+.treahero .nwalt svg{width:15px;height:15px;color:var(--gold);opacity:.85}
+.treacard .talt{font-family:var(--serif2);font-size:18px;color:var(--gold2);opacity:.9;margin-top:2px;font-variant-numeric:lining-nums}
+.curpick{display:flex;gap:8px;align-items:center}
+.curpick input{flex:1;width:auto;min-width:0}
+.curpick .seg{flex-shrink:0;flex-wrap:nowrap}
+.curpick .seg button{padding:8px 9px;font-size:12px;letter-spacing:.08em}
+.cursplit{display:flex;height:8px;overflow:hidden;margin:2px 0 6px}
+.cursplit i{display:block;height:100%}
+.curline{display:flex;align-items:baseline;gap:12px;padding:11px 0}
+.curline+.curline{border-top:1px solid var(--line)}
+.curline .cc{display:flex;align-items:center;gap:8px;width:58px;flex-shrink:0;font-family:var(--serif);font-size:12.5px;letter-spacing:.16em;color:var(--gold)}
+.curline .ca{flex:1;min-width:0;font-family:var(--serif2);font-size:19px}
+.curline .ca .tiny{display:block;font-family:var(--sans);margin-top:2px}
 /* the mint */
 :root{--eagle:none}
 .coins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px}
@@ -1949,14 +1964,17 @@ ACT.editCd = d => {
 /* ========== LIVE DATA (quotes + economic calendar) — only in the standalone app ========== */
 const HAS_LIVE = () => typeof FN_URL !== 'undefined';
 async function fnCall(body) { const r = await fetch(FN_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
-UI.quotes = {}; UI.quotesAt = 0; UI.quotesBusy = false;
+UI.quotes = {}; UI.quotesAt = 0; UI.quotesBusy = false; UI.qTried = {};
 const dataSym = x => (x.dsym || '').trim().toUpperCase() || ((x.type === 'Crypto' && !String(x.sym).includes('-')) ? x.sym + '-USD' : x.sym);
 async function refreshQuotes(force) {
   if (!HAS_LIVE() || UI.quotesBusy) return;
-  if (!force && (Date.now() - UI.quotesAt < 120e3 || Date.now() - (UI.quotesFail || 0) < 60e3)) return;
   const extra = typeof treasurySyms === 'function' ? treasurySyms() : [];
-  const syms = [...new Set([...all('holdings'), ...all('watch')].map(dataSym).concat(extra).filter(Boolean))].slice(0, 60);
+  const syms = [...new Set(extra.concat([...all('holdings'), ...all('watch')].map(dataSym)).filter(Boolean))].slice(0, 60);
   if (!syms.length) return;
+  /* a symbol that has never loaded (e.g. just synced in) skips the 2-minute wait */
+  const now = Date.now(), unseen = syms.some(s => !UI.quotes[s] && now - (UI.qTried[s] || 0) > 60e3);
+  if (!force && (now - (UI.quotesFail || 0) < 60e3 || (!unseen && now - UI.quotesAt < 120e3))) return;
+  syms.forEach(s => UI.qTried[s] = now);
   UI.quotesBusy = true; scheduleRender();
   try {
     const j = await fnCall({ action: 'quotes', symbols: syms }); UI.quotes = { ...UI.quotes, ...(j.quotes || {}) }; UI.quotesAt = Date.now(); UI.quotesFail = 0;
@@ -1974,7 +1992,7 @@ function liveBar() {
 }
 ACT.qRefresh = () => refreshQuotes(true);
 /* auto-refresh: every 60s while Portfolio or Watchlist is on screen, and right away when the app comes back */
-const quotesOnScreen = () => ((UI.view === 'trading' && (UI.tTab === 'portfolio' || UI.tTab === 'watch')) || (UI.view === 'treasury' && trNeedsLive())) && document.visibilityState === 'visible';
+const quotesOnScreen = () => ((UI.view === 'trading' && (UI.tTab === 'portfolio' || UI.tTab === 'watch')) || (UI.view === 'treasury' && trWantsLive())) && document.visibilityState === 'visible';
 setInterval(() => { if (quotesOnScreen() && !$('#modal') && Date.now() - UI.quotesAt >= 60e3) refreshQuotes(true); }, 15e3);
 document.addEventListener('visibilitychange', () => { if (quotesOnScreen() && Date.now() - UI.quotesAt >= 30e3) refreshQuotes(true); });
 
@@ -2297,7 +2315,7 @@ function parseCommand(raw) {
   if (/^(?:verse memory|memori[sz]e|memory verse)$/i.test(s)) return { label: 'Open verse memory', run: () => ACT.memGo() };
   if (/^(?:letter|seal(?:ed)?(?: orders?)?)$/i.test(s)) return { label: 'Write a sealed order', run: () => { UI.wrTab = 'sealed'; go('warroom'); ACT.sealWrite(); } };
   if (/^(?:tribute|payouts?)$/i.test(s)) return { label: 'Open Tribute', run: () => { UI.tTab = 'tribute'; go('trading'); } };
-  if ((m = s.match(/^(?:tribute|payout)\s+\$?(\d+(?:[.,]\d+)?)\s*(.*)$/i))) { const amt = m[1].replace(',', '.'), src = m[2].trim(); return { label: `Log tribute: ${money(+amt)}${src ? ' · ' + src : ''}`, run: () => { put('payouts', uid(), { amount: amt, cur: 'USD', date: today(), src, t: Date.now() }); toast('Tribute received 👑'); } }; }
+  if ((m = s.match(/^(?:tribute|payout)\s+\$?\s*(\d+(?:[.,]\d+)?)\s*(?:([a-z]{3})\b)?\s*(.*)$/i))) { const amt = m[1].replace(',', '.'); let cur = 'USD', src = m[3].trim(); if (m[2]) { const k = m[2].toUpperCase(); if (CURS.includes(k)) cur = k; else src = (m[2] + ' ' + src).trim(); } return { label: `Log tribute: ${fmtCur(+amt, cur)}${src ? ' · ' + src : ''}`, run: () => { put('payouts', uid(), { amount: amt, cur, date: today(), src, t: Date.now() }); toast('Tribute received 👑'); } }; }
   if ((m = s.match(/^watch\s+(\S+)(?:.*?(?:target|tp)\s*(\d+(?:\.\d+)?))?(.*)$/i))) return { label: `Add ${m[1].toUpperCase()} to watchlist${m[2] ? ' (target ' + m[2] + ')' : ''}`, run: () => { put('watch', uid(), armSentinel({ sym: m[1].toUpperCase(), target: m[2] || '', why: (m[3] || '').trim(), added: today() })); toast('Added to watchlist'); refreshQuotes(true); } };
   if ((m = s.match(/^focus(?:\s+(\d+))?/i))) return { label: `Start ${m[1] || F.dur} min focus`, run: () => { if (m[1]) F.dur = Math.min(600, +m[1]); F.left = null; go('focus'); ACT.fStart(); } };
   if ((m = s.match(/^book\s+(.+?)(?:\s+by\s+(.+))?$/i))) return { label: `Add book: ${m[1]}${m[2] ? ' — ' + m[2] : ''}`, run: () => { put('books', uid(), { title: m[1], author: m[2] || '', status: 'want', updated: Date.now() }); toast('Added to reading list'); } };
@@ -2337,6 +2355,12 @@ const ASSET_CATS = ['Cash & bank', 'Investments', 'Crypto', 'Real estate', 'Busi
 const DEBT_CATS = ['Mortgage', 'Loan', 'Credit card', 'Taxes owed', 'Other debt'];
 const TR_COLORS = ['#c9a45c', '#ecd9a6', '#7fae8a', '#5aa6e0', '#c77dff', '#e6a23c', '#b0743f', '#8c96a8', '#c9675f', '#4fd1c5', '#9c7a3c', '#f687b3'];
 const tCfg = () => ({ base: 'USD', target: '', acc: {}, home: true, portfolio: true, ...misc('treasury') });
+/* second currency, shown under the main one (CHF ⇄ USD by default); alt 'none' turns it off */
+const altCur = (c = tCfg()) => { if (c.alt === 'none') return null; const b = normCur(c.base)[0], d = b === 'USD' ? 'CHF' : 'USD', a = c.alt ? normCur(c.alt)[0] : d; return a === b ? d : a; };
+/* the two quick-pick currencies in the asset and tribute forms, in a fixed order */
+const curPair = () => { const b = normCur(tCfg().base)[0], a = altCur(); return (a ? [b, a] : [b]).sort(); };
+const lsGet = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } };
 UI.discreet = (() => { try { return localStorage.getItem('em-discreet') === '1'; } catch (e) { return false; } })();
 UI.trRange = '3M'; UI.fxTried = {};
 /* currencies: Yahoo "XXX=X" is units of XXX per 1 USD; some quotes come in minor units (pence) */
@@ -2364,6 +2388,8 @@ function fmtCur(v, cur, o = {}) {
   catch (e) { return normCur(cur)[0] + ' ' + Math.round(v).toLocaleString('en-US'); }
 }
 const tm = (v, o) => UI.discreet ? '••••••' : fmtCur(v, tCfg().base, o);
+/* the same amount in the second currency ('' while its rate is loading) */
+const tm2 = (v, o = { round: true }) => { const c = tCfg(), a = altCur(c); if (!a) return ''; const x = conv(v, c.base, a); return x == null ? '' : UI.discreet ? '••••••' : fmtCur(x, a, o); };
 const curOpts = sel => CURS.concat(CURS.includes(sel) ? [] : [sel]).map(c => `<option ${c === sel ? 'selected' : ''}>${esc(c)}</option>`).join('');
 const trSym = x => String(x.sym || '').trim().toUpperCase();
 const EYE = on => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>${on ? '<path d="M4 20L20 4"/>' : ''}</svg>`;
@@ -2375,42 +2401,51 @@ function curNeeded() {
   all('payouts').forEach(p => s.add(normCur(p.cur || 'USD')[0]));
   s.delete('USD'); return [...s];
 }
-function treasurySyms() { return all('treasury').filter(x => trSym(x)).map(trSym).concat(curNeeded().map(fxSym)); }
+/* every rate the Treasury shows: the ones the net worth needs, plus the second currency and the target's currency */
+function fxList() { const c = tCfg(), s = new Set(curNeeded()), a = altCur(c); if (a) s.add(a); if (num(c.target) != null && c.targetCur) s.add(normCur(c.targetCur)[0]); s.delete('USD'); return [...s]; }
+function treasurySyms() { return all('treasury').filter(x => trSym(x)).map(trSym).concat(fxList().map(fxSym)); }
 function fxMissing() {
-  const now = Date.now(), out = curNeeded().map(fxSym).filter(s => !(UI.quotes[s] && UI.quotes[s].price > 0) && !(now - (UI.fxTried[s] || 0) < 10 * 60e3)).slice(0, 30);
+  const now = Date.now(), out = fxList().map(fxSym).filter(s => !(UI.quotes[s] && UI.quotes[s].price > 0) && !(now - (UI.fxTried[s] || 0) < 10 * 60e3)).slice(0, 30);
   out.forEach(s => UI.fxTried[s] = now); return out;
 }
 const trNeedsLive = () => all('treasury').some(x => trSym(x)) || (tCfg().portfolio !== false && all('holdings').length > 0) || curNeeded().length > 0;
+/* fetch prices when the net worth needs them, or once per session for a display-only rate */
+function trWantsLive() { return trNeedsLive() || fxList().some(k => !(UI.quotes[fxSym(k)] && UI.quotes[fxSym(k)].price > 0)); }
 const accCounted = (a, c = tCfg()) => c.acc && Object.prototype.hasOwnProperty.call(c.acc, a.id) ? !!c.acc[a.id] : ['Personal', 'Crypto', 'Other'].includes(a.type);
 function treasury() {
-  const c = tCfg(), base = normCur(c.base)[0], lines = [];
+  const c = tCfg(), base = normCur(c.base)[0], lines = [], byCur = {};
+  /* byCur[code] = { o: net amount in that currency, a: assets and d: debts converted to the main currency } */
+  const tally = (cur, amt, v, debt) => { if (v == null || amt == null) return; const e = byCur[cur] || (byCur[cur] = { o: 0, a: 0, d: 0 }); e.o += debt ? -amt : amt; if (debt) e.d += v; else e.a += v; };
   all('treasury').forEach(x => {
     const debt = x.kind === 'debt', s = trSym(x), qty = num(x.qty), q = s && qty != null ? UI.quotes[s] : null;
     let v = null, cur = x.cur || base, live = false;
     if (q && q.price != null) { v = qty * q.price; cur = q.cur || 'USD'; live = true; }
     else if (num(x.value) != null) v = num(x.value);
-    lines.push({ id: x.id, kind: debt ? 'debt' : 'asset', cat: x.cat || (debt ? 'Other debt' : 'Other'), name: x.name || '—', v: v == null ? null : conv(v, cur, base), orig: v, cur: normCur(cur)[0], live, x });
+    const [mc, dv] = normCur(cur), orig = v == null ? null : v / dv, vb = orig == null ? null : conv(orig, mc, base);
+    lines.push({ id: x.id, kind: debt ? 'debt' : 'asset', cat: x.cat || (debt ? 'Other debt' : 'Other'), name: x.name || '—', v: vb, orig, cur: mc, live, x });
+    tally(mc, orig, vb, debt);
   });
   let port = null;
   if (c.portfolio !== false && all('holdings').length) {
     let tot = 0; const h = all('holdings');
-    h.forEach(x => { const q = liveQ(x), p = q ? q.price : (num(x.price) ?? num(x.cost)); if (p == null) return; const b = conv((num(x.qty) || 0) * p, q && q.cur ? q.cur : 'USD', base); if (b != null) tot += b; });
+    h.forEach(x => { const q = liveQ(x), p = q ? q.price : (num(x.price) ?? num(x.cost)); if (p == null) return; const [mc, dv] = normCur(q && q.cur ? q.cur : 'USD'), o = (num(x.qty) || 0) * p / dv, b = conv(o, mc, base); if (b != null) { tot += b; tally(mc, o, b, false); } });
     port = { kind: 'asset', cat: 'Portfolio', name: 'Portfolio', n: h.length, v: tot, auto: 'portfolio' }; lines.push(port);
   }
   const accs = all('accounts').sort((a, b) => (a.name || '').localeCompare(b.name || '')).map(a => { const bal = (num(a.start) || 0) + computeStats(tradesFiltered(a.id)).net; return { a, bal, v: conv(bal, 'USD', base), on: accCounted(a, c) }; });
-  accs.filter(x => x.on && x.v != null).forEach(x => lines.push({ kind: 'asset', cat: 'Trading accounts', name: x.a.name, v: x.v, auto: 'account' }));
+  accs.filter(x => x.on && x.v != null).forEach(x => { lines.push({ kind: 'asset', cat: 'Trading accounts', name: x.a.name, v: x.v, auto: 'account' }); tally('USD', x.bal, x.v, false); });
   const counted = lines.filter(l => l.v != null);
   const assets = sum(counted.filter(l => l.kind === 'asset').map(l => l.v)), debts = sum(counted.filter(l => l.kind === 'debt').map(l => l.v));
-  return { base, c, lines, accs, port, assets, debts, net: assets - debts, has: counted.length > 0 || all('treasury').length > 0 };
+  return { base, c, lines, accs, port, assets, debts, net: assets - debts, has: counted.length > 0 || all('treasury').length > 0, byCur };
 }
 /* daily history: one snapshot per day in S.nw (id = date) */
 const nwConv = s => s ? conv(s.v, s.base || 'USD', normCur(tCfg().base)[0]) : null;
 function nwPrevSnap(before = today()) { const ks = Object.keys(S.nw).filter(k => k < before).sort(); const k = ks[ks.length - 1]; return k ? { d: k, v: nwConv(S.nw[k]) } : null; }
 function nwAt(date) { const ks = Object.keys(S.nw).filter(k => k <= date).sort(); const k = ks[ks.length - 1]; return k ? nwConv(S.nw[k]) : null; }
-const trReady = t => !!SYNC.fresh && t.has && (!trNeedsLive() || UI.quotesAt > 0);
+/* ready to record the day once every Treasury price has been through a finished fetch (a missing one was simply not found) */
+const trReady = t => !!SYNC.fresh && t.has && (!trNeedsLive() || (UI.quotesAt > 0 && treasurySyms().every(k => UI.quotes[k] || (UI.qTried[k] && UI.qTried[k] <= UI.quotesAt))));
 let nwPutAt = 0;
 function treasuryTick(t) {
-  if (trNeedsLive()) refreshQuotes();
+  if (trWantsLive()) refreshQuotes();
   if (!trReady(t)) return;
   const d = today(), cur = S.nw[d], v = Math.round(t.net * 100) / 100;
   const same = cur && cur.base === t.base && Math.abs(cur.v - v) <= Math.max(1, Math.abs(v) * 5e-4);
@@ -2479,12 +2514,30 @@ function nwChart(range) {
 }
 const nwChange = t => { const p = nwPrevSnap(); if (!p || p.v == null) return null; return { d: p.d, abs: t.net - p.v, rel: p.v ? (t.net - p.v) / Math.abs(p.v) : null }; };
 const chgTxt = ch => ch ? `<span class="${cls(ch.abs)}">${ch.abs >= 0 ? '▲' : '▼'} ${tm(Math.abs(ch.abs))}${ch.rel != null ? ` (${(Math.abs(ch.rel) * 100).toFixed(2)}%)` : ''}</span> <span class="mute">${ch.d === addDays(today(), -1) ? 'since yesterday' : 'since ' + fmtDate(ch.d, { day: 'numeric', month: 'short' })}</span>` : '';
+const SWAP_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h15M15.5 5L19 8.5 15.5 12M20 15.5H5M8.5 12L5 15.5 8.5 19"/></svg>';
+const CUR_TONES = ['#ecd9a6', '#c9a45c', '#8c96a8', '#b0743f', '#7fae8a', '#5aa6e0', '#c77dff', '#c9675f'];
+/* the target is kept in the currency it was set in, and converted for the progress bar */
+const tgCurOf = c => normCur(c.targetCur || c.base)[0];
+const tgOf = (c, base) => { const v = num(c.target); return v == null ? null : conv(v, tgCurOf(c), base); };
+function curCard(t) {
+  const base = t.base, alt = altCur(t.c), rows = Object.entries(t.byCur).filter(([k, e]) => e.a || e.d).sort((a, b) => b[1].a - a[1].a);
+  if (!(rows.length > 1 || (rows.length === 1 && rows[0][0] !== base))) return '';
+  const rate = k => { const r = conv(1, base, k); return r == null ? '' : `1 ${base} = ${r.toFixed(r < 10 ? 4 : 2)} ${k}`; };
+  const rates = [...new Set(rows.map(r => r[0]).concat(alt ? [alt] : []))].filter(k => k !== base).map(rate).filter(Boolean);
+  const A = t.assets > 0 ? t.assets : 0, tone = i => CUR_TONES[i % CUR_TONES.length];
+  return `<div class="card"><h2>Currencies</h2>
+   ${A ? `<div class="cursplit">${rows.map(([k, e], i) => `<i style="width:${Math.max(0, e.a) / A * 100}%;background:${tone(i)}"></i>`).join('')}</div>` : ''}
+   ${rows.map(([k, e], i) => `<div class="curline"><span class="cc"><span class="dot" style="background:${tone(i)}"></span>${esc(k)}</span><span class="ca">${UI.discreet ? '••••••' : fmtCur(e.o, k, { round: true })}${k !== base && !UI.discreet ? `<span class="tiny mute">≈ ${fmtCur(e.a - e.d, base, { round: true })}</span>` : ''}</span><span class="small mute">${A ? pct(Math.max(0, e.a) / A, 0) : ''}</span></div>`).join('')}
+   <div class="tiny mute" style="margin-top:8px">What you hold in each currency, after debts. The bar and percentages show where your assets are.${rates.length ? ' Live rate' + (rates.length > 1 ? 's' : '') + ': ' + rates.join(' · ') + '.' : ''}</div></div>`;
+}
 VIEWS.treasury = () => {
   const t = treasury(), c = t.c, base = t.base; treasuryTick(t);
-  const ch = nwChange(t), tg = num(c.target), st = mintState(), nCoins = Object.keys(st.coins).length, next = MINT.find(v => !st.coins[v] && v > t.net);
+  const ch = nwChange(t), tgRaw = num(c.target), tgCur = tgCurOf(c), tg = tgOf(c, base), st = mintState(), nCoins = Object.keys(st.coins).length, next = MINT.find(v => !st.coins[v] && v > t.net);
+  const alt = altCur(c), altTxt = tm2(t.net);
   const own = t.lines.filter(l => l.id), assets = own.filter(l => l.kind === 'asset'), debts = own.filter(l => l.kind === 'debt');
+  /* each item shows the amount in its own currency; other currencies also show ≈ the main one */
   const row = l => `<div class="tr-row" data-act="editTr" data-id="${l.id}"><div class="nm"><div>${esc(l.name)}</div><div class="tiny mute">${l.live ? `<span class="dot on"></span> Live · ${esc(l.x.qty)} × ${esc(trSym(l.x))}` : l.x.updated ? 'Valued ' + fmtDate(l.x.updated, { day: 'numeric', month: 'short', year: 'numeric' }) : ''}${l.x.note ? ' · ' + esc(l.x.note) : ''}</div></div>
-    <div class="vv ${l.kind === 'debt' ? 'neg' : ''}">${l.v == null ? (l.orig != null ? (UI.discreet ? '••••••' : fmtCur(l.orig, l.cur)) + '<div class="tiny mute">converting…</div>' : '<span class="tiny mute">No price yet</span>') : (l.kind === 'debt' ? '−' : '') + tm(l.v)}${l.v != null && l.cur !== base && !UI.discreet ? `<div class="tiny mute">${fmtCur(l.orig, l.cur)}</div>` : ''}</div></div>`;
+    <div class="vv ${l.kind === 'debt' ? 'neg' : ''}">${l.orig == null ? '<span class="tiny mute">No price yet</span>' : (l.kind === 'debt' ? '−' : '') + (UI.discreet ? '••••••' : fmtCur(l.orig, l.cur))}${l.orig != null && l.cur !== base && !UI.discreet ? `<div class="tiny mute">${l.v == null ? 'converting…' : '≈ ' + fmtCur(l.v, base)}</div>` : ''}</div></div>`;
   const grouped = (ls, cats) => cats.filter(k => ls.some(l => l.cat === k)).concat([...new Set(ls.map(l => l.cat))].filter(k => !cats.includes(k)))
     .map(k => `<div class="ogh"><span>${esc(k.toUpperCase())}</span><span class="mute">${tm(sum(ls.filter(l => l.cat === k).map(l => l.v || 0)))}</span></div><div class="list">${ls.filter(l => l.cat === k).sort((a, b) => (b.v || 0) - (a.v || 0)).map(row).join('')}</div>`).join('');
   const alloc = {}; t.lines.filter(l => l.kind === 'asset' && l.v > 0).forEach(l => alloc[l.cat] = (alloc[l.cat] || 0) + l.v);
@@ -2492,15 +2545,17 @@ VIEWS.treasury = () => {
   const T = tribTotals();
   return `<div class="pagehead"><div><div class="eyebrow">Wealth</div><h1>The Treasury</h1></div><div class="row">${eyeBtn()}<button class="btn pri sm" data-act="editTr" data-k="asset">${ICON.plus} Asset</button></div></div>
   <div class="card gold treahero"><div class="eyebrow">Net worth</div><div class="nwbig">${tm(t.net)}</div>
+   ${altTxt ? `<div><button class="nwalt" data-act="trSwap" aria-label="Show ${alt} first">≈ ${altTxt}${SWAP_SVG}</button></div>` : ''}
    <div class="small" style="margin-top:6px">${ch ? chgTxt(ch) : '<span class="mute">Today\'s change shows from tomorrow</span>'}</div>
    <div class="row small" style="justify-content:center;gap:22px;margin-top:14px"><span class="mute">Assets <b class="goldt">${tm(t.assets)}</b></span><span class="mute">Debts <b style="color:var(--text)">${tm(t.debts)}</b></span></div>
-   ${tg ? `<div class="bar" style="margin-top:16px"><i style="width:${Math.max(1, Math.min(100, t.net / tg * 100))}%"></i></div><div class="tiny mute" style="margin-top:6px">${Math.max(0, Math.round(t.net / tg * 100))}% of your ${tm(tg, { round: true })} target${t.net < tg ? ' · ' + tm(tg - t.net, { round: true }) + ' to go' : ' · reached 👑'}</div>` : '<button class="btn sm ghost" data-act="trFocus" style="margin-top:12px">Set a target</button>'}
+   ${tgRaw != null ? (tg ? `<div class="bar" style="margin-top:16px"><i style="width:${Math.max(1, Math.min(100, t.net / tg * 100))}%"></i></div><div class="tiny mute" style="margin-top:6px">${Math.max(0, Math.round(t.net / tg * 100))}% of your ${UI.discreet ? '••••••' : fmtCur(tgRaw, tgCur, { round: true })} target${t.net < tg ? ' · ' + tm(tg - t.net, { round: true }) + ' to go' : ' · reached 👑'}</div>` : '') : '<button class="btn sm ghost" data-act="trFocus" style="margin-top:12px">Set a target</button>'}
    <div class="tiny" style="margin-top:12px;cursor:pointer" data-go="trophies"><span class="goldt">The Mint</span> <span class="mute">· ${nCoins} coin${nCoins === 1 ? '' : 's'}${next ? ' · next ' + mintLabel(next) + (UI.discreet ? '' : ' (' + Math.max(0, Math.floor(t.net / next * 100)) + '%)') : ''}</span></div></div>
   <div class="card"><div class="row"><h2 style="margin:0">History</h2><span class="sp"></span><div class="seg">${['1M', '3M', '1Y', 'All'].map(k => `<button class="${UI.trRange === k ? 'on' : ''}" data-act="trRange" data-k="${k}">${k}</button>`).join('')}</div></div><div style="margin-top:12px">${nwChart(UI.trRange)}</div></div>
   ${al.length ? `<div class="card"><h2>Allocation</h2><div style="display:flex;height:8px;overflow:hidden">${al.map(([k, v], i) => `<div style="width:${v / t.assets * 100}%;background:${TR_COLORS[i % TR_COLORS.length]}"></div>`).join('')}</div>
    <div class="row wrap small" style="margin-top:10px;gap:12px">${al.map(([k, v], i) => `<span><span class="dot" style="background:${TR_COLORS[i % TR_COLORS.length]}"></span> ${esc(k)} ${pct(v / t.assets, 0)}</span>`).join('')}</div></div>` : ''}
+  ${curCard(t)}
   <div class="card" style="padding:8px 18px 12px"><div class="row" style="padding:10px 0 4px"><h2 style="margin:0">Assets</h2><span class="sp"></span><button class="btn sm" data-act="editTr" data-k="asset">${ICON.plus} Asset</button></div>
-   ${assets.length ? grouped(assets, ASSET_CATS) : '<div class="empty small">Add what you own: bank accounts, property, crypto, watches, a business… For crypto, stocks or gold, add a ticker and the value updates itself.</div>'}</div>
+   ${assets.length ? grouped(assets, ASSET_CATS) : `<div class="empty small">Add what you own: bank accounts, property, crypto, watches, a business… Each one can be in ${curPair().join(', ')} or any other currency. For crypto, stocks or gold, add a ticker and the value updates itself.</div>`}</div>
   <div class="card" style="padding:8px 18px 12px"><div class="row" style="padding:10px 0 4px"><h2 style="margin:0">Debts</h2><span class="sp"></span><button class="btn sm" data-act="editTr" data-k="debt">${ICON.plus} Debt</button></div>
    ${debts.length ? grouped(debts, DEBT_CATS) : '<div class="empty small">No debts recorded.</div>'}</div>
   <div class="card"><h2>From the Trading Desk</h2><div class="list">
@@ -2510,36 +2565,68 @@ VIEWS.treasury = () => {
    ${t.accs.some(x => ['Prop firm', 'Demo'].includes(x.a.type)) ? '<div class="tiny mute" style="margin-top:8px">Prop firm and demo balances aren\'t your own money, so they\'re not counted unless you switch them on. Your payouts are: log them as Tribute.</div>' : ''}</div>
   <div class="card" data-act="trOpen" data-k="tribute" style="cursor:pointer"><div class="row"><h2 style="margin:0">Tribute</h2><span class="sp"></span><span class="small mute">Open →</span></div>
    ${T.n ? `<div class="grid g2 keep" style="gap:10px;margin-top:10px"><div class="stat"><div class="k">This year</div><div class="v">${UI.discreet ? '••••' : money(T.year)}</div></div><div class="stat"><div class="k">Lifetime</div><div class="v">${UI.discreet ? '••••' : money(T.life)}</div></div></div>` : '<div class="small mute" style="margin-top:8px">Log every payout and profit withdrawal. It\'s the money trading has actually paid you.</div>'}</div>
-  <div class="card"><h2>Treasury settings</h2><div class="grid g2 keep" style="gap:10px"><div><label class="f">Base currency</label><select data-chg="trBase">${curOpts(base)}</select></div>
-   <div><label class="f">Target net worth</label><input type="number" inputmode="decimal" id="tr-target" data-chg="trTarget" value="${esc(c.target || '')}" placeholder="e.g. 1000000"></div></div>
+  <div class="card"><h2>Treasury settings</h2><div class="grid g2 keep" style="gap:10px"><div><label class="f">Main currency</label><select data-chg="trBase">${curOpts(base)}</select></div>
+   <div><label class="f">Also show in</label><select data-chg="trAlt"><option value="none" ${alt ? '' : 'selected'}>None</option>${CURS.filter(k => k !== base).map(k => `<option ${k === alt ? 'selected' : ''}>${k}</option>`).join('')}</select></div>
+   <div><label class="f">Target net worth</label><input type="number" inputmode="decimal" id="tr-target" data-chg="trTarget" value="${esc(c.target || '')}" placeholder="e.g. 1000000"></div>
+   <div><label class="f">Target currency</label><select data-chg="trTgCur">${curOpts(tgCur)}</select></div></div>
    <div class="toggle"><span>Show on the Today screen</span><button class="sw ${c.home !== false ? 'on' : ''}" data-act="trFlag" data-k="home"></button></div>
-   <div class="tiny mute">Other currencies are converted at live exchange rates. Tap the eye to hide every amount.</div></div>`;
+   <div class="tiny mute">Each asset keeps its own currency and is converted at live exchange rates. Tap the ≈ amount under your net worth to swap your two currencies. Tap the eye to hide every amount.</div></div>`;
 };
 function treasuryCard() {
   const c = tCfg(); if (c.home === false) return '';
   const t = treasury();
   if (!t.has) return `<button class="card treacta" data-go="treasury"><span class="seal" style="width:44px;height:44px;font-size:19px;margin:0;flex-shrink:0">B</span><span style="flex:1;text-align:left"><span class="eyebrow">The Treasury</span><span class="small mute" style="display:block;margin-top:3px">Add what you own. Your net worth appears here every morning.</span></span><span class="goldt">→</span></button>`;
   treasuryTick(t);
-  const ch = nwChange(t), tg = num(c.target);
+  const ch = nwChange(t), tg = tgOf(c, t.base), altTxt = tm2(t.net);
   return `<div class="card treacard" data-go="treasury"><div class="row"><span style="width:34px"></span><span class="sp"></span><div class="eyebrow">The Treasury</div><span class="sp"></span>${eyeBtn()}</div>
-   <div class="tval">${tm(t.net)}</div><div class="small" style="margin-top:4px">${ch ? chgTxt(ch) : '<span class="mute">Net worth</span>'}</div>
+   <div class="tval">${tm(t.net)}</div>${altTxt ? `<div class="talt">≈ ${altTxt}</div>` : ''}<div class="small" style="margin-top:4px">${ch ? chgTxt(ch) : '<span class="mute">Net worth</span>'}</div>
    ${tg ? `<div class="bar" style="margin:14px auto 0;max-width:260px"><i style="width:${Math.max(1, Math.min(100, t.net / tg * 100))}%"></i></div><div class="tiny mute" style="margin-top:6px">${Math.max(0, Math.round(t.net / tg * 100))}% of target</div>` : ''}</div>`;
 }
 ACT.discreet = () => { UI.discreet = !UI.discreet; try { localStorage.setItem('em-discreet', UI.discreet ? '1' : '0'); } catch (e) { } render(); };
 ACT.trRange = d => { UI.trRange = d.k; render(); };
-ACT.trBase = (d, el) => { el.blur(); put('misc', 'treasury', { ...tCfg(), base: el.value }); UI.quotesAt = 0; refreshQuotes(true); };
-ACT.trTarget = (d, el) => { const v = el.value.trim(); if (v === String(tCfg().target || '')) return; put('misc', 'treasury', { ...tCfg(), target: v }); toast('Target saved'); };
+/* choosing your second currency as the main one swaps the pair */
+ACT.trBase = (d, el) => { el.blur(); const c = tCfg(), ob = normCur(c.base)[0], nb = el.value; put('misc', 'treasury', { ...c, base: nb, alt: altCur(c) === nb ? ob : (c.alt || '') }); UI.quotesAt = 0; refreshQuotes(true); };
+ACT.trAlt = (d, el) => { el.blur(); put('misc', 'treasury', { ...tCfg(), alt: el.value }); UI.quotesAt = 0; refreshQuotes(true); };
+ACT.trSwap = () => { const c = tCfg(), b = normCur(c.base)[0], a = altCur(c); if (!a || conv(1, b, a) == null) return; put('misc', 'treasury', { ...c, base: a, alt: b }); toast('Net worth in ' + a + ' first'); };
+ACT.trTarget = (d, el) => { const v = el.value.trim(), c = tCfg(); if (v === String(c.target || '')) return; put('misc', 'treasury', { ...c, target: v, targetCur: tgCurOf(c) }); toast('Target saved'); };
+ACT.trTgCur = (d, el) => { el.blur(); put('misc', 'treasury', { ...tCfg(), targetCur: el.value }); UI.quotesAt = 0; refreshQuotes(true); };
 ACT.trFocus = () => { const el = $('#tr-target'); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => el.focus(), 350); } };
 ACT.trFlag = d => { const c = tCfg(); put('misc', 'treasury', { ...c, [d.k]: c[d.k] === false }); };
 ACT.tAccT = d => { const c = tCfg(), a = S.accounts[d.id]; if (!a) return; put('misc', 'treasury', { ...c, acc: { ...(c.acc || {}), [d.id]: !accCounted(a, c) } }); };
+/* amount + currency field: one tap for your two currencies, "Other" opens the full list, with a live ≈ preview */
+function curField(name, val, cur) {
+  cur = normCur(cur || tCfg().base)[0]; const p = curPair(), other = !p.includes(cur);
+  return `<div class="curwrap"><div class="curpick"><input type="number" step="any" inputmode="decimal" name="${name}" value="${esc(val || '')}" data-amt><div class="seg">${p.map(k => `<button type="button" class="${k === cur ? 'on' : ''}" data-act="curPick" data-k="${k}">${k}</button>`).join('')}<button type="button" class="${other ? 'on' : ''}" data-act="curPick" data-k="" data-o>${other ? esc(cur) : 'Other'}</button></div></div>
+   <select name="cur" class="curother" data-chg="curOther" style="margin-top:8px;${other ? '' : 'display:none'}">${curOpts(cur)}</select><div class="tiny mute curprev" style="margin-top:6px;min-height:14px"></div></div>`;
+}
+function curPrev(w) {
+  const out = w && w.querySelector('.curprev'); if (!out) return;
+  const v = num(w.querySelector('[data-amt]').value), cur = w.querySelector('select.curother').value, b = normCur(tCfg().base)[0], to = cur !== b ? b : altCur();
+  const x = v == null || !to ? null : conv(v, cur, to);
+  out.textContent = x == null ? '' : '≈ ' + fmtCur(x, to) + ' at today’s rate';
+}
+function curMount(m) { const w = m.querySelector('.curwrap'); if (!w) return; w.querySelector('[data-amt]').addEventListener('input', () => curPrev(w)); curPrev(w); }
+ACT.curPick = (d, el) => {
+  const w = el.closest('.curwrap'); if (!w) return; const sel = w.querySelector('select.curother');
+  w.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b === el));
+  if (d.k) { sel.value = d.k; sel.style.display = 'none'; w.querySelector('[data-o]').textContent = 'Other'; }
+  else { sel.style.display = ''; try { sel.focus(); } catch (e) { } }
+  curPrev(w);
+};
+ACT.curOther = (d, el) => {
+  const w = el.closest('.curwrap'); if (!w) return; const k = el.value, p = curPair(), inPair = p.includes(k);
+  w.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', inPair ? b.dataset.k === k : b.hasAttribute('data-o')));
+  w.querySelector('[data-o]').textContent = inPair ? 'Other' : k; if (inPair) el.style.display = 'none';
+  curPrev(w);
+};
 ACT.trOpen = d => { UI.tTab = d.k; go('trading'); };
 ACT.editTr = d => {
-  const debt = d.k === 'debt', x = d.id ? S.treasury[d.id] : { kind: debt ? 'debt' : 'asset', cat: debt ? 'Loan' : 'Cash & bank', cur: normCur(tCfg().base)[0] };
+  const debt = d.k === 'debt', x = d.id ? S.treasury[d.id] : { kind: debt ? 'debt' : 'asset', cat: debt ? 'Loan' : 'Cash & bank', cur: CURS.includes(lsGet('em-lastcur')) ? lsGet('em-lastcur') : normCur(tCfg().base)[0] };
   if (!x) return;
   const cats = sel => `<optgroup label="Assets">${ASSET_CATS.map(k => `<option ${k === sel ? 'selected' : ''}>${k}</option>`).join('')}</optgroup><optgroup label="Debts">${DEBT_CATS.map(k => `<option ${k === sel ? 'selected' : ''}>${k}</option>`).join('')}</optgroup>`;
   openModal(mh(d.id ? esc(x.name || 'Edit') : debt ? 'Add a debt' : 'Add an asset') + `<label class="f">Name</label><input type="text" name="name" value="${esc(x.name || '')}" placeholder="${debt ? 'Mortgage, car loan…' : 'Bank account, apartment, Rolex, Bitcoin…'}">
    <label class="f">Category</label><select name="cat">${cats(x.cat)}</select>
-   <div class="grid g2 keep" style="gap:10px"><div><label class="f">${debt || x.kind === 'debt' ? 'Amount owed' : 'Value'}</label><input type="number" step="any" inputmode="decimal" name="value" value="${esc(x.value || '')}"></div><div><label class="f">Currency</label><select name="cur">${curOpts(x.cur || normCur(tCfg().base)[0])}</select></div></div>
+   <label class="f">${debt || x.kind === 'debt' ? 'Amount owed' : 'Value'}</label>${curField('value', x.value, x.cur || normCur(tCfg().base)[0])}
    <div class="card" style="margin:14px 0 0;padding:12px 14px"><div class="small"><b>Live value</b> <span class="mute">(optional)</span></div><div class="tiny mute" style="margin-top:2px">For crypto, stocks or gold: add the ticker and how many you hold. The value then updates itself, and the value above is only a fallback.</div>
     <div class="grid g2 keep" style="gap:10px"><div><label class="f">Ticker</label><input type="text" name="sym" value="${esc(x.sym || '')}" placeholder="BTC-USD, AAPL, GC=F" autocapitalize="characters"></div><div><label class="f">Quantity</label><input type="number" step="any" inputmode="decimal" name="qty" value="${esc(x.qty || '')}"></div></div></div>
    <label class="f">Note</label><input type="text" name="note" value="${esc(x.note || '')}" placeholder="Where it's held, account number ending…">
@@ -2549,8 +2636,9 @@ ACT.editTr = d => {
       if (!name) { toast('Give it a name'); return; }
       if (num(value) == null && !(sym && num(qty) != null)) { toast('Enter a value, or a ticker and quantity'); return; }
       put('treasury', x.id || uid(), { ...x, name, cat, kind: DEBT_CATS.includes(cat) ? 'debt' : 'asset', value, cur: fv(m, 'cur'), sym, qty, note: fv(m, 'note'), updated: value !== (x.value || '') || !x.updated ? today() : x.updated });
-      closeModal(); if (sym || !perUSD(normCur(fv(m, 'cur'))[0])) { UI.quotesAt = 0; refreshQuotes(true); }
+      lsSet('em-lastcur', fv(m, 'cur')); closeModal(); if (sym || !perUSD(normCur(fv(m, 'cur'))[0])) { UI.quotesAt = 0; refreshQuotes(true); }
     };
+    curMount(m);
     const dl = m.querySelector('#tr-del'); if (dl) dl.onclick = () => confirmBox('Remove “' + (x.name || '') + '” from the Treasury?', () => del('treasury', x.id), 'Remove');
   });
 };
@@ -2576,10 +2664,10 @@ function tTribute() {
   : '<div class="card empty">No tribute logged yet. Add each payout and profit withdrawal, and watch the total grow.</div>'}`;
 }
 ACT.editPay = d => {
-  const p = d.id ? S.payouts[d.id] : { date: today(), cur: 'USD' };
+  const p = d.id ? S.payouts[d.id] : { date: today(), cur: CURS.includes(lsGet('em-lastcur-t')) ? lsGet('em-lastcur-t') : 'USD' };
   if (!p) return;
   const accs = all('accounts').sort((a, b) => (a.name || '').localeCompare(b.name || '')), cash = all('treasury').filter(x => x.kind !== 'debt' && !trSym(x));
-  openModal(mh(d.id ? 'Tribute' : 'Log tribute') + `<div class="grid g2 keep" style="gap:10px"><div><label class="f">Amount</label><input type="number" step="any" inputmode="decimal" name="amount" value="${esc(p.amount || '')}"></div><div><label class="f">Currency</label><select name="cur">${curOpts(p.cur || 'USD')}</select></div>
+  openModal(mh(d.id ? 'Tribute' : 'Log tribute') + `<label class="f">Amount</label>${curField('amount', p.amount, p.cur || 'USD')}<div class="grid g2 keep" style="gap:10px">
    <div><label class="f">Date</label><input type="date" name="date" value="${esc(p.date || today())}"></div><div><label class="f">Account</label><select name="acc"><option value="">—</option>${accs.map(a => `<option value="${a.id}" ${p.acc === a.id ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select></div></div>
    <label class="f">Source</label><input type="text" name="src" value="${esc(p.src || '')}" placeholder="e.g. Topstep payout #3">
    ${!d.id && cash.length ? `<label class="f">Deposit into the Treasury</label><select name="dep"><option value="">Don't add it</option>${cash.map(x => `<option value="${x.id}">${esc(x.name)} · ${esc(x.cur || normCur(tCfg().base)[0])}</option>`).join('')}</select><div class="tiny mute" style="margin-top:4px">Adds the amount to that asset's value.</div>` : ''}
@@ -2595,9 +2683,10 @@ ACT.editPay = d => {
         if (add == null) { toast('No exchange rate yet. Try again in a moment.'); return; }
         put('treasury', dep, { ...x, value: String(Math.round(((num(x.value) || 0) + add) * 100) / 100), updated: today() }); rec.dep = dep;
       }
-      put('payouts', p.id || uid(), rec); closeModal(); toast(d.id ? 'Saved' : 'Tribute received 👑');
+      put('payouts', p.id || uid(), rec); lsSet('em-lastcur-t', rec.cur); closeModal(); toast(d.id ? 'Saved' : 'Tribute received 👑');
       if (!perUSD(normCur(rec.cur)[0])) { UI.quotesAt = 0; refreshQuotes(true); }
     };
+    curMount(m);
     const dl = m.querySelector('#p-del'); if (dl) dl.onclick = () => confirmBox('Delete this tribute? Anything it added to your Treasury stays there.', () => del('payouts', p.id));
   });
 };
