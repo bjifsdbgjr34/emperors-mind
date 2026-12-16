@@ -180,7 +180,7 @@ label.f{display:block;font-size:12px;color:var(--mute);margin:10px 0 5px}
 .scrollx{overflow-x:auto}
 
 /* calendar */
-.cal{display:grid;grid-template-columns:repeat(7,1fr) 1.1fr;gap:5px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) minmax(0,1.1fr);gap:5px}
 .cal .h{font-size:10.5px;color:var(--mute);text-align:center;letter-spacing:.1em;padding-bottom:3px}
 .cal .c{min-height:70px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);padding:5px 6px;font-size:11px;cursor:pointer;position:relative;display:flex;flex-direction:column}
 .cal .c.out{opacity:.25;cursor:default}
@@ -599,6 +599,37 @@ input[type=checkbox]{accent-color:var(--gold);width:20px;height:20px}
 .memdots{display:flex;gap:4px;flex-shrink:0}
 .memdots i{width:7px;height:7px;border-radius:50%;border:1px solid var(--gold3);display:block}
 .memdots i.on{background:var(--gold2);border-color:var(--gold2)}
+/* trade import */
+.pagehead>.row{max-width:100%}
+.imfile{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+details.imhow{border-bottom:1px solid var(--line)}
+details.imhow summary{cursor:pointer;padding:12px 0;font-size:14px;list-style:none;display:flex;align-items:center;gap:10px}
+details.imhow summary::-webkit-details-marker{display:none}
+details.imhow summary::after{content:'';width:7px;height:7px;margin:0 4px 3px auto;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);transform:rotate(45deg);flex-shrink:0}
+details.imhow[open] summary::after{transform:rotate(225deg);margin-bottom:-3px}
+.imfees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.imfees.one{grid-template-columns:1fr}
+.imfees.one span{flex:1}
+.imfees.one input{width:110px;flex:none}
+.imfees>div{display:flex;align-items:center;gap:10px}
+.imfees span{min-width:38px}
+.imsum{display:grid;grid-template-columns:.8fr 1.4fr 1fr;border:1px solid var(--line2);margin:14px 0 10px;text-align:center}
+.imsum>div{padding:11px 4px 9px;min-width:0}
+.imsum>div+div{border-left:1px solid var(--line)}
+.imsum b{display:block;font-family:var(--serif2);font-size:24px;font-weight:500;line-height:1.15;font-variant-numeric:lining-nums}
+.imsum span{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:2px}
+.imday{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:18px 0 4px}
+.imrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.imrow .chk{width:22px;height:22px;margin:0}
+.imrow .chk svg{width:12px;height:12px}
+.imrow .nm{flex:1;min-width:0}
+.imrow .vv{font-family:var(--serif2);font-size:19px;white-space:nowrap;font-variant-numeric:lining-nums}
+.imrow.off .nm,.imrow.off .vv{opacity:.5}
+.imfoot{position:sticky;bottom:calc(-22px - env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:flex-end;margin:16px -18px calc(-22px - env(safe-area-inset-bottom));padding:12px 18px calc(16px + env(safe-area-inset-bottom));background:#0c0b09;border-top:1px solid var(--line);z-index:3}
+.imfoot .btn.pri:disabled{opacity:.4;box-shadow:none;cursor:default}
+@media(max-width:640px){.trtbl th,.trtbl td{padding-left:3px;padding-right:3px}.trtbl th{letter-spacing:.06em}}
+.cal i{font-style:normal}.cal i.sm{display:none}
+@media(max-width:640px){.cal i.lg{display:none}.cal i.sm{display:inline}.cal .h{letter-spacing:.02em}.cal .wk{padding:3px 4px;font-size:9.5px;min-width:0}.cal .wk b{font-size:10.5px}.cal .c .p{font-size:10px;letter-spacing:0}}
 </style></head>
 <body><div class="app"><aside class="side" id="side"></aside><main id="main"></main></div><nav class="nav" id="nav"></nav>
 <script src="supabase.js"></script>
@@ -1175,7 +1206,7 @@ const tSettings = () => misc('trading');
 const accName = id => (S.accounts[id] && S.accounts[id].name) || 'No account';
 function accSelect() {
   const accs = all('accounts').sort((a, b) => (a.name || '').localeCompare(b.name || ''));
-  return `<select data-chg="setAcc" style="width:auto;min-width:150px;padding:7px 10px;font-size:14px"><option value="all">All accounts</option>${accs.map(a => `<option value="${a.id}" ${UI.tAcc === a.id ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select>`;
+  return `<select data-chg="setAcc" style="width:auto;min-width:0;flex:1 1 130px;max-width:260px;text-overflow:ellipsis;padding:7px 10px;font-size:14px"><option value="all">All accounts</option>${accs.map(a => `<option value="${a.id}" ${UI.tAcc === a.id ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select>`;
 }
 ACT.setAcc = (d, el) => { UI.tAcc = el.value; el.blur(); render(); };
 VIEWS.trading = () => {
@@ -1216,7 +1247,7 @@ function breakdown(tr, by) {
 }
 function tDash() {
   const tr = tradesFiltered(UI.tAcc), s = computeStats(tr);
-  if (!tr.length) return `<div class="card empty">No trades yet.<br><br><button class="btn pri" data-act="newTrade">Log your first trade</button>${!all('accounts').length ? '<br><br><span class="small">Tip: add your accounts first in the <b>Accounts</b> tab (prop firm, personal, demo…).</span>' : ''}</div>`;
+  if (!tr.length) return `<div class="card empty">No trades yet.<br><br><button class="btn pri" data-act="newTrade">Log your first trade</button> <button class="btn" data-act="imOpen">Import CSV</button>${!all('accounts').length ? '<br><br><span class="small">Tip: add your accounts first in the <b>Accounts</b> tab (prop firm, personal, demo…).</span>' : ''}</div>`;
   const ruleScore = rulesAdherence(30);
   return redFoldersToday() + `<div class="grid g4 keep">
     ${statCard('Net P&L', money(s.net, true), s.n + ' trades · ' + s.days + ' days', cls(s.net))}
@@ -1240,8 +1271,8 @@ ACT.breakBy = d => { UI.breakBy = d.k; render(); };
 UI.tLimit = 50;
 function tTrades() {
   const tr = tradesFiltered(UI.tAcc).reverse();
-  if (!tr.length) return `<div class="card empty">No trades logged yet.<br><br><button class="btn pri" data-act="newTrade">Log a trade</button></div>`;
-  return `<div class="card" style="padding:6px 10px"><div class="scrollx"><table class="tbl"><tr><th>Date</th><th>Symbol</th><th>Side</th><th>Setup</th><th class="r">Hold</th><th class="r">R</th><th class="r">P&L</th></tr>
+  if (!tr.length) return `<div class="card empty">No trades logged yet.<br><br><button class="btn pri" data-act="newTrade">Log a trade</button> <button class="btn" data-act="imOpen">Import CSV</button></div>`;
+  return `<div class="row" style="margin-bottom:12px"><span class="mute small">${imPl(tr.length, 'trade')}</span><span class="sp"></span><button class="btn sm" data-act="imOpen">Import CSV</button></div><div class="card" style="padding:6px 10px"><div class="scrollx"><table class="tbl trtbl"><tr><th>Date</th><th>Symbol</th><th>Side</th><th>Setup</th><th class="r">Hold</th><th class="r">R</th><th class="r">P&L</th></tr>
    ${tr.slice(0, UI.tLimit).map(t => { const p = pnlOf(t), r = rOf(t); return `<tr class="click" data-act="editTrade" data-id="${t.id}"><td>${tradeDate(t) ? fmtDate(tradeDate(t), { day: 'numeric', month: 'short' }) : '–'}${t.img ? ' 📷' : ''}</td><td><b>${esc((t.sym || '').toUpperCase())}</b>${UI.tAcc === 'all' && t.acc ? `<div class="tiny mute">${esc(accName(t.acc))}</div>` : ''}</td>
    <td><span class="pill ${t.side === 'short' ? '' : 'g'}">${t.side === 'short' ? 'Short' : 'Long'}</span></td><td class="small">${esc(t.setup || '')}</td><td class="r small mute">${durTxt(holdMs(t))}</td><td class="r ${cls(r)}">${r == null ? '–' : r.toFixed(2)}</td><td class="r ${cls(p)}"><b>${money(p, true)}</b></td></tr>`; }).join('')}</table></div>
    ${tr.length > UI.tLimit ? `<div style="text-align:center;padding:10px"><button class="btn sm" data-act="moreTrades">Show more (${tr.length - UI.tLimit})</button></div>` : ''}</div>`;
@@ -1256,7 +1287,7 @@ function tradeModal(t, presetDate) {
   const setups = [...new Set(all('trades').map(x => x.setup).filter(Boolean))];
   const st = { side: t.side || 'long', rating: t.rating || 0, img: t.img || '' };
   const f = (n, l, type = 'number', ph = '') => `<div><label class="f">${l}</label><input type="${type}" name="${n}" value="${esc(t[n] ?? '')}" placeholder="${ph}" ${type === 'number' ? 'step="any" inputmode="decimal"' : ''}></div>`;
-  const html = mh(isNew ? 'Log Trade' : 'Edit Trade') + `
+  const html = mh(isNew ? 'Log Trade' : 'Edit Trade') + `${isNew ? '<button class="btn sm ghost" data-act="imOpen" style="width:100%;margin:4px 0 2px">Import a CSV from your prop firm instead</button>' : t.src ? `<div class="tiny mute">From your ${esc(IM_SRC[t.src] || 'CSV')} file</div>` : ''}
    <div class="grid g2 keep" style="gap:10px"><div><label class="f">Account</label><select name="acc"><option value="">No account</option>${accs.map(a => `<option value="${a.id}" ${t.acc === a.id ? 'selected' : ''}>${esc(a.name)}</option>`).join('')}</select></div>
    ${f('sym', 'Symbol', 'text', 'NQ, AAPL, EURUSD…')}</div>
    <label class="f">Direction</label><div class="seg" id="tr-side"><button data-v="long">Long</button><button data-v="short">Short</button></div>
@@ -1316,14 +1347,15 @@ function tCal() {
   }
   const [y, mo] = cm.split('-').map(Number), first = new Date(y, mo - 1, 1), dim = new Date(y, mo, 0).getDate(), off = (first.getDay() + 6) % 7;
   const mt = tr.filter(t => tradeDate(t).startsWith(cm)), ms = computeStats(mt);
+  const amt = v => `<i class="lg">${money(v, true).replace('.00', '')}</i><i class="sm">${(v > 0 ? '+' : v < 0 ? '-' : '') + (Math.abs(v) >= 1000 ? (Math.abs(v) / 1000).toFixed(1) + 'K' : Math.round(Math.abs(v)))}</i>`;
   let cells = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Week'].map(h => `<div class="h">${h}</div>`).join('');
   const total = Math.ceil((off + dim) / 7) * 7; let wk = 0, wkN = 0, wkI = 1;
   for (let i = 0; i < total; i++) {
     const d = i - off + 1;
     if (d < 1 || d > dim) cells += '<div class="c out"></div>';
     else { const k = cm + '-' + pad(d), a = byDay[k] || [], v = sum(a.map(pnlOf)); wk += v; wkN += a.length; const j = S.tjournal[k]; const hasNote = j && (j.pre || j.post);
-      cells += `<div class="c ${a.length ? (v >= 0 ? 'win' : 'loss') : ''}" data-act="calDay" data-d="${k}"><span class="n">${d}</span>${hasNote ? '<span class="note">📝</span>' : ''}${a.length ? `<span class="t tiny mute">${a.length} trade${a.length > 1 ? 's' : ''}</span><span class="p ${cls(v)}">${money(v, true).replace('.00', '')}</span>` : ''}</div>`; }
-    if (i % 7 === 6) { cells += `<div class="wk"><span class="mute">Week ${wkI}</span><b class="${cls(wk)}">${wkN ? money(wk, true).replace('.00', '') : '–'}</b><span class="tiny mute">${wkN ? wkN + ' tr' : ''}</span></div>`; wk = 0; wkN = 0; wkI++; }
+      cells += `<div class="c ${a.length ? (v >= 0 ? 'win' : 'loss') : ''}" data-act="calDay" data-d="${k}"><span class="n">${d}</span>${hasNote ? '<span class="note">📝</span>' : ''}${a.length ? `<span class="t tiny mute">${a.length} trade${a.length > 1 ? 's' : ''}</span><span class="p ${cls(v)}">${amt(v)}</span>` : ''}</div>`; }
+    if (i % 7 === 6) { cells += `<div class="wk"><span class="mute">Week ${wkI}</span><b class="${cls(wk)}">${wkN ? amt(wk) : '–'}</b><span class="tiny mute">${wkN ? wkN + ' tr' : ''}</span></div>`; wk = 0; wkN = 0; wkI++; }
   }
   return head + `<div class="grid g4 keep">${statCard('Month P&L', money(ms.net, true), ms.n + ' trades', cls(ms.net))}${statCard('Win rate', pct(ms.winRate, 0))}${statCard('Trading days', ms.days, ms.greenDays + ' green')}${statCard('Avg R', ms.avgR == null ? '–' : ms.avgR.toFixed(2) + 'R')}</div>
    <div class="card" style="padding:12px"><div class="cal">${cells}</div></div>`;
@@ -2441,6 +2473,7 @@ function parseCommand(raw) {
   if (/^(?:verse memory|memori[sz]e|memory verse)$/i.test(s)) return { label: 'Open verse memory', run: () => ACT.memGo() };
   if (/^(?:letter|seal(?:ed)?(?: orders?)?)$/i.test(s)) return { label: 'Write a sealed order', run: () => { UI.wrTab = 'sealed'; go('warroom'); ACT.sealWrite(); } };
   if (/^(?:workout|log workout|lift)$/i.test(s)) return { label: 'Log a workout', run: () => ACT.wkNew({}) };
+  if (/^(?:import(?: trades?| csv)?|csv|topstep|import topstep)$/i.test(s)) return { label: 'Import trades from a CSV file', run: () => { UI.tTab = 'trades'; go('trading'); ACT.imOpen(); } };
   if (/^(?:goodreads|import goodreads|import books)$/i.test(s)) return { label: 'Import from Goodreads', run: () => { go('reading'); ACT.grImport(); } };
   if ((m = s.match(/^(?:income|revenue)\s+\$?\s*(\d+(?:[.,]\d+)?k?)\s*(?:([a-z]{3})\b)?\s*(.*)$/i))) {
     const amt = parseAmt(m[1]); let cur = '', name = m[3].trim();
@@ -2475,7 +2508,7 @@ function parseCommand(raw) {
 function openCommand() {
   openModal(`<div class="row" style="gap:8px"><span style="color:var(--gold);width:22px">${ICON.sword}</span><input type="text" id="cmd" placeholder="Command, Emperor…" autocomplete="off" autocapitalize="sentences" style="font-size:18px;border:none;background:transparent;padding:8px 0"><button class="iconbtn" data-act="close">${ICON.x}</button></div>
    <div id="cmd-out" style="border-top:1px solid var(--line);margin-top:6px;padding-top:10px"></div>
-   <div class="tiny mute" style="margin-top:10px;line-height:1.7"><b style="color:var(--text)">Examples</b><br>gym at 18:00 daily · call broker tomorrow 10:00<br>trade NQ long 2 contracts @ 18000 stop 17980<br>pray for my family · watch TSLA target 380<br>tribute 1500 Topstep payout · net worth · gazette · letter<br>trial cold showers · conquer Japan · memorize<br>focus 50 · book Meditations by Marcus Aurelius<br>battle pass phase 1 · d-day Eval ends in 12 days<br>mission pass the eval · lock · war room<br>income 2500 chf Salary · workout · goodreads</div>`, m => {
+   <div class="tiny mute" style="margin-top:10px;line-height:1.7"><b style="color:var(--text)">Examples</b><br>gym at 18:00 daily · call broker tomorrow 10:00<br>trade NQ long 2 contracts @ 18000 stop 17980 · import trades<br>pray for my family · watch TSLA target 380<br>tribute 1500 Topstep payout · net worth · gazette · letter<br>trial cold showers · conquer Japan · memorize<br>focus 50 · book Meditations by Marcus Aurelius<br>battle pass phase 1 · d-day Eval ends in 12 days<br>mission pass the eval · lock · war room<br>income 2500 chf Salary · workout · goodreads</div>`, m => {
     m.querySelector('.modal').style.maxWidth = '560px';
     const inp = m.querySelector('#cmd'), out = m.querySelector('#cmd-out');
     const upd = () => { const c = parseCommand(inp.value); out.innerHTML = c ? `<button class="btn pri" id="cmd-go" style="width:100%;text-align:left;white-space:normal">↵ ${esc(c.label)}</button>` : '<div class="small mute">Type a command…</div>'; const b = out.querySelector('#cmd-go'); if (b) b.onclick = exec; };
@@ -3988,13 +4021,13 @@ function widgetScript(token) {
 }
 
 /* ========== GOODREADS IMPORT: My Books → Import and export → Export Library ========== */
-function parseCSV(text) {
+function parseCSV(text, sep = ',') {
   const rows = []; let row = [], f = '', q = false;
   for (let i = 0; i < text.length; i++) {
     const c = text[i];
     if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
     else if (c === '"') q = true;
-    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === sep) { row.push(f); f = ''; }
     else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
     else f += c;
   }
@@ -4052,6 +4085,510 @@ document.addEventListener('input', e => {
   const q = el.value.trim().toLowerCase(); box.classList.toggle('searching', !!q);
   box.querySelectorAll('[data-s]').forEach(c => { c.style.display = !q || c.dataset.s.includes(q) ? '' : 'none'; });
 });
+
+/* ========== THE SCRIBE: trades from a platform's CSV file (TopstepX, Tradovate, Rithmic, NinjaTrader, TradingView, MetaTrader, or any other file once its columns are matched) ========== */
+/* dollars per 1.00 of price, for one contract */
+const FUT = {
+  ES: 50, MES: 5, NQ: 20, MNQ: 2, RTY: 50, M2K: 5, YM: 5, MYM: .5, EMD: 100, NKD: 5, VX: 1000, VXM: 100, FDAX: 25, FDXM: 5, FDXS: 1, FESX: 10, FSXE: 1,
+  CL: 1000, MCL: 100, QM: 500, NG: 10000, QG: 2500, MNG: 1000, RB: 42000, HO: 42000, BZ: 1000,
+  GC: 100, MGC: 10, '1OZ': 1, QO: 50, SI: 5000, SIL: 1000, QI: 2500, HG: 25000, MHG: 2500, QC: 12500, PL: 50, PA: 100,
+  ZB: 1000, UB: 1000, ZN: 1000, TN: 1000, ZF: 1000, ZT: 2000,
+  '6E': 125000, M6E: 12500, E7: 62500, '6B': 62500, M6B: 6250, '6J': 12500000, J7: 6250000, '6A': 100000, M6A: 10000, '6C': 100000, MCD: 10000, '6S': 125000, MSF: 12500, '6N': 100000, '6M': 500000,
+  ZC: 50, ZS: 50, ZW: 50, KE: 50, ZM: 100, ZL: 600, XC: 10, XK: 10, XW: 10, LE: 400, GF: 500, HE: 400, BTC: 5, MBT: .1, ETH: 50, MET: .1,
+};
+const FUT_32 = 'ZB UB ZN TN ZF ZT'.split(' '), FUT_8 = 'ZC ZS ZW KE XC XK XW'.split(' ');
+const IM_SRC = { topstepx: 'TopstepX', topstepxo: 'TopstepX orders', tradovate: 'Tradovate', tradovateo: 'Tradovate orders', rithmic: 'Rithmic', ninja: 'NinjaTrader', ninjax: 'NinjaTrader executions', tradingview: 'TradingView', ftmo: 'FTMO', mt: 'MetaTrader', ctrader: 'cTrader', csv: 'Trade file' };
+/* column names we know (lower case, letters and digits only), best match first */
+const IMF = {};
+Object.entries({
+  acct: 'account accountname accountnumber accountid tradingaccount tradeaccount acct login konto',
+  sym: 'contractname contract symbol instrument ticker symbolname market asset security product kontrakt',
+  side: 'marketpos marketposition openingdirection side direction buysell bs longshort positionside tradeside tradetype positiontype action type marktposition richtung',
+  qty: 'filledqty qtyfilled filledquantity fillsize fillqty filledsize pairedqty closingquantity closedquantity closedqty closedvolume qty quantity size openvolume volume lots contracts units shares amount positionsize menge',
+  ep: 'entryprice avgentryprice averageentryprice openprice openingprice avgopenprice averageopenprice priceopen avgentry entry open einstiegspreis',
+  xp: 'exitprice avgexitprice averageexitprice closeprice closingprice avgcloseprice averagecloseprice priceclose avgexit exit close ausstiegspreis',
+  bp: 'buyprice avgbuyprice avgbuy boughtprice', sp: 'sellprice avgsellprice avgsell soldprice',
+  ot: 'enteredat entrytime entrydatetime entrytimestamp opentime openingtime opentimestamp opendatetime openedat dateopened timeopen opened entrydate opendate dateopen starttime open entry einstiegszeit',
+  ct: 'exitedat exittime exitdatetime exittimestamp closetime closingtime closetimestamp closedatetime closedat dateclosed timeclose closed exitdate closedate dateclose endtime close exit ausstiegszeit',
+  bt: 'boughttimestamp buytimestamp buytime boughtat buydate', st: 'soldtimestamp selltimestamp selltime soldat selldate',
+  pnl: 'netpnl netpl netprofit netprofitloss pnl pl profitloss profit tradepnl tradepl realizedpnl realizedpl realizedprofit grosspnl grosspl grossprofit net netusd neteur netgbp netchf gainloss gewinn',
+  px: 'avgfillprice fillprice averagefillprice executeprice executionprice execprice filledprice avgprice averageprice decimalfillavg price',
+  tm: 'filltime filledat filledtime executiontime executedat exectime updatetime orderupdatetime timestamp datetime transactiontime tradetime closingtime time createtime createdat date',
+  status: 'status orderstatus state', oc: 'ex entryexit positiondisposition openclose positioneffect',
+  sl: 'sl stoploss initialstop initialstoploss', tp: 'tp takeprofit profittarget',
+  id: 'id tradeid ticket position positionid dealid deal', fid: 'fillid executionid execid tradeid id orderid ordernumber', bid: 'buyfillid', sid: 'sellfillid',
+}).forEach(([k, v]) => IMF[k] = v.split(' '));
+const IM_FEE = {
+  all: 'totalfees totalcommission totalcommissions commissionfees commissionsfees commissionandfees commissionsandfees feesandcommissions feescommissions'.split(' '),
+  one: 'fees fee commission commissions clearingfee clearingfees exchangefee exchangefees ipfee ipfees nfafee nfafees brokercommission brokerfee routingfee orderfee regulatoryfees kommission gebuhren'.split(' '),
+  swap: 'swap swaps rollover'.split(' '), rate: 'commissionfillrate commissionrate'.split(' '),
+};
+const IM_NAMES = new Set([...Object.values(IMF).flat(), ...Object.values(IM_FEE).flat()]);
+const IM_NY = 'America/New_York';
+const IM_ABBR = { z: 'UTC', utc: 'UTC', gmt: 'UTC', est: IM_NY, edt: IM_NY, et: IM_NY, cst: 'America/Chicago', cdt: 'America/Chicago', ct: 'America/Chicago', mst: 'America/Denver', mdt: 'America/Denver', pst: 'America/Los_Angeles', pdt: 'America/Los_Angeles', pt: 'America/Los_Angeles', cet: 'Europe/Zurich', cest: 'Europe/Zurich', bst: 'Europe/London' };
+const IM_MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12, mrz: 3, mai: 5, okt: 10, dez: 12 };
+let IM = null, IM_ERR = '';
+const imCfg = () => ({ accs: {}, fee: {}, maps: {}, fz: {}, log: [], ...(tSettings().imp || {}) });
+
+/* ---------- reading the file ---------- */
+function imText(buf) {
+  const b = new Uint8Array(buf), has = (...x) => x.every((v, i) => b[i] === v);
+  if (has(0x50, 0x4b) || has(0xd0, 0xcf, 0x11, 0xe0)) throw new Error('This is an Excel file. Open it, save or export it as CSV, then choose that file.');
+  if (has(0x25, 0x50, 0x44, 0x46)) throw new Error('This is a PDF. Export your trades as CSV instead.');
+  const enc = has(0xff, 0xfe) || (b.length > 3 && b[1] === 0 && b[3] === 0) ? 'utf-16le' : has(0xfe, 0xff) ? 'utf-16be' : 'utf-8';
+  return new TextDecoder(enc).decode(buf);
+}
+function imTable(text) {
+  text = String(text || '').replace(/^﻿/, ''); if (/^\s*<(?:!doctype|html|\?xml)/i.test(text)) throw new Error('This is a web page, not a CSV file. Export your trades as CSV instead.');
+  const sep = text.match(/^\s*"?sep=(.)"?\r?\n/i); if (sep) text = text.slice(sep[0].length);
+  const top = text.split(/\r?\n/).slice(0, 12).join('\n').replace(/"[^"]*"/g, '');
+  const d = sep ? sep[1] : [',', ';', '\t', '|'].map(c => [c, top.split(c).length]).sort((a, b) => b[1] - a[1])[0][0];
+  return parseCSV(text, d).map(r => r.map(c => c.trim()));
+}
+const imNorm = h => String(h || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]+/g, '');
+/* the row with the most column names we know (some exports put a title above it) */
+function imHeader(rows) {
+  let best = 0, at = -1;
+  rows.slice(0, 40).forEach((r, i) => { const n = new Set(r.map(imNorm).filter(h => IM_NAMES.has(h))).size; if (n > best) { best = n; at = i; } });
+  return best >= 3 ? at : rows.findIndex(r => r.filter(Boolean).length >= 3);
+}
+const imHash = s => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); };
+
+/* ---------- numbers, sides, symbols ---------- */
+const imIsNum = v => /^[\s$€£]*[(+\-−–]?[\s$€£]*[+\-−–]?\.?\d[\d.,'’\s]*\)?\s*(?:%|[$€£]|usd|eur|chf|gbp|lots?|contracts?|units?|shares?)?[-−–]?$/i.test(String(v).trim());
+/* "$1,234.50", "(25.00)", "$(25.00)", "-25,00 €", "1'234.5" → number; dec is the decimal sign of this file */
+function imNum(v, dec) {
+  const s = String(v ?? '').replace(/[\s  '’]/g, ''); if (!/\d/.test(s)) return null;
+  if (/^[+-]?\d+(?:\.\d+)?e[+-]?\d+$/i.test(s)) return +s;
+  const neg = /\(.*\d.*\)/.test(s) || /^[^\d]*[-−–]/.test(s) || /\d[-−–]$/.test(s);
+  let d = s.replace(/[^\d.,]/g, ''); d = dec === ',' ? d.replace(/\./g, '').replace(',', '.') : d.replace(/,/g, '');
+  const n = parseFloat(d); return isFinite(n) ? (neg ? -n : n) : null;
+}
+/* a decimal comma or a decimal point? */
+function imDec(vals) {
+  let c = 0, p = 0;
+  vals.forEach(v => { const s = String(v || '').replace(/[\s'’]/g, ''), m = s.match(/([.,])\d+\D*$/); if (!m || /^\D*\d{1,3}[.,]\d{3}\D*$/.test(s) || /^\D*\d{1,3}(?:,\d{3}){2,}\D*$/.test(s)) return; if (m[1] === ',') c++; else p++; });
+  return c > p ? ',' : '.';
+}
+/* bond futures are quoted in 32nds (112'165) and grains in 8ths (450'2) */
+function imPx(v, sym, dec) {
+  const m = String(v ?? '').trim().match(/^(\d+)['’-](\d{1,3})$/);
+  if (m && FUT_32.includes(sym)) return +m[1] + (+m[2].slice(0, 2) + ({ 2: .25, 5: .5, 7: .75 }[m[2][2]] || 0)) / 32;
+  if (m && FUT_8.includes(sym) && m[2].length === 1) return +m[1] + m[2] / 8;
+  return imNum(v, dec);
+}
+const imSide = v => { const s = String(v ?? '').trim().toLowerCase(); return /^(?:b$|bu?y|bot|bought|bid|l$|long|kauf)/.test(s) ? 1 : /^(?:s$|ss$|sell|sld|sold|short|ask|verkauf)/.test(s) ? -1 : 0; };
+/* "MNQZ6", "MNQ 12-26", "MNQ DEC26", "CME_MINI:MNQ1!", "/MNQ" → MNQ */
+function imSym(raw, futOnly) {
+  let s = String(raw || '').trim().toUpperCase(), fut = !!futOnly, m;
+  if ((m = s.match(/^CON\.F\.[A-Z]+\.([A-Z0-9]+)\.[FGHJKMNQUVXZ]\d+$/))) return { sym: m[1], fut: true };
+  if ((m = s.match(/^([A-Z0-9_]+):(.+)$/))) { s = m[2]; if (/^(?:CME|CBOT|COMEX|NYMEX|EUREX|CFE|ICE)/.test(m[1])) fut = true; }
+  if (/^[/@#]/.test(s)) { s = s.slice(1); fut = true; }
+  s = s.replace(/\.(?:CME|CBOT|CBT|COMEX|CMX|NYMEX|NYM|EUREX)$/, '');
+  m = s.match(/^([A-Z0-9]{1,5})\s+(?:\d{2}-\d{2}|(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[\s'-]?\d{2,4}|[FGHJKMNQUVXZ]\d{1,4})$/) || s.match(/^([A-Z0-9]{1,5}?)(?:[12]!|=F|[._-]?[FGHJKMNQUVXZ](?:\d{1,2}|20\d\d))$/);
+  return m && (FUT[m[1]] || fut) ? { sym: m[1], fut: true } : { sym: s, fut: fut && !!FUT[s] };
+}
+
+/* ---------- times: w = the clock as written (as if it were UTC), t = the real moment when the zone is known, d = a date without a time ---------- */
+const IM_OFF = {};
+function imOff(t, z) {
+  if (z === 'UTC') return 0; const b = Math.floor(t / 9e5) * 9e5, k = z + b; if (k in IM_OFF) return IM_OFF[k];
+  const p = {}; tzFmt(z).formatToParts(new Date(b)).forEach(x => p[x.type] = +x.value);
+  return IM_OFF[k] = Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute, p.second) - b;
+}
+const imInstant = (w, z) => { const t = w - imOff(w, z); return w - imOff(t, z); };
+function imZone(s) {
+  s = String(s || '').trim(); if (!s) return null;
+  const m = s.match(/^(?:utc|gmt)?\s*([+\-−])(\d{1,2})(?::?(\d{2}))?$/i); if (m) return (m[1] === '+' ? 1 : -1) * (+m[2] * 60 + +(m[3] || 0));
+  const k = s.toLowerCase().replace(/[^a-z]/g, ''); if (IM_ABBR[k]) return IM_ABBR[k];
+  return /^[A-Z][A-Za-z]+\/[A-Za-z_/]+$/.test(s) && validTz(s) ? s : null;
+}
+function imStamp(raw, dm, zone) {
+  const s = String(raw ?? '').replace(/[  ]/g, ' ').trim(); if (!s) return null;
+  let m, y, mo, d;
+  if ((m = s.match(/^(\d{10})(\d{3})?(?:\d{3}){0,2}(?:\.\d+)?$/))) { const t = +m[1] * 1000 + +(m[2] || 0); return { w: t, t }; }
+  if ((m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?!\d)/)) || (m = s.match(/^(\d{4})(\d{2})(\d{2})(?!\d)/))) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+  else if ((m = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4}|\d{2})(?!\d)/))) { y = +m[3] + (m[3].length < 3 ? 2000 : 0); mo = +m[dm ? 2 : 1]; d = +m[dm ? 1 : 2]; }
+  else if ((m = s.match(/^(?:[a-z]{2,9}[.,]*\s+)?([a-z]{3,9})\.?[\s-]+(\d{1,2})(?:st|nd|rd|th)?[\s,-]+(\d{4})(?!\d)/i)) && IM_MON[m[1].slice(0, 3).toLowerCase()]) { mo = IM_MON[m[1].slice(0, 3).toLowerCase()]; d = +m[2]; y = +m[3]; }
+  else if ((m = s.match(/^(?:[a-z]{2,9}[.,]*\s+)?(\d{1,2})\.?[\s-]+([a-z]{3,9})\.?[\s,-]+(\d{4}|\d{2})(?!\d)/i)) && IM_MON[m[2].slice(0, 3).toLowerCase()]) { d = +m[1]; mo = IM_MON[m[2].slice(0, 3).toLowerCase()]; y = +m[3] + (m[3].length < 3 ? 2000 : 0); }
+  else return null;
+  if (!(mo >= 1 && mo <= 12 && d >= 1 && d <= 31 && y > 1990)) return null;
+  const rest = s.slice(m[0].length), k = rest.match(/^[T\s,]*(\d{1,2}):(\d{2})(?::(\d{2})(?:[.,](\d+))?)?\s*(?:([ap])\.?\s?m\.?(?![a-z]))?\s*(.*)$/i) || rest.match(/^[T\s]+(\d{2})(\d{2})(\d{2})()()\s*(.*)$/);
+  if (!k) return { w: Date.UTC(y, mo - 1, d), t: null, d: true };
+  let h = +k[1]; if (k[5]) { if (/p/i.test(k[5]) && h < 12) h += 12; if (/a/i.test(k[5]) && h === 12) h = 0; }
+  if (h > 23 || +k[2] > 59) return null;
+  const w = Date.UTC(y, mo - 1, d, h, +k[2], +(k[3] || 0), k[4] ? Math.floor(+('0.' + k[4]) * 1000) : 0), z = imZone(k[6].replace(/[()]/g, '')) ?? zone ?? null;
+  return { w, t: z == null ? null : typeof z === 'number' ? w - z * 6e4 : imInstant(w, z) };
+}
+const imAt = st => st.t ?? st.w;
+/* the clock to write in the log: jz = the zone your log uses, fz = the zone of a file that doesn't name one ('keep' = leave its times as they are) */
+function imWall(st, jz, fz) { if (!st) return null; if (st.d) return st.w; const t = st.t ?? (fz === 'keep' ? null : imInstant(st.w, fz)); return t == null ? st.w : t + imOff(t, jz); }
+const imLogMs = s => { s = String(s || ''); return s.length < 12 ? null : Date.parse(s + (s.length < 17 ? ':00Z' : 'Z')); };
+/* 12/11/2026: day or month first? */
+function imDayFirst(vals, src) {
+  const P = vals.map(v => String(v || '').match(/^\s*(\d{1,2})([/.-])(\d{1,2})\2\d{2,4}/)).filter(Boolean); if (!P.length) return { dm: false, sure: true };
+  const a = P.some(m => +m[1] > 12), b = P.some(m => +m[3] > 12);
+  if (a !== b) return { dm: a, sure: true };
+  if (P[0][2] === '.') return { dm: true, sure: true };
+  if (/^(?:topstep|tradovate|rithmic)/.test(src)) return { dm: false, sure: true };
+  /* both readings are possible: prefer the one without future days and weekends, then the more recent one */
+  const read = dm => { const W = vals.map(v => imStamp(v, dm)).filter(Boolean).map(st => st.w); return [sum(W.map(w => { const d = new Date(w).getUTCDay(); return w > Date.now() + 2 * 864e5 || d === 6 ? 1 : d === 0 ? .5 : 0; })), W.reduce((m, w) => Math.max(m, w), -Infinity)]; }, [x, lx] = read(false), [y, ly] = read(true);
+  return { dm: y < x || (y === x && ly > lx), sure: false };
+}
+
+/* ---------- which column is which ---------- */
+function imGuess(head, data) {
+  const H = head.map(imNorm), smp = data.slice(0, 300), used = new Set(), has = (...n) => n.every(x => H.includes(x));
+  const share = (i, f) => { const v = smp.map(r => r[i]).filter(x => x != null && x !== ''); return v.length ? v.filter(f).length / v.length : 0; };
+  const clock = v => /^\d{1,2}:\d{2}/.test(v), isT = v => !!imStamp(v) || clock(v), isS = v => !!imSide(v), isL = v => /[a-z]/i.test(v), zoned = v => { const s = imStamp(v); return !!s && s.t != null; };
+  const cols = (n, ok) => H.map((h, i) => h === n && !used.has(i) && (!ok || share(i, ok) >= .5) ? i : -1).filter(i => i >= 0);
+  const pick = (f, ok) => { for (const n of IMF[f]) { const c = cols(n, ok); if (c.length) { const i = (ok === isT && c.find(j => share(j, zoned) > .5)) || c[0]; used.add(i); return i; } } return -1; };
+  const twice = (n, ok) => { const c = cols(n, ok); if (c.length !== 2) return null; c.forEach(i => used.add(i)); return c; };
+  const dates = { ot: 'entrydate opendate dateopen tradedate date', ct: 'exitdate closedate dateclose tradedate date', tm: 'date filldate tradedate executiondate' };
+  const rest = m => {
+    m.sym = pick('sym', isL); m.side = pick('side', isS); m.qty = pick('qty', imIsNum); m.acct = pick('acct'); m.sl = pick('sl', imIsNum); m.tp = pick('tp', imIsNum);
+    const fee = k => IM_FEE[k].flatMap(n => cols(n, imIsNum)), tot = fee('all'), one = tot.length ? tot.slice(0, 1) : fee('one');
+    m.fee = [...one.map(i => ({ i, k: 'abs' })), ...fee('swap').map(i => ({ i, k: 'swap' })), ...(one.some(i => data.some(r => imNum(r[i], '.'))) ? [] : fee('rate').map(i => ({ i, k: 'rate' })))];
+    Object.keys(dates).forEach(k => { if (!(m[k] >= 0) || share(m[k], clock) <= .5) return; for (const n of dates[k].split(' ')) { const i = H.findIndex((h, j) => h === n && j !== m[k] && share(j, v => !!imStamp(v)) >= .5); if (i >= 0) { m[k + 'D'] = i; break; } } });
+    return m;
+  };
+  const rt = {}; rt.ot = pick('ot', isT); rt.ct = pick('ct', isT); let c;
+  if (rt.ot < 0 && rt.ct < 0 && (c = twice('time', isT) || twice('datetime', isT) || twice('date', isT))) [rt.ot, rt.ct] = c;
+  rt.bt = pick('bt', isT); rt.st = pick('st', isT); rt.ep = pick('ep', imIsNum); rt.xp = pick('xp', imIsNum);
+  if (rt.ep < 0 && rt.xp < 0 && (c = twice('price', imIsNum))) [rt.ep, rt.xp] = c;
+  rt.bp = pick('bp', imIsNum); rt.sp = pick('sp', imIsNum); rt.pnl = pick('pnl', imIsNum); rt.id = pick('id'); rt.bid = pick('bid'); rt.sid = pick('sid'); rest(rt);
+  used.clear(); const fill = {}; fill.tm = pick('tm', isT); fill.px = pick('px', imIsNum); fill.fid = pick('fid'); fill.status = pick('status'); fill.oc = pick('oc'); rest(fill);
+  const src = has('contractname', 'enteredat') ? 'topstepx' : has('contractname') && (has('executeprice') || has('filledat')) ? 'topstepxo' : has('buyfillid', 'sellfillid') ? 'tradovate' : has('bs', 'contract') ? 'tradovateo'
+    : has('marketpos', 'entryprice') ? 'ninja' : has('instrument', 'action', 'ex') ? 'ninjax' : has('buysell', 'qtyfilled') ? 'rithmic' : has('symbol', 'side', 'fillprice') ? 'tradingview' : has('openingdirection') ? 'ctrader' : has('ticket', 'tradedurationinseconds') ? 'ftmo' : has('volume', 'swap') ? 'mt' : 'csv';
+  let mode = imReady('rt', rt) ? 'rt' : imReady('fill', fill) ? 'fill' : '';
+  if (!mode) {
+    /* names we don't know: recognise what we can from the values */
+    const like = f => H.map((h, i) => share(i, f) >= .8 ? i : -1).filter(i => i >= 0), days = like(v => !!imStamp(v)), sd = like(isS)[0] ?? -1, sy = like(v => !!FUT[imSym(v).sym])[0] ?? -1;
+    if (rt.ot < 0 && rt.ct < 0 && days.length > 1) [rt.ot, rt.ct] = days; if (fill.tm < 0 && days.length) fill.tm = days[0];
+    [rt, fill].forEach(m => { if (m.side < 0) m.side = sd; if (m.sym < 0) m.sym = sy; });
+    mode = days.length === 1 && rt.ep < 0 && rt.xp < 0 && rt.pnl < 0 ? 'fill' : 'rt';
+  }
+  return { src, rt, fill, mode, ok: imReady(mode, mode === 'rt' ? rt : fill) };
+}
+/* enough columns to build trades? rt = one row per trade, fill = one row per buy or sell */
+function imReady(mode, m) {
+  const h = (...k) => k.every(x => m[x] >= 0);
+  return mode === 'fill' ? h('sym', 'side', 'qty', 'px', 'tm') : h('sym') && ((h('qty', 'bp', 'sp', 'bt', 'st')) || ((h('ct') || h('ot')) && (h('pnl') || h('qty', 'ep', 'xp'))));
+}
+
+/* ---------- rows → lots (one entry paired with one exit) ---------- */
+function imLots(P) {
+  const m = P.map, bad = [], lots = [], fills = [], seen = {}; let open = 0, orphan = 0;
+  const C = (r, k) => m[k] >= 0 ? String(r[m[k]] ?? '').trim() : '';
+  const T = (r, k) => C(r, k) ? imStamp((m[k + 'D'] >= 0 ? r[m[k + 'D']] + ' ' : '') + C(r, k), P.dm, P.hz[m[k]]) : null;
+  const fee = (r, q) => sum(m.fee.map(f => { const v = imNum(r[f.i], P.dec); return v == null ? 0 : f.k === 'swap' ? -v : f.k === 'rate' ? Math.abs(v) * q : Math.abs(v); }));
+  const key = k => { k = P.src + ':' + k; seen[k] = (seen[k] || 0) + 1; return seen[k] > 1 ? k + '#' + seen[k] : k; };
+  const filled = m.qty >= 0 && /fill/.test(P.H[m.qty]), futOnly = /^(?:topstep|tradovate|rithmic)/.test(P.src), typ = P.H.indexOf('activitytype');
+  P.data.forEach((r, i) => {
+    const raw = C(r, 'sym'); if (!/[a-z0-9]/i.test(raw) || /^(?:total|sum|balance)\b/i.test(raw) || (typ >= 0 && !/fill/i.test(r[typ]))) return;
+    const { sym, fut } = imSym(raw, futOnly), acct = C(r, 'acct'), sd = C(r, 'side'), q0 = imNum(C(r, 'qty'), P.dec), q = q0 == null ? null : Math.abs(q0), px = k => imPx(C(r, k), sym, P.dec);
+    if (P.mode === 'fill') {
+      const st = T(r, 'tm'), p = px('px'), side = imSide(sd) || (q0 < 0 ? -1 : 0), stx = C(r, 'status').toLowerCase(), oc = C(r, 'oc').toLowerCase();
+      if (stx && !/fill|exec|complet|done|closed/.test(stx) && !(filled && q > 0)) return;
+      if (!(q > 0) || !p) { if (!stx) bad.push(i); return; }
+      if (!st || !side) { bad.push(i); return; }
+      fills.push({ i, acct, raw, sym, fut, side, qty: q, left: q, px: p, st, fee: fee(r, q), cl: /^(?:clos|exit)/.test(oc) ? 1 : 0, id: C(r, 'fid') || imHash([acct, raw, side, q, st.w, p].join('|')) });
+      return;
+    }
+    let os, cs, ep, xp, side = imSide(sd); const pnl = imNum(C(r, 'pnl'), P.dec);
+    if (m.bp >= 0 && m.sp >= 0 && m.ep < 0) {
+      const b = T(r, 'bt'), s = T(r, 'st'); if (!b && !s) { bad.push(i); return; } if (!b || !s) { open++; return; }
+      const d = imAt(s) - imAt(b); side = d > 0 || (d === 0 && !(+C(r, 'bid') > +C(r, 'sid'))) ? 1 : -1;
+      [os, cs, ep, xp] = side > 0 ? [b, s, px('bp'), px('sp')] : [s, b, px('sp'), px('bp')];
+    } else {
+      if (sd && !side && /balance|deposit|withdraw|credit|payout|transfer/i.test(sd)) return;
+      os = T(r, 'ot'); cs = T(r, 'ct'); ep = px('ep'); xp = px('xp');
+      if (os && m.ct >= 0 && !C(r, 'ct')) { open++; return; }
+      if (!cs && m.ct < 0) { cs = os; os = null; }
+    }
+    if (!cs || (pnl == null && (ep == null || xp == null || !(q > 0)))) { bad.push(i); return; }
+    if (!side) side = q0 < 0 ? -1 : pnl && ep != null && xp != null && xp !== ep ? Math.sign(pnl) * Math.sign(xp - ep) : 1;
+    const id = C(r, 'bid') && C(r, 'sid') ? C(r, 'bid') + '>' + C(r, 'sid') : C(r, 'id') || imHash([acct, raw, side, q, os && os.w, cs.w, ep, xp].join('|'));
+    lots.push({ k: key(id), i, acct, raw, sym, fut, side, qty: q > 0 ? q : null, ep, xp, os, cs, pnl, fee: fee(r, q || 1), sl: px('sl'), tp: px('tp') });
+  });
+  if (fills.length) {
+    /* newest first in the file? then read it from the bottom, so fills in the same second keep their order */
+    if (imAt(fills[0].st) > imAt(fills[fills.length - 1].st)) fills.reverse();
+    const num1 = x => /^\d+$/.test(x.id) ? +x.id : NaN, books = {};
+    fills.map((f, n) => [f, n]).sort(([a, n], [b, o]) => imAt(a.st) - imAt(b.st) || (num1(a) - num1(b)) || n - o).forEach(([f]) => {
+      const bk = f.acct + '|' + f.raw, b = books[bk] || (books[bk] = { q: [], run: 0 });
+      while (f.left > 1e-9 && b.q.length && b.q[0].side !== f.side) {
+        const o = b.q[0], n = Math.min(f.left, o.left);
+        lots.push({ k: key(o.id + '>' + f.id), i: f.i, acct: f.acct, raw: f.raw, sym: f.sym, fut: f.fut, side: o.side, qty: n, ep: o.px, xp: f.px, os: o.st, cs: f.st, pnl: null, fee: o.fee * n / o.qty + f.fee * n / f.qty, run: bk + '#' + b.run });
+        o.left -= n; f.left -= n; if (o.left <= 1e-9) b.q.shift();
+      }
+      if (f.left <= 1e-9) return;
+      if (f.cl) { orphan++; return; }
+      if (!b.q.length) b.run++; b.q.push(f);
+    });
+    open = Object.values(books).filter(b => b.q.length).length;
+  }
+  return { lots, bad, open, orphan };
+}
+/* gross result (g), fees and point value (pv) of every lot. The file's P&L is checked against price × size, so it doesn't matter whether it is before or after fees */
+function imPnl(P) {
+  const L = P.lots, hn = P.map.pnl >= 0 && P.mode === 'rt' ? P.H[P.map.pnl] : '', d = l => (l.xp - l.ep) * l.side * l.qty, tol = v => Math.max(.02, Math.abs(v) * .0005), med = a => a.slice().sort((x, y) => x - y)[a.length >> 1];
+  const group = A => A.reduce((o, l) => ((o[l.sym] = o[l.sym] || []).push(l), o), {}), T = L.filter(l => l.pnl != null && l.ep != null && l.xp != null && l.qty && Math.abs(d(l)) > 1e-12);
+  const K = T.filter(l => FUT[l.sym]), hit = f => K.filter(l => Math.abs(l.pnl + f * l.fee - d(l) * FUT[l.sym]) <= tol(l.pnl)).length, g = hit(0), n = K.some(l => l.fee) ? hit(1) : 0;
+  let net = /^net/.test(hn) ? true : /^gross/.test(hn) ? false : null; P.odd = false;
+  if (K.length && Math.max(g, n) * 2 >= K.length) net = n > g;
+  else {
+    const F = K.filter(l => l.fut), kinds = Object.entries(group(F)).map(([s, A]) => {
+      const c = A.map(l => (d(l) * FUT[s] - l.pnl) / l.qty), m = med(c);
+      return { A, c, fee: m > .005 && m <= 25 && c.filter(v => Math.abs(v - m) <= Math.max(.03, m * .05)).length >= A.length * .6 };
+    });
+    /* a P&L in points, ticks or percent: work it out from the prices instead */
+    if (kinds.some(k => !k.fee && k.A.length > 1)) { F.forEach(l => { l.pnl = null; }); P.odd = true; }
+    /* every result misses the same amount per contract: that's the fee, already taken off */
+    else if (kinds.length && kinds.every(k => k.fee)) { kinds.forEach(k => k.A.forEach((l, i) => { l.fee = Math.max(0, k.c[i] * l.qty); })); net = true; }
+  }
+  if (net == null && T.some(l => l.fee)) { const spread = f => sum(Object.values(group(T)).map(A => { const q = A.map(l => (l.pnl + f * l.fee) / d(l)), m = med(q); return sum(q.map(v => Math.abs(v / m - 1))); })); net = T.length > 2 && spread(1) < spread(0) * .5; }
+  P.net = !!net; P.askPv = []; L.forEach(l => { l.g = l.pnl == null ? null : l.pnl + (net ? l.fee : 0); });
+  Object.entries(group(L)).forEach(([s, A]) => {
+    const R = A.filter(l => T.includes(l) && l.g != null), fits = pv => R.length && R.filter(l => Math.abs(l.g - d(l) * pv) <= tol(l.g)).length >= R.length * .6;
+    let pv = FUT[s] && (A[0].fut || fits(FUT[s])) ? FUT[s] : null;
+    if (pv == null && R.length) { const v = med(R.map(l => l.g / d(l))), n = [.1, .5, 1, 2, 5, 10, 20, 25, 50, 100, 1000, 10000, 100000].find(x => Math.abs(v / x - 1) < .005) || +v.toPrecision(5); if (n > 0 && fits(n)) pv = n; }
+    else if (pv == null && A.some(l => l.g == null)) { P.askPv.push(s); pv = num(P.pv[s]) || (/^[A-Z]{3}USD$/.test(s) ? 100000 : 1); }
+    A.forEach(l => { l.pv = pv; if (l.g == null) l.g = d(l) * (pv || 1); });
+  });
+  P.askFee = !net && L.some(l => l.fut || (FUT[l.sym] && l.pv === FUT[l.sym])) && !L.some(l => l.fee);
+}
+/* scale-ins and scale-outs of one position → one trade, the way you would log it by hand */
+function imGroup(lots, combine) {
+  const by = {}, out = []; lots.forEach(l => { const k = [l.acct, l.raw, l.side].join('|'); (by[k] = by[k] || []).push(l); });
+  Object.values(by).forEach(L => {
+    const o = l => imAt(l.os || l.cs), c = l => imAt(l.cs); let g = null;
+    L.sort((a, b) => o(a) - o(b) || c(a) - c(b)).forEach(l => {
+      if (combine && g && (l.run != null ? l.run === g.run : o(l) < g.c || o(l) === g.lo)) { g.L.push(l); g.c = Math.max(g.c, c(l)); g.lo = o(l); }
+      else out.push(g = { L: [l], c: c(l), lo: o(l), run: l.run });
+    });
+  });
+  return out.map(g => { const L = g.L; return { ...g, acct: L[0].acct, sym: L[0].sym, side: L[0].side, os: L.every(l => l.os) ? L.reduce((a, l) => imAt(l.os) < imAt(a) ? l.os : a, L[0].os) : null, cs: L.reduce((a, l) => imAt(l.cs) > imAt(a) ? l.cs : a, L[0].cs), key: L.map(l => l.k).sort()[0] + (L.length > 1 ? '+' + L.length : '') }; });
+}
+/* a group of lots → the same fields the trade form saves */
+function imRec(P, g) {
+  const L = g.L, Q = sum(L.map(l => l.qty || 0)), px = L.every(l => l.ep != null && l.xp != null && l.qty), w = f => sum(L.map(l => l[f] * l.qty)) / Q;
+  const fee = l => P.askFee ? (num(P.fee[l.acct + '|' + l.sym]) || 0) * (l.qty || 0) : l.fee, gross = sum(L.map(l => l.g)), fees = sum(L.map(fee)), E = px ? w('ep') : null, X = px ? w('xp') : null, mv = px ? (X - E) * g.side * Q : 0;
+  let pv = L.every(l => l.pv === L[0].pv) ? L[0].pv : null; if (pv == null) pv = Math.abs(mv) > 1e-12 && gross / mv > 0 ? gross / mv : 1;
+  const S = (v, n) => v == null || !isFinite(v) ? '' : String(+v.toFixed(n)), dp = Math.min(10, Math.max(2, Math.ceil(Math.log10(Math.max(1, Q * pv))) + 4));
+  const iso = st => { const ms = imWall(st, P.jz, P.fz); return ms == null ? '' : new Date(ms).toISOString().slice(0, st.d ? 10 : 19); }, lv = k => L.map(l => l[k]).find(v => v > 0);
+  const sl = lv('sl'), tp = lv('tp'), r = { sym: g.sym, side: g.side < 0 ? 'short' : 'long', openAt: iso(g.os), closeAt: iso(g.cs), entry: S(E, dp), exit: S(X, dp), qty: Q ? S(Q, 6) : '', mult: S(pv, 6), stop: sl && E != null && (E - sl) * g.side > 0 ? S(sl, 10) : '', target: tp && E != null && (tp - E) * g.side > 0 ? S(tp, 10) : '', fees: fees ? S(fees, 4) : '', pnlOverride: '' };
+  if (Math.abs(pnlOf(r) - (gross - fees)) > .006) r.pnlOverride = S(gross - fees, 2);
+  return r;
+}
+
+/* ---------- trades you already have ---------- */
+const imRel = (a, b) => a == null || b == null || !b ? .0002 : Math.abs(a - b) / Math.abs(b);
+const imLogged = () => all('trades').map(t => ({ id: t.id, acc: t.acc || '', sym: imSym(t.sym).sym, side: t.side === 'short' ? -1 : 1, qty: num(t.qty), o: imLogMs(t.openAt || t.closeAt), c: imLogMs(t.closeAt || t.openAt), ep: num(t.entry), xp: num(t.exit) })).filter(e => e.o != null);
+/* pair each new trade with the closest one in your log: same account, symbol and side, about the same time or the same prices */
+function imMatch(list, E) {
+  const pairs = [], used = new Set();
+  list.forEach((x, n) => E.forEach(e => {
+    if ((e.acc && e.acc !== x.acc) || e.sym !== x.rec.sym || e.side !== x.g.side) return;
+    const dt = Math.abs(imLogMs(x.rec.openAt || x.rec.closeAt) - e.o) / 6e4; if (!(dt <= 1560)) return;
+    const p = Math.max(imRel(num(x.rec.entry), e.ep), imRel(num(x.rec.exit), e.xp)), q = num(x.rec.qty) === e.qty, near = dt <= 4;
+    if ((near && q && p <= .002) || (near && p <= .0004) || (q && p <= .0001)) pairs.push([Math.min(dt, 60) / 4 + p / .0004, n, e.id, q]);
+  }));
+  const out = {}, take = same => pairs.forEach(([, n, id, q]) => { if (q !== same || out[n] || used.has(id)) return; out[n] = [id]; used.add(id); });
+  pairs.sort((a, b) => a[0] - b[0]); take(true);
+  /* a position you logged in parts, or quick trades you logged as one: the sizes of neighbours add up and the average price agrees */
+  const X = list.map((x, n) => ({ n, acc: x.acc, sym: x.rec.sym, side: x.g.side, qty: num(x.rec.qty), o: imLogMs(x.rec.openAt || x.rec.closeAt), c: imLogMs(x.rec.closeAt), ep: num(x.rec.entry) })), by = (a, b) => a.o - b.o;
+  const parts = (w, A) => {
+    A = A.filter(e => (!e.acc || !w.acc || e.acc === w.acc) && e.sym === w.sym && e.side === w.side && e.qty && e.ep != null && e.o >= w.o - 24e4 && e.o <= w.c + 24e4).sort(by);
+    for (let i = 0; i < A.length; i++) for (let j = i + 1, q = A[i].qty, v = A[i].qty * A[i].ep; j < A.length; j++) { q += A[j].qty; v += A[j].qty * A[j].ep; if (Math.abs(q - w.qty) < 1e-6 && imRel(v / q, w.ep) <= .0005) return A.slice(i, j + 1); if (q > w.qty) break; }
+    return null;
+  };
+  X.forEach(w => { if (out[w.n] || !w.qty) return; const A = parts(w, E.filter(e => !used.has(e.id))); if (A) { out[w.n] = A.map(e => e.id); A.forEach(e => used.add(e.id)); } });
+  E.forEach(e => { if (used.has(e.id) || !e.qty) return; const A = parts(e, X.filter(w => !out[w.n] && w.acc)); if (A) { A.forEach(w => { out[w.n] = [e.id, '+']; }); used.add(e.id); } });
+  take(false);      // same moment and prices, another size: still the same trade
+  return out;
+}
+/* find the time zone in which the file lines up with the trades already in your log */
+function imTune(P, G, E) {
+  if (P.tzSet) return; const c = imCfg(), U = a => [...new Set(a.filter(Boolean))], more = [IM_NY, 'America/Chicago', appTz(), deviceTz(), 'UTC', 'Europe/Zurich', 'Europe/London'];
+  const opts = P.zoned ? U([c.jz, ...more]).map(z => [z, 'keep']) : U([c.fz[P.src], 'keep', deviceTz(), appTz(), ...more]).map(z => [c.jz || IM_NY, z]);
+  const w = f => { const q = sum(f.L.map(l => l.qty || 0)); return q && f.L.every(l => l.ep != null) ? sum(f.L.map(l => l.ep * l.qty)) / q : null; }, F = G.slice(-400).map(g => ({ g, ep: w(g) }));
+  const score = ([jz, fz]) => F.filter(({ g, ep }) => { const ms = imWall(g.os || g.cs, jz, fz); return E.some(e => (!e.acc || e.acc === P.acc[g.acct]) && e.sym === g.sym && e.side === g.side && Math.abs(e.o - ms) <= 24e4 && imRel(ep, e.ep) <= .002); }).length;
+  let best = opts[0], hits = E.length ? score(best) : 0; if (E.length) opts.slice(1).forEach(o => { const s = score(o); if (s > hits) { hits = s; best = o; } });
+  [P.jz, P.fz] = best; P.hits = hits;
+}
+function imAccFor(P, a) {
+  const A = all('accounts'), last = tSettings().lastAcc, sv = imCfg().accs[P.src + '|' + a]; if (sv && S.accounts[sv]) return sv; if (!A.length) return '+';
+  const nk = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''), n = nk(a);
+  if (n) { const ids = String(a).match(/\d{5,}/g) || [], hit = A.find(x => nk(x.name) === n) || A.find(x => ids.some(z => String(x.name).includes(z))) || A.find(x => n.length > 3 && nk(x.name).length > 3 && (nk(x.name).includes(n) || n.includes(nk(x.name)))); if (hit) return hit.id; }
+  const ts = x => /topstep|\d+ktc|xfa|^express|express ?funded|trading ?combine|practice/i.test(x.name || ''), T = A.filter(x => ts(x) === /^topstep/.test(P.src));
+  return T.length ? (T.find(x => x.id === last) || T.find(x => x.type === 'Prop firm') || T[0]).id : A.length === 1 ? A[0].id : '';
+}
+/* what you paid per contract in this account so far, for files that leave the fees out */
+function imFeeFor(acc, sym) {
+  const c = imCfg().fee[acc]; if (c && c[sym] != null) return c[sym];
+  const v = all('trades').filter(t => t.acc === acc && imSym(t.sym).sym === sym && num(t.fees) > 0 && num(t.qty) > 0).map(t => num(t.fees) / num(t.qty)).sort((a, b) => a - b);
+  return v.length ? String(+v[v.length >> 1].toFixed(2)) : '';
+}
+
+/* ---------- putting it together ---------- */
+function imLoad(text, name) {
+  const rows = imTable(text), hi = imHeader(rows); if (hi < 0 || rows.length < hi + 2) return 'There are no trades in this file.';
+  const head = rows[hi]; let data = rows.slice(hi + 1); const end = data.findIndex(r => new Set(r.map(imNorm).filter(h => IM_NAMES.has(h))).size >= 4); if (end >= 0) data = data.slice(0, end);
+  const H = head.map(imNorm), g = imGuess(head, data), sig = imHash(H.join('|')), sv = imCfg().maps[sig];
+  IM = { name, head, H, data, sig, ...g, hz: head.map(h => imZone((h.match(/\(([^)]*)\)/) || [])[1]) ?? (h[0] === '_' ? 'UTC' : null)), acc: {}, accName: {}, fee: {}, pv: {}, pick: {}, combine: null, fix: false, jz: imCfg().jz || IM_NY, fz: 'keep', hits: 0 };
+  if (sv) { IM.mode = sv.mode; Object.assign(IM[sv.mode], sv.map); IM.ok = imReady(sv.mode, IM[sv.mode]); IM.custom = true; }
+  IM.cols = !IM.ok; imBuild(); return '';
+}
+function imBuild() {
+  const P = IM, m = P.map = P[P.mode]; P.list = []; P.lots = []; P.accts = []; if (!imReady(P.mode, m)) return;
+  const col = k => m[k] >= 0 ? P.data.map(r => r[m[k]]) : [];
+  P.dec = imDec([...['ep', 'xp', 'bp', 'sp', 'px', 'pnl', 'qty'].flatMap(col), ...m.fee.flatMap(f => P.data.map(r => r[f.i]))]);
+  const df = imDayFirst(['ot', 'ct', 'bt', 'st', 'tm', 'otD', 'ctD', 'tmD'].flatMap(col), P.src); P.dm = P.dmSet ?? df.dm; P.dmAsk = !df.sure;
+  Object.assign(P, imLots(P)); imPnl(P); const L = P.lots; P.zoned = L.every(l => l.cs.t != null);
+  if (P.combine == null) P.combine = L.filter(l => l.fut || FUT[l.sym]).length * 2 >= L.length;
+  P.accts = [...new Set(L.map(l => l.acct))].sort(); P.accts.forEach(a => { if (P.acc[a] === undefined) { const v = imAccFor(P, a); P.acc[a] = v && v !== '+' && Object.values(P.acc).includes(v) ? '' : v; } });
+  P.feeKeys = P.askFee ? [...new Set(L.filter(l => P.acc[l.acct] !== '-').map(l => l.acct + '|' + l.sym))].sort() : [];
+  P.feeKeys.forEach(k => { if (P.fee[k] === undefined) { const i = k.lastIndexOf('|'); P.fee[k] = imFeeFor(P.acc[k.slice(0, i)], k.slice(i + 1)); } });
+  const have = new Map(); all('trades').forEach(t => (t.xk || []).forEach(k => have.set(k, t.id)));
+  const refs = new Set(L.map(l => have.get(l.k)).filter(Boolean)), E = imLogged().filter(e => !refs.has(e.id)), use = l => P.acc[l.acct] !== '-';
+  const N = imGroup(L.filter(l => use(l) && !have.has(l.k)), P.combine), D = imGroup(L.filter(l => use(l) && have.has(l.k)), P.combine);
+  imTune(P, [...N, ...D], imLogged());
+  const item = (g, state) => ({ key: g.key, g, acc: P.acc[g.acct], rec: imRec(P, g), state });
+  const A = N.map(g => item(g, 'new')), hit = imMatch(A, E); Object.entries(hit).forEach(([n, ids]) => { const x = A[n]; x.state = 'log'; x.ref = ids[0]; x.parts = ids.length > 1 ? (ids[1] === '+' ? 1 : ids.length) : 0; x.diff = !x.parts && Math.abs(pnlOf(S.trades[x.ref]) - pnlOf(x.rec)) > 1; });
+  P.list = [...A, ...D.map(g => ({ ...item(g, 'dup'), ref: have.get(g.L[0].k) }))].sort((a, b) => b.rec.closeAt.localeCompare(a.rec.closeAt));
+  P.list.forEach(x => x.on = P.pick[x.key] ?? x.state === 'new');
+}
+
+/* ---------- screens ---------- */
+const IM_HOW = [
+  ['TopstepX (Topstep)', ['Open TopstepX on a computer and choose your account.', 'Open the <b>Trades</b> tab at the bottom, not Orders.', 'Press <b>Export</b>, choose the dates, then press <b>Export</b> again.']],
+  ['Tradovate (Lucid, Apex and others)', ['On the website, open <b>Reports</b>. In the desktop app, press the gear next to your account.', 'Choose <b>Performance</b> and set the dates.', 'Press <b>Download CSV</b>. The Orders report works too.']],
+  ['Rithmic, R|Trader Pro (Lucid, Apex and others)', ['Open <b>Order History</b>, then choose the account and the dates.', 'Right-click a column title and choose <b>Add/Remove columns</b>. You need Buy/Sell, Symbol, Qty Filled, Avg Fill Price, Update Time and Commission.', 'Press <b>Export as CSV</b>.']],
+  ['NinjaTrader 8', ['In the Control Center, open <b>New</b>, then <b>Trade Performance</b>.', 'Choose the account and the dates, set Display to <b>Trades</b> and press <b>Generate</b>.', 'Right-click the list, choose <b>Export</b> and save it as CSV.']],
+  ['Another platform', ['Look for Export or Download in your trade history and choose CSV.', 'The file needs the symbol, buy or sell, size, prices and times. If the app doesn\'t know the columns, it asks you to match them once.']],
+];
+const IM_ZONES = () => [...new Set([IM_NY, 'America/Chicago', 'Europe/London', 'Europe/Zurich', appTz(), deviceTz(), 'UTC', IM ? IM.jz : IM_NY, ...(IM && IM.fz !== 'keep' ? [IM.fz] : [])])];
+const imZoneOpts = v => IM_ZONES().map(z => `<option value="${esc(z)}" ${z === v ? 'selected' : ''}>${esc(tzCity(z))}${z === IM_NY ? ' (US market time)' : ''}</option>`).join('');
+const imPl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+ACT.imOpen = () => {
+  if (tradingLocked()) { toast('Trading is locked 🔒 — ' + lockLeft() + ' left'); return; }
+  IM = null; IM_ERR = ''; openModal(mh('Import trades') + '<div id="im-body"></div>'); imDraw();
+};
+function imDraw() { const b = $('#im-body'); if (b) b.innerHTML = !IM ? imStartHTML() : IM.done ? imDoneHTML() : IM.cols ? imColsHTML() : imReviewHTML(); }
+function imStartHTML() {
+  const log = imCfg().log;
+  return `<p class="small mute" style="margin:4px 0 14px">Choose the CSV file from your prop firm or broker. You see every trade before anything is saved, and trades you already logged are left out.</p>
+   <label class="btn pri" style="display:block;text-align:center;cursor:pointer">Choose CSV file<input type="file" accept=".csv,.txt,.tsv,text/csv,text/comma-separated-values,application/csv,application/vnd.ms-excel,text/tab-separated-values,text/plain" data-chg="imFile" style="display:none"></label>
+   ${IM_ERR ? `<div class="small neg" style="margin-top:10px">${esc(IM_ERR)}</div>` : ''}
+   <h3 class="eyebrow" style="margin:22px 0 4px">Where to find the file</h3>
+   ${IM_HOW.map(([t, s]) => `<details class="imhow"><summary>${esc(t)}</summary><ol class="steps small">${s.map(x => `<li>${x}</li>`).join('')}</ol></details>`).join('')}
+   <div class="tiny mute" style="margin-top:10px">On iPhone, save the file in the Files app first. Importing on your computer works too, and the trades sync to your phone.</div>
+   ${log.length ? `<h3 class="eyebrow" style="margin:22px 0 2px">Recent imports</h3><div class="list">${log.slice(0, 5).map(e => `<div class="row" style="padding:10px 0"><div style="flex:1;min-width:0"><div>${esc(IM_SRC[e.src] || 'Trade file')} · ${imPl(e.n, 'trade')}${e.u ? ' · ' + e.u + ' corrected' : ''}</div><div class="tiny mute">${fmtDate(ymd(wall(e.t)), { day: 'numeric', month: 'short' })}, ${hhmm(e.t)} · ${esc(e.acc || '')}</div></div><button class="btn sm ghost" data-act="imUndo" data-id="${esc(e.id)}">Undo</button></div>`).join('')}</div>` : ''}`;
+}
+function imReviewHTML() {
+  const P = IM, multi = P.accts.length > 1;
+  const accOpts = v => (v ? '' : '<option value="" selected>Choose an account…</option>') + all('accounts').sort((a, b) => (a.name || '').localeCompare(b.name || '')).map(a => `<option value="${a.id}" ${v === a.id ? 'selected' : ''}>${esc(a.name)}</option>`).join('') + `<option value="+" ${v === '+' ? 'selected' : ''}>New account…</option>${multi ? `<option value="-" ${v === '-' ? 'selected' : ''}>Leave these trades out</option>` : ''}`;
+  const acc = P.accts.map(a => `<label class="f">${multi ? 'Trades of ' + esc(a || 'no account') + ' go to' : 'Account'}</label><select data-chg="imAcc" data-k="${esc(a)}">${accOpts(P.acc[a])}</select>${P.acc[a] === '+' ? `<input type="text" data-inp="imAccName" data-k="${esc(a)}" value="${esc(imNewName(a))}" placeholder="Account name" style="margin-top:8px">` : ''}`).join('');
+  const hits = P.hits ? `Lines up with ${imPl(P.hits, 'trade')} already in your log.` : '', tip = t => t ? `<div class="tiny mute" style="margin-top:5px">${t}</div>` : '';
+  const zone = P.zoned ? `<label class="f">Save the times in</label><select data-chg="imZone" data-k="jz">${imZoneOpts(P.jz)}</select>${tip(hits)}`
+    : `<label class="f">Times in the file</label><select data-chg="imZone" data-k="fz"><option value="keep" ${P.fz === 'keep' ? 'selected' : ''}>Keep them as they are</option>${IM_ZONES().map(z => `<option value="${esc(z)}" ${z === P.fz ? 'selected' : ''}>${esc(tzCity(z))} time → ${esc(tzCity(P.jz))} time</option>`).join('')}</select>${tip(hits || 'This file doesn\'t say its time zone. If the times below are off, choose the zone it was saved in.')}`;
+  const ask = P.feeKeys.length ? `<label class="f">Fees per contract, in and out ($). This file leaves them out.</label><div class="imfees ${multi ? 'one' : ''}">${P.feeKeys.map(k => { const i = k.lastIndexOf('|'); return `<div><span class="small">${multi ? esc(k.slice(0, i)) + ' · ' : ''}${esc(k.slice(i + 1))}</span><input type="number" step="any" inputmode="decimal" data-inp="imFee" data-k="${esc(k)}" value="${esc(P.fee[k])}" placeholder="0"></div>`; }).join('')}</div>` : '';
+  const pv = P.askPv.length ? `<label class="f">What is a move of 1.00 worth for one unit ($)?</label><div class="imfees">${P.askPv.map(s => `<div><span class="small">${esc(s)}</span><input type="number" step="any" inputmode="decimal" data-inp="imPv" data-k="${esc(s)}" value="${esc(P.pv[s] ?? P.lots.find(l => l.sym === s).pv)}"></div>`).join('')}</div>` : '';
+  return `<div class="row" style="margin:4px 0 2px"><div style="flex:1;min-width:0"><div class="goldt">${esc(IM_SRC[P.src])}</div><div class="tiny mute imfile">${esc(P.name)} · ${imPl(P.data.length, 'row')}</div></div><button class="btn sm ghost" data-act="imCols">Columns</button><button class="btn sm ghost" data-act="imBack">Other file</button></div>
+   ${acc}${P.lots.length ? zone : ''}${ask}${pv}
+   ${P.dmAsk ? `<label class="f">Dates in the file</label><div class="seg"><button class="${P.dm ? '' : 'on'}" data-act="imDm" data-k="0">Month/day</button><button class="${P.dm ? 'on' : ''}" data-act="imDm" data-k="1">Day/month</button></div>` : ''}
+   <div id="im-out">${imOutHTML()}</div>`;
+}
+function imOutHTML() {
+  const P = IM, N = P.list.filter(x => x.on), old = P.list.filter(x => x.state !== 'new'), diff = P.list.filter(x => x.diff && !x.on), fresh = P.list.filter(x => x.state === 'new'), miss = P.accts.some(a => !P.acc[a]), net = sum(N.map(x => pnlOf(x.rec))), fees = sum(N.map(x => num(x.rec.fees) || 0)), away = old.filter(x => S.trades[x.ref] && S.trades[x.ref].acc !== x.acc && x.state === 'dup'), lim = P.all ? 1e9 : 30;
+  const tog = (k, on, t, s) => `<div class="toggle" style="gap:14px"><div><div style="font-size:14px">${t}</div><div class="tiny mute">${s}</div></div><button class="sw ${on ? 'on' : ''}" data-act="imTog" data-k="${k}" aria-label="${esc(t)}"></button></div>`;
+  const warn = [P.bad.length ? imPl(P.bad.length, 'row') + ' couldn\'t be read and ' + (P.bad.length === 1 ? 'is' : 'are') + ' left out.' : '', P.open ? imPl(P.open, 'position') + (P.open === 1 ? ' is' : ' are') + ' still open in this file and left out. If you\'re flat, export again from an earlier date.' : '', P.orphan ? imPl(P.orphan, 'closing order') + ' had no entry in this file. Export again from an earlier date to include ' + (P.orphan === 1 ? 'it.' : 'them.') : '', P.src === 'topstepxo' ? 'This is the Orders export. The Trades export also has your fees.' : '', P.odd ? 'The P&L column in this file isn\'t in dollars, so the app worked it out from your prices.' : ''].filter(Boolean);
+  const px = v => +(+v).toFixed(+v < 20 ? 5 : +v < 1000 ? 3 : 2);
+  const row = x => { const r = x.rec, p = pnlOf(r), o = S.trades[x.ref], w = x.state === 'new' ? '' : away.includes(x) ? 'Already in ' + esc(accName(o.acc)) : x.diff && o ? `Already logged, with ${money(pnlOf(o), true)}` : x.parts > 1 ? `Already logged in ${x.parts} parts` : 'Already logged'; return `<div class="imrow ${x.on ? '' : 'off'}" data-act="imRow" data-k="${esc(x.key)}"><span class="chk ${x.on ? 'on' : ''}">${ICON.check}</span><div class="nm"><div><b>${esc(r.sym)}</b> ${r.side === 'short' ? 'Short' : 'Long'}${r.qty ? ' × ' + esc(r.qty) : ''}</div><div class="tiny mute">${[esc((r.openAt || r.closeAt).slice(11, 16)), r.entry ? px(r.entry) + ' → ' + px(r.exit) : '', w].filter(Boolean).join(' · ')}</div></div><span class="vv ${cls(p)}">${money(p, true)}</span></div>`; };
+  const days = L => { let d = '', h = ''; L.forEach(x => { const k = tradeDate(x.rec); if (k !== d) { d = k; h += `<div class="imday">${fmtDate(k, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</div>`; } h += row(x); }); return h; };
+  return `${P.lots.length > 1 ? tog('combine', P.combine, 'Combine partial fills', 'Scaling in and out of one position becomes one trade.') : ''}
+   ${diff.length ? tog('fix', P.fix, `Correct ${imPl(diff.length, 'trade')} you logged`, 'The P&L in the file is different. Your notes, setup and stop stay.') : ''}
+   <div class="imsum"><div><b>${N.length}</b><span>To import</span></div><div><b class="${cls(net)}">${N.length ? money(net, true) : '–'}</b><span>${fees ? 'Net, after ' + money(fees) + ' fees' : 'Net P&L'}</span></div><div><b>${old.length}</b><span>Already logged</span></div></div>
+   ${warn.map(w => `<div class="tiny mute" style="margin:6px 0">${w}</div>`).join('')}
+   ${!P.list.length ? '<div class="empty small">No closed trades found in this file.</div>' : !fresh.length ? `<div class="empty small">${away.length === old.length && old.length ? `These trades are already in ${esc(accName(S.trades[away[0].ref].acc))}. To move them, undo that import first, then import the file again.` : 'Every trade in this file is already in your log.'}</div>` : days(fresh.slice(0, lim)) + (fresh.length > lim ? `<div style="text-align:center;padding:10px"><button class="btn sm" data-act="imAll">Show all ${fresh.length}</button></div>` : '')}
+   ${old.length ? `<div style="text-align:center;padding:12px 0 0"><button class="btn sm ghost" data-act="imOld">${P.old ? 'Hide' : 'Show'} ${old.length} already logged</button></div>${P.old ? days(old.slice(0, 200)) : ''}` : ''}
+   <div class="imfoot"><button class="btn" data-act="close">Cancel</button><button class="btn pri" data-act="imGo" ${(!N.length && !(P.fix && diff.length)) || miss ? 'disabled' : ''}>${miss ? 'Choose an account' : N.length ? 'Import ' + imPl(N.length, 'trade') : P.fix && diff.length ? 'Correct ' + imPl(diff.length, 'trade') : 'Nothing to import'}</button></div>`;
+}
+const imNewName = a => IM.accName[a] ?? (a || (/^topstep/.test(IM.src) ? 'Topstep' : IM.src === 'csv' ? '' : IM_SRC[IM.src]));
+/* match the columns by hand, for a file we don't know */
+function imColsHTML() {
+  const P = IM, m = P[P.mode], smp = i => { const v = P.data.map(r => r[i]).find(Boolean) || ''; return v.length > 20 ? v.slice(0, 19) + '…' : v; };
+  const F = P.mode === 'fill' ? [['sym', 'Symbol', 1], ['side', 'Buy or sell', 1], ['qty', 'Size', 1], ['px', 'Price', 1], ['tm', 'Time', 1], ['fee', 'Fees']]
+    : m.bp >= 0 && m.sp >= 0 && m.ep < 0 ? [['sym', 'Symbol', 1], ['qty', 'Size', 1], ['bp', 'Buy price', 1], ['sp', 'Sell price', 1], ['bt', 'Buy time', 1], ['st', 'Sell time', 1], ['pnl', 'Profit or loss'], ['fee', 'Fees']]
+      : [['sym', 'Symbol', 1], ['side', 'Long or short'], ['qty', 'Size', 1], ['ep', 'Entry price', 1], ['xp', 'Exit price', 1], ['ot', 'Entry time'], ['ct', 'Exit time', 1], ['pnl', 'Profit or loss'], ['fee', 'Fees']];
+  const val = k => k === 'fee' ? (m.fee[0] ? m.fee[0].i : -1) : m[k] ?? -1, ok = imReady(P.mode, m);
+  return `<p class="small mute" style="margin:4px 0 10px">${P.ok ? 'Change a column if something in the preview looks wrong.' : 'The app doesn\'t know this file yet. Match the columns once, and next time it works by itself.'}</p>
+   <label class="f">Each row in the file is</label><div class="seg"><button class="${P.mode === 'rt' ? 'on' : ''}" data-act="imMode" data-k="rt">A finished trade</button><button class="${P.mode === 'fill' ? 'on' : ''}" data-act="imMode" data-k="fill">One buy or sell</button></div>
+   <div class="grid g2 keep" style="gap:0 10px;margin-top:4px">${F.map(([k, l, need]) => `<div><label class="f">${l}${need && val(k) < 0 ? ' <span class="dot" style="background:var(--gold);margin-left:4px"></span>' : ''}</label><select data-chg="imMap" data-k="${k}"><option value="-1">Not in the file</option>${P.head.map((h, i) => `<option value="${i}" ${val(k) === i ? 'selected' : ''}>${esc(h || 'Column ' + (i + 1))}${smp(i) ? ' (' + esc(smp(i)) + ')' : ''}</option>`).join('')}</select></div>`).join('')}</div>
+   ${ok ? '' : '<div class="tiny mute" style="margin-top:10px">Choose the columns marked with a gold dot.</div>'}
+   <div class="imfoot"><button class="btn" data-act="imBack">Other file</button><button class="btn pri" data-act="imColsOk" ${ok ? '' : 'disabled'}>Show trades</button></div>`;
+}
+function imDoneHTML() {
+  const d = IM.done;
+  return `<div style="text-align:center;padding:14px 0 4px"><div class="eyebrow">Recorded</div><div class="serif" style="font-size:46px;line-height:1.1;margin:8px 0 2px;font-variant-numeric:lining-nums">${d.n || d.u}</div><div>${d.n ? (d.n === 1 ? 'trade' : 'trades') + ' imported' : (d.u === 1 ? 'trade' : 'trades') + ' corrected'}</div>
+   ${d.n ? `<div class="small" style="margin-top:8px">Net P&L <b class="${cls(d.net)}">${money(d.net, true)}</b></div>` : ''}<div class="tiny mute" style="margin-top:6px">${esc(d.acc)}${d.n && d.u ? ' · ' + imPl(d.u, 'trade') + ' corrected' : ''}${d.skip ? ' · ' + d.skip + ' already logged' : ''}</div></div>
+   <p class="small mute" style="text-align:center">Tap a trade in the list to add your setup, stop, emotion or notes.</p>
+   <div class="actions" style="justify-content:center"><button class="btn" data-act="imUndo" data-id="${d.id}">Undo</button><button class="btn pri" data-act="close">Done</button></div>`;
+}
+
+/* ---------- actions ---------- */
+function imStart(text, name) {
+  IM = null; IM_ERR = '';
+  try { IM_ERR = imLoad(text, name); } catch (e) { console.warn(e); IM = null; IM_ERR = /^This is/.test(e.message) ? e.message : 'This file couldn\'t be read. Check that it\'s the CSV export of your trades.'; }
+  if (IM_ERR) IM = null; imDraw(); const m = $('#modal .modal'); if (m) m.scrollTop = 0;
+}
+ACT.imFile = async (d, el) => { const f = el.files && el.files[0]; if (!f) return; let t; try { t = imText(await f.arrayBuffer()); } catch (e) { IM = null; IM_ERR = /^This is/.test(e.message) ? e.message : 'This file couldn\'t be opened.'; imDraw(); return; } imStart(t, f.name); };
+const imAgain = () => { imBuild(); imDraw(); };
+ACT.imBack = () => { IM = null; IM_ERR = ''; imDraw(); };
+ACT.imAcc = (d, el) => { const P = IM; P.acc[d.k] = el.value; P.feeKeys.filter(k => k.slice(0, k.lastIndexOf('|')) === d.k).forEach(k => delete P.fee[k]); imAgain(); };
+ACT.imAccName = (d, el) => { IM.accName[d.k] = el.value.trim(); };
+ACT.imZone = (d, el) => { IM[d.k] = el.value; IM.tzSet = true; IM.hits = 0; imAgain(); };
+const imType = () => { imBuild(); const o = $('#im-out'); if (o) o.innerHTML = imOutHTML(); };
+ACT.imFee = (d, el) => { IM.fee[d.k] = el.value.trim(); imType(); };
+ACT.imPv = (d, el) => { IM.pv[d.k] = el.value.trim(); imType(); };
+document.addEventListener('input', e => { const el = e.target.closest && e.target.closest('[data-inp]'); if (el && ACT[el.dataset.inp]) ACT[el.dataset.inp](el.dataset, el); });
+ACT.imDm = d => { IM.dmSet = d.k === '1'; imAgain(); };
+ACT.imTog = d => { IM[d.k] = !IM[d.k]; imAgain(); };
+ACT.imRow = d => { const x = IM.list.find(y => y.key === d.k); if (x) { IM.pick[x.key] = x.on = !x.on; imDraw(); } };
+ACT.imAll = () => { IM.all = true; imDraw(); };
+ACT.imOld = () => { IM.old = !IM.old; imDraw(); };
+ACT.imCols = () => { IM.cols = true; imDraw(); };
+ACT.imMode = d => { IM.mode = d.k; imDraw(); };
+ACT.imMap = (d, el) => { const m = IM[IM.mode], v = +el.value; IM.custom = true; if (d.k === 'fee') m.fee = v < 0 ? [] : [{ i: v, k: 'abs' }]; else { m[d.k] = v; delete m[d.k + 'D']; } imDraw(); };
+ACT.imColsOk = () => { IM.cols = false; IM.ok = true; IM.dmSet = undefined; IM.combine = null; imAgain(); const m = $('#modal .modal'); if (m) m.scrollTop = 0; };
+ACT.imGo = () => {
+  const P = IM; if (!P || P.done) return; const N = P.list.filter(x => x.on), U = P.fix ? P.list.filter(x => x.diff && !x.on && S.trades[x.ref]) : []; if (!N.length && !U.length) return;
+  const id = uid(), t = Date.now(), c = imCfg(), made = {};
+  const accOf = a => { const v = P.acc[a]; if (v !== '+') return v; if (!made[a]) { made[a] = uid(); put('accounts', made[a], { name: imNewName(a) || 'Prop firm', type: 'Prop firm', start: '', target: '' }); } return made[a]; };
+  const keys = x => x.g.L.map(l => l.k), NUMS = ['openAt', 'closeAt', 'entry', 'exit', 'qty', 'mult', 'fees', 'pnlOverride'], sub = o => Object.fromEntries(NUMS.map(k => [k, o[k] ?? '']));
+  const used = [...new Set([...N, ...U].map(x => accOf(x.g.acct)))];
+  putMany('trades', [
+    ...N.map((x, i) => [uid() + i.toString(36), { acc: accOf(x.g.acct), ...x.rec, setup: '', emotion: '', tags: [], mistakes: [], rating: 0, notes: '', img: '', created: t + i, src: P.src, imp: id, xk: keys(x) }]),
+    ...U.map(x => { const o = S.trades[x.ref]; return [o.id, { ...o, ...sub(x.rec), src: P.src, xk: keys(x), fx: { id, was: sub(o) } }]; }),
+  ]);
+  const net = sum(N.map(x => pnlOf(x.rec))), names = used.map(accName).join(', '), fee = { ...c.fee };
+  P.accts.forEach(a => { const v = made[a] || P.acc[a]; if (v && v !== '-') c.accs[P.src + '|' + a] = v; });
+  P.feeKeys.forEach(k => { const i = k.lastIndexOf('|'), a = k.slice(0, i), v = made[a] || P.acc[a]; if (v && v !== '-' && P.fee[k] !== '') fee[v] = { ...fee[v], [k.slice(i + 1)]: P.fee[k] }; });
+  if (P.custom) c.maps = Object.fromEntries([[P.sig, { mode: P.mode, map: P[P.mode] }], ...Object.entries(c.maps).filter(([k]) => k !== P.sig)].slice(0, 12));
+  put('misc', 'trading', { ...tSettings(), ...(used.length === 1 ? { lastAcc: used[0] } : {}), imp: { ...c, fee, jz: P.jz, fz: P.zoned ? c.fz : { ...c.fz, [P.src]: P.fz }, log: [{ id, t, src: P.src, n: N.length, u: U.length, acc: names, net: +net.toFixed(2) }, ...c.log].slice(0, 12) } });
+  IM = { done: { id, n: N.length, u: U.length, net, acc: names, skip: P.list.filter(x => x.state !== 'new' && !x.on).length - U.length } };
+  UI.tTab = 'trades'; if (UI.tAcc !== 'all') UI.tAcc = used.length === 1 ? used[0] : 'all'; imDraw(); const m = $('#modal .modal'); if (m) m.scrollTop = 0; go('trading');
+};
+function delMany(col, ids) { ids.forEach(id => { delete S[col][id]; Q[qkey(col, id)] = { op: 'del', col, id, t: Date.now() }; }); saveQ(); saveCache(); scheduleRender(); flush(); }
+ACT.imUndo = d => {
+  const T = all('trades').filter(t => t.imp === d.id), F = all('trades').filter(t => t.fx && t.fx.id === d.id), noted = T.filter(t => t.notes || t.setup || t.emotion || t.img || (t.tags || []).length).length;
+  confirmBox(`${T.length ? imPl(T.length, 'imported trade') + ' will be removed' + (noted ? ', including the notes you added to ' + noted + ' of them' : '') + '.' : ''}${F.length ? ` ${imPl(F.length, 'corrected trade')} will get the old numbers back.` : ''}${!T.length && !F.length ? 'The trades of this import are already gone. This removes it from the list.' : ''}`.trim(), () => {
+    if (T.length) delMany('trades', T.map(t => t.id));
+    if (F.length) putMany('trades', F.map(t => { const { fx, xk, src, ...o } = t; return [t.id, { ...o, ...fx.was }]; }));
+    const c = imCfg(); put('misc', 'trading', { ...tSettings(), imp: { ...c, log: c.log.filter(e => e.id !== d.id) } }); toast('Import undone');
+  }, 'Undo import');
+};
 
 /* ========== Supabase sync (standalone app build) — overrides the Claude-db store ========== */
 const SB_URL = 'https://npmlicuclezcptclwysv.supabase.co';
